@@ -1,6 +1,6 @@
 import { guide } from "@/data/guide";
 
-// "Where to start": four short routes into the work, under the hero.
+// "Where to start": short routes into the work, under the hero.
 // Content: data/guide.ts.
 export default function StartGuide() {
   return (

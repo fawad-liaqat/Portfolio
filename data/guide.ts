@@ -7,6 +7,7 @@
  * Keep the wording short: a question, then an action.
  */
 import { seriesPath } from "./series";
+import { series2Path } from "./series2";
 
 export interface GuideItem {
   id: string;
@@ -26,6 +27,12 @@ export const guide = {
       question: "Want to understand DPI?",
       action: "Start with Part 1",
       href: seriesPath(1),
+    },
+    {
+      id: "layers",
+      question: "Want to see how the layers connect?",
+      action: "Open Series 2",
+      href: series2Path(1),
     },
     {
       id: "visual",
