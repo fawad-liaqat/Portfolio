@@ -1,0 +1,150 @@
+{
+  "asOf": "2026-12",
+  "note": "Rungs are the author's framing, built on ID4D wording [S1] and the World Bank's three ID tests [S4, p. 27]. ID4D has no formal 'digitized ID' term. Rungs 1 to 3 are digitized; rungs 4 to 6 are digital. pakistan_status values: passed, in place, early, partial, pilot.",
+  "pakistan_position": {
+    "solid": 3,
+    "stepping_on": 4,
+    "summary": "Strong on in person biometric checks; digital credential arriving; remote proof in pieces for smartphone bank users; reusable consented authentication is a pilot with no data protection law.",
+    "source": ["S3", "S4", "S6", "S9", "S17"]
+  },
+  "rungs": [
+    {
+      "rung": 1,
+      "name": "Paper",
+      "what": "A card and a paper register",
+      "how_you_prove": "Show the card; a person judges it",
+      "works_remotely": false,
+      "pakistan_status": "passed",
+      "evidence": "NADRA has run a central database under the NADRA Ordinance 2000, which the Digital Nation Act names as the basis for digital identity",
+      "source": ["S11"]
+    },
+    {
+      "rung": 2,
+      "name": "Digitized registry",
+      "what": "Records in one central database under a unique number",
+      "how_you_prove": "Show the card; staff look up the record",
+      "works_remotely": false,
+      "pakistan_status": "in place",
+      "evidence": "227 million citizens registered; NADRA reports nearly 97% coverage (base not stated)",
+      "source": ["S5"]
+    },
+    {
+      "rung": 3,
+      "name": "Biometric check in person",
+      "what": "Fingerprint matched against the database at a bank, agent, SIM shop or BISP point",
+      "how_you_prove": "Thumb or finger on a scanner at a counter",
+      "works_remotely": false,
+      "pakistan_status": "in place",
+      "evidence": "465 million biometric verifications in 2025; SIM transactions only after online NADRA verification; biometric check is the primary branch check",
+      "source": ["S6", "S21", "S17"]
+    },
+    {
+      "rung": 4,
+      "name": "Digital credential",
+      "what": "A credential in an app or a signed QR code with legal weight of its own",
+      "how_you_prove": "Present the digital CNIC in Pak ID, or have the QR on the card scanned by the Pak ID app",
+      "works_remotely": "partly",
+      "pakistan_status": "early",
+      "evidence": "Digital CNIC legally equal to the card under NADRA Digital Identity Regulations 2025 (Regs 9 and 10), yet some offices still refused it in March 2026; 849,177 digital IDs issued Aug to Dec 2025; chipless QR card since Aug 2026 because chip readers never spread",
+      "source": ["S9", "S16", "S10"]
+    },
+    {
+      "rung": 5,
+      "name": "Remote authentication",
+      "what": "Prove you are the holder from your own phone, without a counter",
+      "how_you_prove": "Fingerprint by phone camera, face check, or a one time password",
+      "works_remotely": true,
+      "pakistan_status": "partial",
+      "evidence": "Contactless fingerprint matching for banks since a 2021 five bank pilot; SBP allows biometric checks in app; face verification not yet operational for banks; World Bank calls Pak ID remote authentication under development",
+      "source": ["S19", "S17", "S20", "S3"]
+    },
+    {
+      "rung": 6,
+      "name": "Reusable authentication with consent",
+      "what": "Approved organisations confirm identity or pull named details through an API each time the person agrees; one login across many services",
+      "how_you_prove": "Single sign on, or a consented API call that returns yes or no or agreed fields",
+      "works_remotely": true,
+      "pakistan_status": "pilot",
+      "evidence": "Single sign on integrated with the National Data Exchange Layer and ten priority services chosen (Oct 2026); exchange layer had zero transactions in the Jan 2025 project report and 1.2 million with seven entities by Jan 2026 as cited in the press; no data protection law",
+      "source": ["S15", "S13", "S14", "S16", "S35"]
+    }
+  ],
+  "left_out": [
+    {
+      "group": "Women without an ID (survey)",
+      "figure": "ID ownership 97% of men, 89% of women",
+      "year": "2024 survey (Findex 2025)",
+      "note": "Adults, self reported",
+      "source": ["S3"]
+    },
+    {
+      "group": "Adults without an ID (World Bank update)",
+      "figure": "88.3% of adults hold an ID; 22 point gender gap",
+      "year": "Published April 2025; data year not stated (only dated ID source on the page is ID4D Global Dataset 2021)",
+      "note": "Conflicts with NADRA's 97% because one is a survey of adults and the other a register count with an unstated base",
+      "source": ["S4"]
+    },
+    {
+      "group": "NADRA register",
+      "figure": "Nearly 97% coverage; women 48% of registered",
+      "year": "Year to January 2026",
+      "note": "Base of the percentage not stated",
+      "source": ["S5", "S6"]
+    },
+    {
+      "group": "Women without a phone",
+      "figure": "63% of adults own a phone; 65 point gap between men and women",
+      "year": "2024 survey (Findex 2025)",
+      "note": "40% of women without a phone cite family disapproval",
+      "source": ["S7"]
+    },
+    {
+      "group": "Women without a smartphone",
+      "figure": "Smartphone ownership 57% of men, 40% of women; phone ownership 93% of men, 68% of women",
+      "year": "2025 data (GSMA Mobile Gender Gap Report 2026, as reported)",
+      "note": "Remote authentication by camera needs a smartphone",
+      "source": ["S8"]
+    },
+    {
+      "group": "People whose fingerprints fail",
+      "figure": "Fewer than 7% of BISP beneficiaries faced verification problems",
+      "year": "2021",
+      "note": "Linked to age and occupation; face fallback issued at NADRA centres from Jan 2026",
+      "source": ["S23", "S20"]
+    },
+    {
+      "group": "BISP recipients at the counter",
+      "figure": "48% of households reported side payments under biometric payments",
+      "year": "Endline March 2019",
+      "note": "Biometrics also tripled the chance women collected cash themselves",
+      "source": ["S22"]
+    },
+    {
+      "group": "Basic phone users",
+      "figure": "Asaan Mobile Account works by USSD on basic or smart phones but is debit blocked until biometric or alternate verification",
+      "year": "2025 framework",
+      "note": "46.1 million users registered for call centre or IVR banking show the channel exists",
+      "source": ["S26", "S17", "S25"]
+    }
+  ],
+  "comparators": [
+    {
+      "country": "India",
+      "point": "Several modes: demographic, OTP, fingerprint or iris, combinations; eKYC by OTP and/or biometrics with consent",
+      "figure": "Nov 2025: 231 crore authentications, 47.19 crore eKYC, 28.29 crore face authentications",
+      "source": ["S27", "S28"]
+    },
+    {
+      "country": "Estonia",
+      "point": "Chip card mandatory from age 15; used for bank login and digital signatures",
+      "figure": "99% of residents hold the card",
+      "source": ["S29", "S30"]
+    },
+    {
+      "country": "Ethiopia (MOSIP)",
+      "point": "Central bank requires bank accounts linked to Fayda by 31 Dec 2026",
+      "figure": "39m+ registrations, 9m+ cards, 78m+ authentications, 100+ integrated institutions (March 2026)",
+      "source": ["S31", "S32", "S33"]
+    }
+  ]
+}

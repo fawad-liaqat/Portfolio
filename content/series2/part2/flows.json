@@ -1,0 +1,252 @@
+[
+ {
+  "flow": "g2p",
+  "step": 1,
+  "layer": "Identity",
+  "what": "The beneficiary, a woman (BISP pays women by design), is linked by CNIC to BISP's registry as an enrolled Benazir Kafaalat beneficiary (Rs14,500 a quarter; 12m households per the President's Secretariat, 10.2m beneficiaries per Dawn).",
+  "friction": "In 2021 officials said under 7% of beneficiaries could not be verified by fingerprint because of age and occupation; they got 16 attempts before referral to a bank.",
+  "friction_type": "sourced",
+  "who_fixes": "NADRA, BISP",
+  "source": [
+   "S4",
+   "S3",
+   "S16"
+  ]
+ },
+ {
+  "flow": "g2p",
+  "step": 2,
+  "layer": "Identity",
+  "what": "The beneficiary collects a free BISP SIM at a registration centre or tehsil campsite, with an original CNIC and a phone, after a biometric check.",
+  "friction": "The process costs travel and time and assumes a phone is already owned. PTA allows SIM activation only after online NADRA verification.",
+  "friction_type": "sourced",
+  "who_fixes": "BISP, PTA, mobile operators",
+  "source": [
+   "S6",
+   "S7",
+   "S18"
+  ]
+ },
+ {
+  "flow": "g2p",
+  "step": 3,
+  "layer": "Payments",
+  "what": "The SIM opens a Social Protection Wallet: an individual account at one of six partner banks.",
+  "friction": "Sindh, Aug 2026: 94% had SIMs, about 30% activated. National, Oct 2026: 9.7m SIMs activated, 9.3m beneficiaries had transacted (BISP Secretary, as reported).",
+  "friction_type": "sourced",
+  "who_fixes": "BISP, partner banks",
+  "source": [
+   "S3",
+   "S5",
+   "S6",
+   "S10"
+  ]
+ },
+ {
+  "flow": "g2p",
+  "step": 4,
+  "layer": "Payments",
+  "what": "Government credits the stipend. BISP payments moved to wallets in July 2026; over 84% of G2P transaction volume runs on Raast.",
+  "friction": "Whether BISP credits travel over Raast is not confirmed; in Oct 2025 BISP said funds would move 'through RAAST', a plan. SBP's FY26 review does not mention BISP.",
+  "friction_type": "sourced",
+  "who_fixes": "Finance Division, SBP, BISP",
+  "source": [
+   "S12",
+   "S11",
+   "S19"
+  ]
+ },
+ {
+  "flow": "g2p",
+  "step": 5,
+  "layer": "Enablers",
+  "what": "An SMS confirms the money arrived; a second confirms withdrawal. Beneficiaries are told to quote it if an agent underpays.",
+  "friction": "The safeguard assumes a phone the beneficiary controls and a message they can read; fake messages circulate (BISP says 8171 is its only number).",
+  "friction_type": "analysis",
+  "who_fixes": "BISP, mobile operators",
+  "source": [
+   "S8",
+   "S10"
+  ]
+ },
+ {
+  "flow": "g2p",
+  "step": 6,
+  "layer": "Identity",
+  "what": "Cash out at an agent needs the original CNIC and a thumb check.",
+  "friction": "On 11 Mar 2026 a NADRA verification disruption in Charsadda suspended payments at several cash points; many went home without cash. A 2022 evaluation found 9.5% of women paid under the biometric system reported having to return because of a long queue.",
+  "friction_type": "sourced",
+  "who_fixes": "NADRA, partner banks, BISP",
+  "source": [
+   "S8",
+   "S15",
+   "S17"
+  ]
+ },
+ {
+  "flow": "g2p",
+  "step": 7,
+  "layer": "Enablers",
+  "what": "The agent hands over cash.",
+  "friction": "Official fee Rs280 per withdrawal (1.9% of Rs14,500, my calculation). Informal deductions Rs1,500 to Rs2,000 in Sindh (10% to 14%, my calculation); 48% of households reported side payments in a 2022 evaluation.",
+  "friction_type": "sourced",
+  "who_fixes": "Partner banks, BISP, SBP",
+  "source": [
+   "S9",
+   "S10",
+   "S3",
+   "S17"
+  ]
+ },
+ {
+  "flow": "g2p",
+  "step": 8,
+  "layer": "Enablers",
+  "what": "Complaints go to the BISP helpline (0800-26477).",
+  "friction": "The grievance system in Sindh did not hold July 2026 payment details, so deduction complaints could not be checked.",
+  "friction_type": "sourced",
+  "who_fixes": "BISP, partner banks",
+  "source": [
+   "S8",
+   "S3"
+  ]
+ },
+ {
+  "flow": "g2p",
+  "step": 9,
+  "layer": "Payments",
+  "what": "Better ending: the beneficiary spends inside the wallet by Raast QR or transfer instead of withdrawing.",
+  "friction": "Raast transfers from the wallet are free and 1.73m merchants actively use Raast QR, but no data shows how many BISP women spend digitally.",
+  "friction_type": "analysis",
+  "who_fixes": "SBP, banks, BISP",
+  "source": [
+   "S9",
+   "S12"
+  ]
+ },
+ {
+  "flow": "data",
+  "step": 1,
+  "layer": "Enablers",
+  "what": "The lender's partner gets SBP in principle approval as an account information provider, then tests with Raast Payments Pakistan in the sandbox.",
+  "friction": "Few providers at launch means few reasons for customers to share.",
+  "friction_type": "analysis",
+  "who_fixes": "SBP",
+  "source": [
+   "S20",
+   "S21"
+  ]
+ },
+ {
+  "flow": "data",
+  "step": 2,
+  "layer": "Data sharing",
+  "what": "The customer sees the request: bank, account, duration, data type, purpose. Consent must be explicit, specific and time bound (see Part 3).",
+  "friction": "No maximum duration in the draft (my reading).",
+  "friction_type": "analysis",
+  "who_fixes": "SBP, provider",
+  "source": [
+   "S20"
+  ]
+ },
+ {
+  "flow": "data",
+  "step": 3,
+  "layer": "Identity",
+  "what": "The provider runs a NADRA BVS check.",
+  "friction": "Same verification layer that failed in Charsadda in March 2026.",
+  "friction_type": "sourced",
+  "who_fixes": "NADRA",
+  "source": [
+   "S20",
+   "S15"
+  ]
+ },
+ {
+  "flow": "data",
+  "step": 4,
+  "layer": "Enablers",
+  "what": "The bank sends an OTP to the customer's registered mobile number.",
+  "friction": "A shared, lost or husband registered SIM breaks the step.",
+  "friction_type": "analysis",
+  "who_fixes": "Banks, PTA, mobile operators",
+  "source": [
+   "S20"
+  ]
+ },
+ {
+  "flow": "data",
+  "step": 5,
+  "layer": "Payments",
+  "what": "The customer authorises with an MPIN or TPIN on the bank's platform.",
+  "friction": "Needs a second app or interface.",
+  "friction_type": "analysis",
+  "who_fixes": "Banks",
+  "source": [
+   "S20"
+  ]
+ },
+ {
+  "flow": "data",
+  "step": 6,
+  "layer": "Data sharing",
+  "what": "The request travels through Raast's central API hub (bilateral links also allowed for account information).",
+  "friction": "One hub is one point that must stay up.",
+  "friction_type": "analysis",
+  "who_fixes": "Raast Payments Pakistan",
+  "source": [
+   "S20"
+  ]
+ },
+ {
+  "flow": "data",
+  "step": 7,
+  "layer": "Payments",
+  "what": "The bank returns balance and transaction history; the lender scores the customer and must name the provider if it refuses or worsens terms.",
+  "friction": "An account that only receives a stipend and is emptied the same day gives a thin history.",
+  "friction_type": "analysis",
+  "who_fixes": "Banks, lenders",
+  "source": [
+   "S20"
+  ]
+ },
+ {
+  "flow": "data",
+  "step": 8,
+  "layer": "Data sharing",
+  "what": "The customer views or revokes consent on an online dashboard; the provider deletes data within 30 days.",
+  "friction": "No offline route in the draft, while 46.1m users are registered for IVR or call centre banking.",
+  "friction_type": "sourced",
+  "who_fixes": "Banks, providers, SBP",
+  "source": [
+   "S20",
+   "S19",
+   "S22"
+  ]
+ },
+ {
+  "flow": "data",
+  "step": 9,
+  "layer": "Enablers",
+  "what": "Complaints: acknowledgement within an hour, disputes resolved within 30 days, burden of proof on bank and provider.",
+  "friction": "Redress is defined on paper; no live service yet to test it.",
+  "friction_type": "analysis",
+  "who_fixes": "Banks, providers, SBP",
+  "source": [
+   "S20"
+  ]
+ },
+ {
+  "flow": "data",
+  "step": 10,
+  "layer": "Enablers",
+  "what": "If data is misused, the customer has no data protection law to turn to.",
+  "friction": "The Personal Data Protection Bill has been a draft since 2018; the draft rules rely on SBP circulars.",
+  "friction_type": "sourced",
+  "who_fixes": "Parliament, Ministry of IT and Telecom",
+  "source": [
+   "S23",
+   "S20"
+  ]
+ }
+]
