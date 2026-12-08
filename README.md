@@ -42,16 +42,18 @@ Upload `out/` to any CDN or static host.
 │   ├── layout.tsx         # Root layout + metadata
 │   ├── page.tsx           # Home page
 │   ├── cv/page.tsx        # CV page (/cv/): image of the CV, then PDF download
-│   └── series/[part]/     # One page per series part
+│   ├── series/[part]/     # One page per Series 1 part (/series/part-N/)
+│   └── series-2/[part]/   # One page per Series 2 part (/series-2/partN/)
 ├── components/            # React components
 │   ├── landing/           # Landing zone (ZoneA)
 │   ├── portfolio/         # Portfolio zone (ZoneB)
 │   └── ui/                # Shared primitives
 ├── data/                  # Content as TypeScript
 │   ├── guide.ts           # "Where to start" and the Work group hooks
-│   ├── projects.ts        # Projects (third group in Work)
-│   ├── research.ts        # Articles (second group in Work)
+│   ├── projects.ts        # Projects (fourth group in Work)
+│   ├── research.ts        # Articles (third group in Work)
 │   ├── series.ts          # Series parts (first group in Work)
+│   ├── series2.ts         # Series 2 parts (second group in Work)
 │   ├── signals.ts         # Signal strip metrics
 │   └── site.ts            # Site config
 ├── hooks/                 # Custom React hooks
@@ -59,6 +61,7 @@ Upload `out/` to any CDN or static host.
 ├── public/                # Static assets (copied into out/ at build)
 │   ├── _headers           # Security headers for Netlify
 │   ├── robots.txt         # Crawler rules
+│   ├── series-2/dashboard/ # Series 2 dashboard, one file copied as is
 │   └── images/            # Avatar and other images
 ├── next.config.ts         # Next.js configuration
 ├── tsconfig.json          # TypeScript config

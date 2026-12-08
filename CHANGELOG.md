@@ -1,5 +1,24 @@
 # Changelog
 
+## Series 2: How Pakistan's DPI fits together (8 December 2026)
+
+- Series 2 is a separate series, so Series 1 keeps its content, pages and
+  URLs. Its built HTML is the same as before.
+- Content in `content/series2/part1` to `part3` (brief, explainer, sources,
+  method and the dashboard data). Pages at `/series-2/part1/` to `part3/`
+  show the explainer, brief, method and sources, with no table, and link to
+  their dashboard tab.
+- The dashboard is at `/series-2/dashboard/`, copied as is. It follows the
+  site's stored light or dark theme.
+- Work now has four groups: Series, Series 2, Articles, Projects. Series 2
+  shows the owner's line and a card for the dashboard. The sitemap lists the
+  new pages and the dashboard.
+- `scripts/sync-series.sh` takes an optional target root:
+  `bash scripts/sync-series.sh <series 2 folder> content/series2`. Without
+  it, the script writes to `content/series/` as before.
+- One part page component (`components/series/SeriesPartView.tsx`) serves
+  both series. Source tables with a `#` and `Type` header are read too.
+
 ## Release 2: navigation, CV page, sources and themes (18 November 2026)
 
 - One Work section, in this order: Series, Articles, Projects. Anchors
