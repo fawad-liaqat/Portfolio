@@ -1,5 +1,6 @@
 /*
- * Reads the series content from content/series/partN/ at build time.
+ * Reads the series content at build time: Series 1 from
+ * content/series/partN/, Series 2 from content/series2/partN/.
  * Server only: it uses the file system, so import it only from pages and
  * server components, never from a "use client" file.
  *
@@ -9,10 +10,22 @@ import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
 import { seriesParts, type SeriesPart } from "@/data/series";
+import { series2Parts } from "@/data/series2";
 import { allStrings, readData, type DataView } from "@/lib/series-data";
 
-const ROOT = path.join(process.cwd(), "content", "series");
 const REQUIRED = ["brief.md", "explainer.md", "sources.md"];
+
+/** Where a series' content lives and which parts it has. */
+export interface SeriesSource {
+  /** Folder inside content/. */
+  folder: string;
+  parts: SeriesPart[];
+}
+
+/** Series 1, the default for every function below. */
+export const SERIES_1: SeriesSource = { folder: "series", parts: seriesParts };
+/** Series 2. Its parts have no table data, so pages show only the text. */
+export const SERIES_2: SeriesSource = { folder: "series2", parts: series2Parts };
 
 /**
  * One source as shown on a part page: only its name, publisher, link and
@@ -46,21 +59,21 @@ export interface LoadedPart {
   citedIds: string[];
 }
 
-function dir(n: number) {
-  return path.join(ROOT, `part${n}`);
+function dir(n: number, series: SeriesSource) {
+  return path.join(process.cwd(), "content", series.folder, `part${n}`);
 }
 
 /** A part is published when its required files are in the repo. */
-export function isPublished(n: number): boolean {
-  return REQUIRED.every((f) => fs.existsSync(path.join(dir(n), f)));
+export function isPublished(n: number, series: SeriesSource = SERIES_1): boolean {
+  return REQUIRED.every((f) => fs.existsSync(path.join(dir(n, series), f)));
 }
 
-export function publishedParts(): SeriesPart[] {
-  return seriesParts.filter((p) => isPublished(p.number));
+export function publishedParts(series: SeriesSource = SERIES_1): SeriesPart[] {
+  return series.parts.filter((p) => isPublished(p.number, series));
 }
 
-function read(n: number, file: string): string | null {
-  const p = path.join(dir(n), file);
+function readFile(n: number, file: string, series: SeriesSource): string | null {
+  const p = path.join(dir(n, series), file);
   return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null;
 }
 
@@ -138,9 +151,12 @@ function sentenceCase(label: string): string {
  * Reads the sources table in sources.md. Columns are found by their header
  * names, so the table can gain or lose columns (for example the Accessed
  * column) without breaking the page:
- *   ID; Title (or Name, Source); Publisher; Label;
- *   the link comes from a Link or URL column if there is one, otherwise from
- *   the first web address in any other cell of the row.
+ *   ID (or #); Title (or Name, Source); Publisher; Label (or Evidence, Type);
+ *   the link comes from a Link or URL column if there is one. Without one,
+ *   it comes from the title written as a markdown link, otherwise from the
+ *   first web address in any other cell of the row.
+ * Series 1 tables use "ID | Title | Publisher | Link | Label"; Series 2
+ * tables use "# | Source | Type | Used for" and have no publisher.
  */
 function parseSources(md: string): { sources: Source[]; rest: string } {
   const sources: Source[] = [];
@@ -153,7 +169,7 @@ function parseSources(md: string): { sources: Source[]; rest: string } {
 
   for (const line of md.split("\n")) {
     const cells = line.trim().startsWith("|") ? splitRow(line) : null;
-    if (cells && cells[0].toLowerCase() === "id") {
+    if (cells && (cells[0].toLowerCase() === "id" || cells[0] === "#")) {
       cols = cells.map((c) => c.toLowerCase());
       continue; // header row
     }
@@ -162,10 +178,11 @@ function parseSources(md: string): { sources: Source[]; rest: string } {
       const at = (i: number) => (i >= 0 ? cells[i] ?? "" : "");
       const iTitle = cols ? col(["title", "name", "source"]) : 1;
       const iPub = cols ? col(["publisher"]) : 2;
-      const iLabel = cols ? col(["label", "evidence"]) : cells.length - 1;
+      const iLabel = cols ? col(["label", "evidence", "type"]) : cells.length - 1;
       const iLink = cols ? col(["link", "url"]) : -1;
       const url =
         firstUrl(at(iLink)) ||
+        (cols && iLink < 0 ? firstUrl(at(iTitle)) : "") ||
         cells.map((c, i) => (i === iTitle || i === iPub || i === iLabel ? "" : firstUrl(c))).find(Boolean) ||
         firstUrl(at(iTitle)) ||
         "";
@@ -188,9 +205,10 @@ export function inline(md: string): string {
   return marked.parseInline(md, { async: false }) as string;
 }
 
-export function loadPart(n: number): LoadedPart | null {
-  const meta = seriesParts.find((p) => p.number === n);
-  if (!meta || !isPublished(n)) return null;
+export function loadPart(n: number, series: SeriesSource = SERIES_1): LoadedPart | null {
+  const meta = series.parts.find((p) => p.number === n);
+  if (!meta || !isPublished(n, series)) return null;
+  const read = (n: number, file: string) => readFile(n, file, series);
   const cited = new Set<string>();
 
   const { sources, rest } = parseSources(read(n, "sources.md")!);
