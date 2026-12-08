@@ -168,7 +168,7 @@ Still open
 
 ## Phase 5c: all four parts, and Next.js security update (17 November 2026)
 
-- Parts 2, 3 and 4 synced and published at `/series/part-2/` to `part-4/`.
+- Parts 2, 3 and 4 synced at `/series/part-2/` to `part-4/`.
 - Each part declares its data file and table shape in `data/series.ts`.
   `lib/series-data.ts` reads four shapes (scorecard, comparison, tables,
   casebook) into two accessible table layouts; `components/series/DataTables.tsx`
@@ -189,9 +189,9 @@ Still open
 
 ## Phase 5b: the series (17 November 2026)
 
-- New "Series" section on the homepage, first in the menu. Published parts
+- New "Series" section on the homepage, first in the menu. Parts
   link to their page; the others show as "In progress" cards.
-- New static page per published part at `/series/part-N/`, built with
+- New static page per part at `/series/part-N/`, built with
   `generateStaticParams`. Order: title and one line finding, the plain words
   explainer, the scorecard as an accessible table, the full brief behind
   "Read the full brief", then the numbered Sources list. Every source id in
@@ -201,7 +201,7 @@ Still open
   `bash scripts/sync-series.sh <folder> <N>`. The script copies a part only
   when its research folder also has `method.md` and `gaps.md`. Card text
   and findings are in `data/series.ts`.
-- The stack diagram's data sharing panel links to Part 3 once it is published.
+- The stack diagram's data sharing panel links to Part 3.
 - Part pages are in the sitemap.
 
 Still open

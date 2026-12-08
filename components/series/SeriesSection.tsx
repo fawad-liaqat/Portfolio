@@ -61,10 +61,8 @@ function SeriesGroup({
                 <span className="series-num">Part {part.number}</span>
                 {live && startHere && part.number === 1 ? (
                   <span className="status status-start">Start here</span>
-                ) : (
-                  <span className={live ? "status status-completed" : "status status-in-progress"}>
-                    {live ? "Published" : "In progress"}
-                  </span>
+                ) : live ? null : (
+                  <span className="status status-in-progress">In progress</span>
                 )}
               </span>
               <span className="card-title">{part.title}</span>

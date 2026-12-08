@@ -21,7 +21,7 @@ export const siteConfig = {
   },
   connect: {
     intro:
-      "Open to conversations about digital payments, public infrastructure and policy, and to roles in strategy, research and programme delivery, product roles in open banking and embedded finance, and short term technical assistance. I welcome feedback and other views on anything published here.",
+      "Open to conversations about digital payments, public infrastructure and policy, and to roles in strategy, research and programme delivery, product roles in open banking and embedded finance, and short term technical assistance. I welcome feedback and other views.",
   },
   about: {
     intro:
