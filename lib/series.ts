@@ -264,3 +264,160 @@ export function sourceRefParts(text: string): { text: string; id?: string }[] {
   if (last < text.length) out.push({ text: text.slice(last) });
   return out;
 }
+
+/* ------------------------------------------------------------------------
+ * Series 2 reading guide. Series 1 never calls this, so its pages do not change.
+ *
+ * A Series 2 part page is built from two files, each with one job
+ * (see content/series2/README.md):
+ * - explainer.md, the short layer: "## In short" (question, answer, three key
+ *   points), then one plain section per spine step.
+ * - brief.md, the full layer: one "## " section per spine step, each opening
+ *   with a bold one sentence takeaway. Inside a step, text before the first
+ *   "### " is shown open and every "### " block becomes a closed Evidence
+ *   disclosure. Then the closing section (Next, or the series conclusion),
+ *   Limits and Sources.
+ * ---------------------------------------------------------------------- */
+
+/** The four spine steps, matched by the start of each "## " heading. */
+const SPINE = [
+  { re: /^How it works/i, label: "How it works" },
+  { re: /^Where the friction/i, label: "Where it breaks" },
+  { re: /^How to (mitigate|fix)/i, label: "How to fix it" },
+  { re: /^What changes/i, label: "What changes for the customer" },
+];
+
+export interface GuideDetail {
+  id: string;
+  title: string;
+  html: string;
+}
+
+export interface GuideStep {
+  /** 1 to 4. */
+  n: number;
+  id: string;
+  label: string;
+  /** The brief's bold opening sentence, as inline HTML. */
+  takeaway: string;
+  /** The explainer's section for this step. */
+  plainHtml: string;
+  /** The brief's text before its first "### ". */
+  introHtml: string;
+  /** Each "### " block of the brief, shown closed. */
+  details: GuideDetail[];
+}
+
+export interface PartGuide {
+  /** The brief's lines before its first "## ": subtitle and evidence date. */
+  leadHtml: string;
+  /** "## In short" from explainer.md. */
+  shortHtml: string;
+  steps: GuideStep[];
+  /** Brief sections after the steps, such as "Next" or the series conclusion. */
+  closing: { id: string; title: string; html: string; plainHtml: string }[];
+  /** "## Limits..." from brief.md, if any. */
+  limitsHtml: string;
+}
+
+function h2Sections(md: string): { heading: string; body: string }[] {
+  return md
+    .split(/^## /m)
+    .slice(1)
+    .map((chunk) => {
+      const nl = chunk.indexOf("\n");
+      return { heading: chunk.slice(0, nl).trim(), body: chunk.slice(nl + 1) };
+    });
+}
+
+function slug(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 48);
+}
+
+/**
+ * Proposals ("1. **Proposal: ...**") become cards: the evidence line opens on
+ * request and the customer line sits at the foot of the card.
+ */
+function proposalCards(html: string): string {
+  if (!html.includes("<li><strong>Proposal:")) return html;
+  return html
+    .replace(/<ol>(\s*<li><strong>Proposal:)/, '<ol class="s2-proposals">$1')
+    .replace(/<li><strong>Proposal:/g, '<li class="card s2-proposal"><strong>Proposal:')
+    .replace(
+      /<li><strong>(Evidence it (?:can )?works?):<\/strong>\s*([\s\S]*?)<\/li>/g,
+      '<li class="s2-proposal-evidence"><details class="disclosure"><summary>$1</summary><div class="disclosure-body">$2</div></details></li>',
+    )
+    .replace(
+      /<li><strong>What changes for the customer:<\/strong>/g,
+      '<li class="s2-proposal-customer"><strong>What changes for the customer:</strong>',
+    );
+}
+
+export function loadGuide(n: number, series: SeriesSource, known: Set<string>): PartGuide | null {
+  const brief = readFile(n, "brief.md", series);
+  const explainer = readFile(n, "explainer.md", series);
+  if (!brief || !explainer) return null;
+  const cited = new Set<string>();
+  const md = (text: string) => render(text, cited, known);
+  const inlineMd = (text: string) =>
+    linkSources(marked.parseInline(text, { async: false }) as string, cited, known);
+
+  const plain = h2Sections(splitTitle(explainer)[1]);
+  const shortSec = plain.find((s) => /^In short/i.test(s.heading));
+  const plainFor = (re: RegExp) => plain.find((s) => re.test(s.heading));
+
+  const steps: GuideStep[] = [];
+  const closing: PartGuide["closing"] = [];
+  let limitsHtml = "";
+  const briefBody = splitTitle(brief)[1];
+  const leadHtml = md(briefBody.split(/^## /m)[0]);
+  for (const sec of h2Sections(briefBody)) {
+    if (/^Sources/i.test(sec.heading)) continue;
+    if (/^Limits/i.test(sec.heading)) {
+      // "Limits: the draft may change, ..." keeps its own words as a lead line.
+      const sub = sec.heading.replace(/^Limits:?\s*/i, "");
+      const lead = sub ? `**${sub.charAt(0).toUpperCase()}${sub.slice(1)}.**\n\n` : "";
+      limitsHtml = md(lead + sec.body);
+      continue;
+    }
+    const k = SPINE.findIndex((s) => s.re.test(sec.heading));
+    if (k === -1) {
+      // The explainer's "Next" line is a shorter copy of the brief's, so only
+      // a closing section with its own plain version (Part 3) shows both.
+      const p = plain.find(
+        (s) => !/^(In short|Next)/i.test(s.heading) && !SPINE.some((x) => x.re.test(s.heading)),
+      );
+      const title = sec.heading.replace(/^Next$/i, "What comes next");
+      closing.push({
+        id: slug(sec.heading),
+        title,
+        html: md(sec.body),
+        plainHtml: p && !/^Next$/i.test(sec.heading) ? md(p.body) : "",
+      });
+      continue;
+    }
+    const take = sec.body.match(/^\s*\*\*([^\n]+?)\*\*\s*\n/);
+    const rest = take ? sec.body.slice(take[0].length) : sec.body;
+    const [intro, ...blocks] = rest.split(/^### /m);
+    const id = `step-${k + 1}`;
+    steps.push({
+      n: k + 1,
+      id,
+      label: SPINE[k].label,
+      takeaway: take ? inlineMd(take[1]) : "",
+      plainHtml: md(plainFor(SPINE[k].re)?.body ?? ""),
+      introHtml: proposalCards(md(intro)),
+      details: blocks.map((b) => {
+        const nl = b.indexOf("\n");
+        const title = b.slice(0, nl).trim();
+        return { id: `${id}-${slug(title)}`, title, html: md(b.slice(nl + 1)) };
+      }),
+    });
+  }
+  steps.sort((a, b) => a.n - b.n);
+  return { leadHtml, shortHtml: md(shortSec?.body ?? ""), steps, closing, limitsHtml };
+}

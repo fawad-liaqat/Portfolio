@@ -1,5 +1,24 @@
 # Changelog
 
+## Series 2: reading guide (9 December 2026)
+
+- Each Series 2 part page now reads in one order: In short (question, one
+  line answer, three key points), then four numbered steps (how it works,
+  where it breaks, how to fix it, what changes for the customer). Each step
+  opens with its takeaway in bold and a plain words box; longer evidence
+  sits in closed Evidence rows. Proposals show as cards. Then the closing
+  section, Limits and method, and Sources, closed until an S2 link opens it.
+- A sticky "On this page" list highlights the current section and shows
+  reading progress; on narrow screens it is a row of chips. The dashboard
+  link is a button at the top and the end.
+- Built by `components/series/Series2Guide.tsx` and `GuideNav.tsx` with
+  `loadGuide` in `lib/series.ts`; the heading rules are in
+  `content/series2/README.md`. Styles are `styles/series2.css`, placed
+  inline with a small inline script, so Series 1 pages build byte for byte
+  as before.
+- The dashboard has shorter tab and step labels, one line reading hints and
+  a link from each tab to its part page.
+
 ## Series 2: How Pakistan's DPI fits together (8 December 2026)
 
 - Series 2 is a separate series, so Series 1 keeps its content, pages and

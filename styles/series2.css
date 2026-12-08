@@ -1,0 +1,516 @@
+/*
+ * Series 2 part pages only (imported by app/series-2/[part]/page.tsx).
+ * Layout from series2/_shared/READABILITY_SPEC.md: a sticky "On this page"
+ * list, an In short box, four numbered steps with closed Evidence blocks,
+ * proposal cards, then Limits and method and Sources.
+ * Uses the site's tokens only; hover and disclosure motion come from the
+ * shared .card, .btn and .disclosure rules in globals.css.
+ */
+
+.s2-dash .btn {
+  padding: 10px 18px;
+  font-size: 15px;
+}
+
+.s2-body {
+  padding: 48px 0 72px;
+}
+
+.s2-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.s2-main {
+  min-width: 0;
+  max-width: 760px;
+}
+
+/* On this page ----------------------------------------------------------- */
+
+.s2-nav {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+}
+
+.s2-progress {
+  display: block;
+  height: 2px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.s2-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.s2-nav-title {
+  margin-bottom: 10px;
+}
+
+.s2-nav ol {
+  display: grid;
+  gap: 2px;
+}
+
+.s2-nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0 7px 12px;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.s2-nav a:hover {
+  border-left-color: var(--line-strong);
+  color: var(--text);
+}
+
+.s2-nav a[aria-current="location"] {
+  border-left-color: var(--accent);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.s2-nav-num {
+  color: var(--meta);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.s2-nav a[aria-current="location"] .s2-nav-num {
+  color: var(--accent);
+}
+
+/* In short --------------------------------------------------------------- */
+
+.s2-short {
+  padding: 28px 30px;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.s2-short-label {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.s2-short-body > p:first-child strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.s2-short-body > p:nth-child(2) {
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.s2-short-body ul {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.s2-short-body ul li {
+  position: relative;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.s2-short-body ul li::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  left: 2px;
+  width: 8px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.s2-short-body > p:last-child {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--meta);
+  font-size: 14px;
+}
+
+/* Steps ------------------------------------------------------------------ */
+
+.s2-step,
+.s2-closing,
+.s2-end {
+  margin-top: 72px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.s2-step-num {
+  color: var(--accent);
+}
+
+.s2-step-title,
+.s2-closing-title,
+.s2-end-title {
+  margin-top: 6px;
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.s2-takeaway {
+  max-width: var(--prose-width);
+  margin-top: 16px;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.s2-plain {
+  max-width: var(--prose-width);
+  margin-top: 22px;
+  padding: 18px 22px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.s2-plain .eyebrow {
+  margin-bottom: 8px;
+}
+
+.s2-intro {
+  margin-top: 24px;
+}
+
+.s2-details {
+  margin-top: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Evidence blocks: one row each, opened on request. */
+.s2-detail {
+  border-top: 1px solid var(--line);
+}
+
+.s2-end .s2-detail:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.s2-detail > summary {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+  min-height: 52px;
+  padding: 14px 24px 14px 0;
+  position: relative;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.s2-detail > summary::after {
+  position: absolute;
+  top: 24px;
+  right: 4px;
+  color: var(--accent);
+}
+
+.s2-detail[open] > summary::after {
+  margin-top: 0;
+  top: 28px;
+}
+
+.s2-detail > summary:hover {
+  color: var(--accent);
+}
+
+.s2-detail-kind {
+  flex: none;
+  min-width: 5.5em;
+  color: var(--meta);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.s2-detail-title {
+  flex: 1 1 20em;
+  font-weight: 500;
+}
+
+.s2-detail > .disclosure-body {
+  padding: 4px 0 28px;
+}
+
+.s2-main .md h4 {
+  margin-top: 1.6em;
+  color: var(--text);
+  font-size: 17px;
+}
+
+/* Proposal cards ---------------------------------------------------------- */
+
+.s2-main .md ol.s2-proposals {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+  counter-reset: proposal;
+}
+
+.s2-main .md ol.s2-proposals > li + li {
+  margin-top: 0;
+}
+
+.s2-proposal {
+  padding: 20px 22px 16px;
+  counter-increment: proposal;
+}
+
+.s2-proposal::before {
+  content: "Proposal " counter(proposal);
+  display: block;
+  margin-bottom: 6px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.s2-proposal > strong:first-child {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.s2-main .md .s2-proposal > ul {
+  margin-top: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.s2-proposal-evidence .disclosure > summary {
+  font-size: 15px;
+}
+
+.s2-proposal-customer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+}
+
+.s2-proposal-customer strong {
+  display: block;
+  color: var(--meta);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* End ---------------------------------------------------------------------- */
+
+.s2-dash-end {
+  margin-top: 28px;
+}
+
+.s2-dash-end .btn::after {
+  content: " \2192";
+}
+
+.s2-sources-note {
+  max-width: var(--prose-width);
+  margin: 12px 0 18px;
+  color: var(--meta);
+  font-size: 15px;
+}
+
+.s2-end .prose + .s2-detail {
+  margin-top: 24px;
+}
+
+/* Narrow screens: the list becomes a sticky row of chips. ------------------ */
+
+@media (max-width: 1023px) {
+  :root:has(.s2-layout) {
+    scroll-padding-top: calc(var(--header-height) + 72px);
+  }
+
+  .s2-body {
+    padding-top: 0;
+  }
+
+  .s2-layout {
+    display: block;
+  }
+
+  .s2-nav {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 5;
+    margin: 0 calc(-1 * var(--gutter)) 32px;
+    border-bottom: 1px solid var(--line);
+    background: var(--header-bg);
+  }
+
+  .s2-nav-inner {
+    position: relative;
+  }
+
+  .s2-progress {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    margin: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .s2-nav-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .s2-nav ol {
+    display: flex;
+    gap: 8px;
+    padding: 10px var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .s2-nav ol::-webkit-scrollbar {
+    display: none;
+  }
+
+  .s2-nav li {
+    flex: none;
+  }
+
+  .s2-nav a {
+    min-height: 36px;
+    align-items: center;
+    padding: 6px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .s2-nav a:hover {
+    border-color: var(--accent);
+  }
+
+  .s2-nav a[aria-current="location"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .s2-main {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .s2-short {
+    padding: 22px 18px;
+  }
+
+  .s2-short-body > p:first-child strong {
+    font-size: 21px;
+  }
+
+  .s2-step,
+  .s2-closing,
+  .s2-end {
+    margin-top: 48px;
+    padding-top: 32px;
+  }
+
+  .s2-step-title,
+  .s2-closing-title,
+  .s2-end-title {
+    font-size: 26px;
+  }
+
+  .s2-takeaway {
+    font-size: 18px;
+  }
+
+  .s2-plain {
+    padding: 16px;
+  }
+
+  .s2-proposal {
+    padding: 18px 16px 14px;
+  }
+}
+
+@media print {
+  .s2-nav {
+    display: none;
+  }
+
+  .s2-layout {
+    display: block;
+  }
+
+  .s2-detail > .disclosure-body {
+    display: block;
+  }
+}
+
+/* The brief's subtitle and evidence date, above In short. */
+.s2-lead {
+  max-width: var(--prose-width);
+  margin-bottom: 20px;
+  color: var(--meta);
+  font-size: 15px;
+}
+
+.s2-lead strong {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.s2-lead > * + * {
+  margin-top: 0.4em;
+}

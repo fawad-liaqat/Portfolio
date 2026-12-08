@@ -7,8 +7,9 @@ import {
   series2Title,
 } from "@/data/series2";
 import { siteConfig } from "@/data/site";
-import { loadPart, publishedParts, SERIES_2 } from "@/lib/series";
+import { loadGuide, loadPart, publishedParts, SERIES_2 } from "@/lib/series";
 import SeriesPartView from "@/components/series/SeriesPartView";
+import Series2Guide from "@/components/series/Series2Guide";
 
 // One static page per published Series 2 part: /series-2/part1/ and so on.
 // Content: content/series2/partN/. Series 1 pages are in app/series/.
@@ -52,6 +53,11 @@ export default async function Series2PartPage({ params }: Props) {
   const part = loadPart(partNumber((await params).part), SERIES_2);
   if (!part) notFound();
   const meta = series2Parts.find((p) => p.number === part.meta.number)!;
+  const dashboard = {
+    href: series2DashboardLink(meta.dashboardTab),
+    label: `Open Part ${meta.number} in the dashboard`,
+  };
+  const guide = loadGuide(part.meta.number, SERIES_2, new Set(part.sources.map((s) => s.id)));
   return (
     <SeriesPartView
       part={part}
@@ -61,10 +67,8 @@ export default async function Series2PartPage({ params }: Props) {
       backHref="/#series-2"
       seriesLabel="Series 2"
       backLabel="All parts of Series 2"
-      dashboard={{
-        href: series2DashboardLink(meta.dashboardTab),
-        label: `Open Part ${meta.number} in the dashboard`,
-      }}
+      dashboard={dashboard}
+      guide={guide ? <Series2Guide part={part} guide={guide} dashboard={dashboard} /> : undefined}
     />
   );
 }

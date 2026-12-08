@@ -1,4 +1,4 @@
-import { createElement } from "react";
+import { createElement, type ReactNode } from "react";
 import Link from "next/link";
 import type { SeriesPart } from "@/data/series";
 import type { LoadedPart } from "@/lib/series";
@@ -16,6 +16,11 @@ import SourcesList from "@/components/series/SourcesList";
  * and Series 2 (app/series-2/[part]/page.tsx). Each route loads the part
  * and passes in what differs between the series: where "Series" and "Back"
  * lead, how a part's URL is built, and, for Series 2, the dashboard link.
+ *
+ * Series 2 also passes `guide`, its reading guide body (Series2Guide). With
+ * it, the hero shows the dashboard link as a button and no chip list, and
+ * the guide replaces the explainer, brief, method and sources blocks.
+ * Without it (Series 1) the page renders exactly as before.
  */
 export interface SeriesPartViewProps {
   part: LoadedPart;
@@ -32,6 +37,8 @@ export interface SeriesPartViewProps {
   backLabel: string;
   /** Link to this part in a dashboard, if the series has one. */
   dashboard?: { href: string; label: string };
+  /** Series 2 only: the page body that replaces the standard blocks. */
+  guide?: ReactNode;
 }
 
 function formatMonth(iso?: string) {
@@ -49,6 +56,7 @@ export default function SeriesPartView({
   seriesLabel,
   backLabel,
   dashboard,
+  guide,
 }: SeriesPartViewProps) {
   const n = part.meta.number;
   const total = parts.length;
@@ -73,14 +81,22 @@ export default function SeriesPartView({
             part.asOf && <p className="source-note">Evidence as of {formatMonth(part.asOf)}</p>,
             ...(dashboard
               ? [
-                  <p key="dashboard" className="series-dashboard-link">
-                    <a className="text-link" href={dashboard.href}>
-                      {dashboard.label}
-                    </a>
-                  </p>,
+                  guide ? (
+                    <p key="dashboard" className="series-dashboard-link s2-dash">
+                      <a className="btn btn-secondary" href={dashboard.href}>
+                        {dashboard.label}
+                      </a>
+                    </p>
+                  ) : (
+                    <p key="dashboard" className="series-dashboard-link">
+                      <a className="text-link" href={dashboard.href}>
+                        {dashboard.label}
+                      </a>
+                    </p>
+                  ),
                 ]
               : []),
-            <nav className="series-toc" aria-label="On this page">
+            !guide && <nav className="series-toc" aria-label="On this page">
               <a href="#explainer">In plain words</a>
               {part.data && part.meta.data && <a href="#data">{part.meta.data.label}</a>}
               <a href="#brief">Full brief</a>
@@ -90,14 +106,16 @@ export default function SeriesPartView({
           )}
         </header>
 
-        <section id="explainer" className="section series-block">
-          <div className="container">
-            <h2 className="section-title">In plain words</h2>
-            <div className="prose md" dangerouslySetInnerHTML={{ __html: part.explainerHtml }} />
-          </div>
-        </section>
+        {guide ?? (
+          <section id="explainer" className="section series-block">
+            <div className="container">
+              <h2 className="section-title">In plain words</h2>
+              <div className="prose md" dangerouslySetInnerHTML={{ __html: part.explainerHtml }} />
+            </div>
+          </section>
+        )}
 
-        {part.data && part.meta.data && (
+        {!guide && part.data && part.meta.data && (
           <section id="data" className="section series-block">
             <div className="container">
               <h2 className="section-title">{part.meta.data.label}</h2>
@@ -109,17 +127,19 @@ export default function SeriesPartView({
           </section>
         )}
 
-        <section id="brief" className="section series-block">
-          <div className="container">
-            <h2 className="section-title">Full brief</h2>
-            <details className="disclosure brief-disclosure">
-              <summary>Read the full brief</summary>
-              <div className="disclosure-body prose md" dangerouslySetInnerHTML={{ __html: part.briefHtml }} />
-            </details>
-          </div>
-        </section>
+        {!guide && (
+          <section id="brief" className="section series-block">
+            <div className="container">
+              <h2 className="section-title">Full brief</h2>
+              <details className="disclosure brief-disclosure">
+                <summary>Read the full brief</summary>
+                <div className="disclosure-body prose md" dangerouslySetInnerHTML={{ __html: part.briefHtml }} />
+              </details>
+            </div>
+          </section>
+        )}
 
-        {part.methodHtml && (
+        {!guide && part.methodHtml && (
           <section id="method" className="section series-block">
             <div className="container">
               <h2 className="section-title">Method and decisions</h2>
@@ -134,18 +154,20 @@ export default function SeriesPartView({
           </section>
         )}
 
-        <section id="sources" className="section series-block">
-          <div className="container">
-            <h2 className="section-title">Sources</h2>
-            <SourcesList sources={part.sources} />
-            {part.sourceNotesHtml && (
-              <details className="disclosure">
-                <summary>Notes on the sources</summary>
-                <div className="disclosure-body prose md" dangerouslySetInnerHTML={{ __html: part.sourceNotesHtml }} />
-              </details>
-            )}
-          </div>
-        </section>
+        {!guide && (
+          <section id="sources" className="section series-block">
+            <div className="container">
+              <h2 className="section-title">Sources</h2>
+              <SourcesList sources={part.sources} />
+              {part.sourceNotesHtml && (
+                <details className="disclosure">
+                  <summary>Notes on the sources</summary>
+                  <div className="disclosure-body prose md" dangerouslySetInnerHTML={{ __html: part.sourceNotesHtml }} />
+                </details>
+              )}
+            </div>
+          </section>
+        )}
 
         <nav className="section series-pager" aria-label="Series">
           <div className="container series-pager-inner">

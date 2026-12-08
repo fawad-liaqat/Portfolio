@@ -32,8 +32,8 @@ export const series2Parts: Series2Part[] = [
     title: "Identity: digitized or digital",
     scope:
       "What separates a digitized ID from a digital ID, where Pakistan stands, and who is left out.",
-    // From the heading "How it works: Pakistan proves identity well in
-    // person, and only in pieces remotely" in part1/brief.md.
+    // From the heading "Pakistan proves identity well in person, and only in
+    // pieces remotely" in part1/brief.md (step 1).
     finding: "Pakistan proves identity well in person, and only in pieces remotely.",
     dashboardTab: "identity",
   },
@@ -42,8 +42,8 @@ export const series2Parts: Series2Part[] = [
     title: "Layers in motion",
     scope:
       "How the layers of digital public infrastructure hand off to each other, and where each handoff breaks.",
-    // From the heading "Where the friction lies: the flows break at the
-    // handoffs, not inside the layers" in part2/brief.md.
+    // From the takeaway "The flows break at the handoffs, not inside the
+    // layers" in part2/brief.md (step 2).
     finding: "The flows break at the handoffs, not inside the layers.",
     dashboardTab: "layers",
   },
