@@ -14,14 +14,14 @@
 - Each step records layer, what happens, friction, friction type, who fixes it. Friction is "sourced" when a source documents it, "analysis" when it is my reasoning from the design.
 
 ## Evidence rules
-- Every source cited was opened during this research. Leads from the v1 explainer were re-opened, not copied.
+- Every source cited was opened during this research. Leads from the v1 explainer were opened again, not copied.
 - BISP's own website opens but does not publish a current beneficiary count. Programme numbers therefore come from the President's Secretariat (Primary), and press reports of BISP and SBP officials (Secondary).
 - My calculations are marked: Rs280 as 1.9% of Rs14,500; Rs1,500 to Rs2,000 as 10% to 14%; deductions five to seven times the fee.
 - Consent is mentioned only where a handoff needs it. Part 3 covers consent in each layer.
 
 ## What was excluded and why
 - Series 1 findings (layer ratings, open banking clause by clause review, G2P casebook) are referred to, not repeated.
-- The K-FIS 2024 SMS and SIM ownership figures were not used because the report could not be re-opened this session.
+- The K-FIS 2024 SMS and SIM ownership figures were not used because the report could not be opened again this session.
 - India's AePS and Brazil's Pix fraud return mechanism were left out: no primary page could be opened in time.
 - The 2022 World Bank evaluation predates wallets; it is used for the agent and queue mechanism, not current levels.
 - Findex "received a government payment into an account" (4.1 for Pakistan) was not used: column alignment in the extracted text was uncertain.

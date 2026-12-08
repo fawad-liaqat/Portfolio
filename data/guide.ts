@@ -53,7 +53,7 @@ export const guide = {
 export const workGroups = {
   title: "Series, articles and projects",
   series: {
-    label: "Series",
+    label: "Series 1",
     hook: "The big picture in four short parts. New here? Start with Part 1.",
   },
   /** Series 2. Its hook is the owner's line in data/series2.ts. */
