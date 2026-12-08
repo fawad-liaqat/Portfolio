@@ -31,8 +31,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!part) return {};
   const title = `Series 2, Part ${part.meta.number}: ${part.title} · ${siteConfig.name}`;
   const description = part.meta.finding ?? part.meta.scope;
-  // No share image of its own yet, so the site's image is used.
-  const image = { url: "/og.png", width: 1200, height: 630, alt: `${series2Title}, Part ${part.meta.number}` };
+  // Share image made by scripts/make-series-og.py --series 2.
+  const image = {
+    url: `/og/series2-part-${part.meta.number}.png`,
+    width: 1200,
+    height: 630,
+    alt: `${series2Title}, Part ${part.meta.number}`,
+  };
   return {
     title,
     description,

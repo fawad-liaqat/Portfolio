@@ -1,14 +1,17 @@
 """
-Makes one share image (1200x630) per published series part:
-public/og/series-part-N.png. Same look as public/og.png (scripts/make-og.py).
+Makes one share image (1200x630) per series part:
+public/og/series-part-N.png for Series 1 and public/og/series2-part-N.png
+for Series 2. Same look as public/og.png (scripts/make-og.py).
 
 How to rerun (from the repo root, normal user, no admin rights needed),
 after a part's title or finding changes, or a new part is added:
 
-    python scripts/make-series-og.py
+    python scripts/make-series-og.py            (Series 1)
+    python scripts/make-series-og.py --series 2 (Series 2)
 
-Reads: the first heading of content/series/partN/brief.md (title) and the
-`finding` for that part in data/series.ts. Writes only public/og/*.png.
+Reads: the first heading of the part's brief.md (content/series/partN/ or
+content/series2/partN/) and its `finding` in data/series.ts or
+data/series2.ts. Writes only public/og/*.png.
 Needs Python with `playwright` and Google Chrome (set CHROME_PATH if Chrome
 is not at /usr/bin/google-chrome). Fonts load from Google Fonts; on a
 machine without internet, set OG_FONT_CSS to a CSS file with @font-face
@@ -17,12 +20,17 @@ rules for Space Grotesk, Inter and IBM Plex Mono.
 import html
 import os
 import re
+import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-SERIES_TS = (ROOT / "data" / "series.ts").read_text(encoding="utf-8")
+SERIES = 2 if sys.argv[1:3] == ["--series", "2"] else 1
+SERIES_TS = (ROOT / "data" / ("series2.ts" if SERIES == 2 else "series.ts")).read_text(encoding="utf-8")
+CONTENT = ROOT / "content" / ("series2" if SERIES == 2 else "series")
+PREFIX = "series2-part" if SERIES == 2 else "series-part"
+LABEL = "Series 2 · Part" if SERIES == 2 else "Part"
 SITE_TS = (ROOT / "data" / "site.ts").read_text(encoding="utf-8")
 OUT = ROOT / "public" / "og"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -76,7 +84,7 @@ def page(n: int, title: str, find: str) -> str:
                   height: 6px; border-radius: 6px; background: linear-gradient(90deg, transparent, #4FE3C1); }}
 </style></head><body>
   <div class="top"><span class="name">{html.escape(name)}</span>
-    <span class="part">Part {n} of {total}</span></div>
+    <span class="part">{LABEL} {n} of {total}</span></div>
   <h1>{html.escape(title)}</h1>
   {f'<p class="finding">{html.escape(find)}</p>' if find else ''}
   <div class="rail"></div>
@@ -90,7 +98,7 @@ with sync_playwright() as p:
     )
     tab = browser.new_page(viewport={"width": 1200, "height": 630})
     for n in range(1, total + 1):
-        brief = ROOT / "content" / "series" / f"part{n}" / "brief.md"
+        brief = CONTENT / f"part{n}" / "brief.md"
         if not brief.exists():
             print(f"Part {n}: not published, skipped")
             continue
@@ -98,7 +106,7 @@ with sync_playwright() as p:
         tab.set_content(page(n, title, finding(n)), wait_until="networkidle")
         tab.evaluate("document.fonts.ready")
         tab.wait_for_timeout(300)
-        out = OUT / f"series-part-{n}.png"
+        out = OUT / f"{PREFIX}-{n}.png"
         tab.screenshot(path=str(out))
         print(f"Wrote {out}")
     browser.close()
