@@ -66,10 +66,10 @@
       "what": "Prove the customer is who they claim to be",
       "pakistan_draft": "NADRA BVS, then bank OTP to registered mobile, relayed but not stored by provider (s7.2)",
       "india": "Aggregator may not access customer credentials (para 14(9))",
-      "brazil": "Consent, authentication and confirmation run without interruption (art 8)",
+      "brazil": "Consent, authentication and confirmation run in sequence (art 8); the 'without interruption' rule was dropped on 22 Oct 2026",
       "uk": "Strong customer authentication; banks may exempt customers from reauthenticating with them (FCA)",
       "what_can_fail": "Shared or missing SIM; 58% of women own a phone vs 93% of men (2024)",
-      "source": "S1, S4, S12, S19, S33"
+      "source": "S1, S4, S12, S19, S33, S36"
     },
     {
       "stage": "Grant",
@@ -116,10 +116,10 @@
       "what": "The customer switches it off",
       "pakistan_draft": "Online dashboard (s7.4); any time, effective when bank or provider receives it (s7.5); delete within 30 days (s13(ii)); bank liable if it fails to honour revocation (s8.1)",
       "india": "Revocation including parts of the information (para 20)",
-      "brazil": "Any time, through at least the same channel; immediate for data, within one day for payments; bank may not nudge revocation except for fraud (art 15)",
+      "brazil": "Any time, through at least the same channel; immediate for data, within one day for payments; bank may not propose revocation, and since 22 Oct 2026 a well founded fraud suspicion voids the consent (art 15)",
       "uk": "Series of payments can be withdrawn at any time (reg 67)",
       "what_can_fail": "Needs an app and a smartphone",
-      "source": "S1, S4, S12, S17"
+      "source": "S1, S4, S12, S17, S36"
     },
     {
       "stage": "Redress",

@@ -46,7 +46,7 @@ The jump that matters for inclusion is from rung 3 to rung 5: from "come to us" 
 
 PTA allows SIM sales, duplicates and transfers only after online verification against NADRA [S21]. The State Bank's 2025 onboarding framework makes biometric verification the primary check at a branch, with account opening systems integrated with a NADRA biometric module and connected to a biometric device [S17, pp. 6 to 7]. BISP pays its beneficiaries, mostly women, through biometric checks; the World Bank evaluated that switch from a 2016 baseline to 2019 [S22, pp. 5 and 8].
 
-**Rung 4 is being stepped onto.** NADRA's Digital Identity Regulations 2025 give the digital CNIC in the Pak ID app the same legal status as the card, and Regulation 10 requires entities to accept it. In March 2026 NADRA said several offices and service providers were still refusing it [S9].
+**Rung 4 is being stepped onto.** NADRA says its Digital Identity Regulations 2025, issued in October 2025 [S13], give the digital CNIC in the Pak ID app the same legal status as the card, and that Regulation 10 requires entities to accept it. In March 2026 NADRA said several offices and service providers were still refusing it [S9].
 
 A World Bank project document reported 849,177 digital IDs issued from August to December 2025, as cited in the press [S16]. NADRA reports more than 12 million Pak ID app downloads [S6]. From August 2026, NADRA began issuing a chipless card with a signed QR code, read by the Pak ID app.
 
@@ -62,7 +62,7 @@ So remote proof exists, but it runs through bank apps on smartphones, one instit
 
 NADRA issued regulations for a National Data Exchange Layer in 2025 [S13]. Under the World Bank funded Digital Economy Enhancement Project, single sign on has been integrated with that layer, and by October 2026 ten priority public services had been selected [S15].
 
-The project's January 2025 report showed zero transactions on the exchange layer against a target of more than 13 million, and the project closes in July 2028 [S14, pp. 4 and 6]. A later project report, as cited in the press, put the layer at 1.2 million transactions with seven entities connected as of January 2026 [S16]. There is still no personal data protection law; the bill has been a draft since 2018 [S35] [S34].
+The project's January 2025 report showed zero transactions on the exchange layer against a target of more than 13 million, and the project closes in July 2028 [S14, pp. 4 and 6]. A later project report, as cited in the press, put the layer at 1.2 million transactions with seven entities connected as of January 2026 [S16]. There is still no personal data protection law; the bill has been a draft since 2018 [S36] [S35] [S34].
 
 ## How it works: identity hands a verified person to payments and to data sharing
 
@@ -185,3 +185,4 @@ Primary means the issuing body's own document or data. Secondary means reporting
 - [S33] Biometric Update, Ethiopia mandatory digital ID for banking. Secondary.
 - [S34] Biometric Update, Pakistan fast tracks digital identity. Secondary.
 - [S35] Dawn, data protection bill still a draft. Secondary.
+- [S36] Ministry of IT and Telecommunication, Personal Data Protection Bill 2018 draft. Primary.

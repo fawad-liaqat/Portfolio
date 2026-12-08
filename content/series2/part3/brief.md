@@ -16,7 +16,7 @@ Consent is the gate at each crossing between layers. The table shows, for Pakist
 
 | Crossing | What consent does | The gate in Pakistan | Where the friction sits |
 |---|---|---|---|
-| Into identity (a check against NADRA) | Permits a check against the ID database | A NADRA passcode to the registered mobile counts as consent for each verification [S24] | Described only in press reports, not a published rule [S24] |
+| Into identity (a check against NADRA) | Permits a check against the ID database | NADRA said in 2023 that a passcode to the registered mobile counts as consent for each verification [S24] | Described only in press reports, not a published rule [S24] |
 | Identity to data sharing | Opens the consent journey | The draft runs NADRA BVS, then an OTP to the registered mobile [S1, s. 7.2] | Two identity checks and one SIM must all work |
 | Into payments | Authorises one payment or a series | PIN per payment; the draft adds daily and monthly limits for third party payments [S1, s. 7]; Raast Request to Pay is approved per request [S30] | No Raast recurring mandate found; banks run direct debits outside Raast [S35, p. 26] |
 | Payments to data sharing | Lets a third party read account data for a purpose and period | Explicit, specific, time bound [S1, s. 7] | No maximum period; consent is managed in apps |
@@ -24,7 +24,7 @@ Consent is the gate at each crossing between layers. The table shows, for Pakist
 
 ## How it works: in the identity layer, consent is a passcode practice, not a published rule
 
-Since 2 March 2023, NADRA's "Ijazat Ap Ki" service sends a six digit passcode to the citizen's registered mobile for each verification request, and sharing the passcode counts as consent [S24]. That is a real control, and it works on any phone. But I found it described only in press reports, not in a published regulation [S24].
+NADRA said that from 2 March 2023 its "Ijazat Ap Ki" service would send a six digit passcode to the citizen's registered mobile for each verification request, and that sharing the passcode counts as consent [S24]. That is a real control, and it works on any phone. But I found it described only in press reports, not in a published regulation [S24].
 
 NADRA also issued Digital Identity Regulations 2025 and National Data Exchange Layer Regulations 2025 in October 2025 [S25]. An opinion piece describes the exchange layer as "built with consent based data sharing and transaction logging" [S26], but I could not find the text of either regulation, so I cannot say what they require.
 
@@ -89,14 +89,14 @@ These figures describe the population, not open banking users. At the inform sta
 
 These are my proposals for the final rules, not findings.
 
-1. **Proposal: revoke without an app.** Allow revocation by SMS, IVR or at a branch. NADRA already treats an SMS passcode as consent [S24], and the draft already lets customers check complaints by SMS and complain in branch [S1, Annexure A].
-   - Evidence it works: Brazil requires revocation through at least the same channel used to grant it, immediately for data and within a day for payments, and bars the bank from nudging customers to revoke unless it suspects fraud [S12, art. 15]. India allows partial revocation [S4, para 20].
+1. **Proposal: revoke without an app.** Allow revocation by SMS, IVR or at a branch. NADRA said in 2023 that it treats an SMS passcode as consent [S24], and the draft already lets customers check complaints by SMS and complain in branch [S1, Annexure A].
+   - Evidence it works: Brazil requires revocation through at least the same channel used to grant it, immediately for data and within a day for payments, and bars the bank from proposing that customers revoke [S12, art. 15]. Since 22 October 2026 that ban has no fraud exception; instead, an institution with a well founded suspicion of fraud must treat the consent as void [S36, art. 15 §2 and §5]. India allows partial revocation [S4, para 20].
    - What changes for the customer: a consent can be stopped by text, phone call or at a branch, without a smartphone.
 2. **Proposal: cap consent duration, with easy renewal.** Set a maximum period, renewed with one confirmation, so consents do not run forever unnoticed.
    - Evidence it works: Brazil capped validity at 12 months in 2020 [S12, art. 10 §1]; since October 2023 institutions may offer longer periods, and renewal takes one confirmation in the receiving institution's app [S13]. UK providers must reconfirm consent at least every 90 days, while banks may stop asking for reauthentication [S19].
    - What changes for the customer: an old permission cannot keep running in the background, and renewing a wanted one takes one step.
 3. **Proposal: a short Urdu summary with read aloud.** Show five lines before the consent screen: who, what data, why, until when, how to stop.
-   - Evidence it works: India requires the aggregator to explain each field and the right to complain at the moment of consent [S4, para 19]. Brazil requires "clear, objective and suitable language" [S12, art. 10 §1], bans consent by standard agreement, pre ticked box or presumption [S12, art. 10 §3], and splits the journey into consent, authentication and confirmation, run without interruption [S12, art. 8].
+   - Evidence it works: India requires the aggregator to explain each field and the right to complain at the moment of consent [S4, para 19]. Brazil requires "clear, objective and suitable language" [S12, art. 10 §1], bans consent by standard agreement, pre ticked box or presumption [S12, art. 10 §3], and splits the journey into consent, authentication and confirmation, run in sequence [S12, art. 8]; until October 2026 the stages also had to run without interruption [S36, art. 8].
    - What changes for the customer: who gets the data and how to stop it can be heard in Urdu, so the screen no longer assumes reading ability.
 4. **Proposal: monthly public data.** RPP publishes active consents, revocations, disputes and hub availability each month.
    - Evidence it works: Open Banking Limited reported 40.16 million payments and 18.81 million user connections in June 2026, and more than one billion payments since launch [S22]. Brazil reported 96 million accounts connected and more than 154 million active consents at end 2025 [S15, p. 103]; a consultancy study puts active consents at 288.2 million in October 2026 [S16], a secondary figure. India's aggregators linked 372.57 million accounts and fulfilled 627.60 million consents by 31 October 2026 [S7], and Sahamati estimates they supported ₹3.82 lakh crore of loans in FY26 [S8]. Connections and consents are not unique people, and none of the three publishes unique users.
@@ -120,7 +120,7 @@ Sahamati's example adds data range, how long the receiver may keep the data (15 
 - **A go live date for banks.** The draft obliges every bank, microfinance bank and EMI to expose APIs [S1, s. 5.1] but sets no deadline. The UK began with a timetable in a CMA order [S23].
 - **A pricing rule between banks and providers.** RPP may not charge providers, and customers paying a business pay nothing. But prices between banks and providers need only be "reasonable" and "mutually agreed" with the banks' representative body [S1, s. 15, p. 12], which hands the incumbents a veto. Brazil bans reimbursement for payment initiation calls and for at least two registration data calls a month per customer [S12, art. 43].
 - **An availability standard for the Raast hub.** Providers must use the hub [S1, s. 5.4], which makes it a single point of failure. The draft sets no uptime standard and no fallback, and leaves technical standards to RPP [S1, s. 5.4]; it only requires providers to report outages over 30 minutes to SBP within two hours [S1, s. 10(viii)]. Open Banking Limited publishes API availability: 99.80 percent weighted in June 2026 [S22].
-- **A data protection law.** The draft relies on SBP circulars and on "data protection standards/laws issued from time to time" [S1, s. 10(i), 13(i)]. The Personal Data Protection Bill has been a draft since 2018 [S34]. The Incident Register is also internal [S1, s. 8.2], while Sahamati and Open Banking Limited publish monthly [S7] [S22].
+- **A data protection law.** The draft relies on SBP circulars and on "data protection standards/laws issued from time to time" [S1, s. 10(i), 13(i)]. The Personal Data Protection Bill has been a draft since 2018 [S34] [S37]. The Incident Register is also internal [S1, s. 8.2], while Sahamati and Open Banking Limited publish monthly [S7] [S22].
 
 ## What changes for the customer: consent that can be understood, limited and withdrawn without an app
 
@@ -138,7 +138,7 @@ Pakistan built the rails. Adoption is the hard part, and it is decided where one
 
 - The draft may change after consultation [S2].
 - NADRA's passcode consent rests on press reports; the 2025 identity regulations were not found in full.
-- I read the 2020 English text of Brazil's Joint Resolution 1; later amendments may change article numbers.
+- I read the 2020 English text of Brazil's Joint Resolution 1 and checked each cited article against the Central Bank's consolidated text as amended to 22 October 2026 [S36]; articles 8 and 15 changed, article numbers did not.
 - Adoption figures count accounts, consents or connections, not people.
 - UK evidence comes from a regime in transition. Its oversight committee, JROC, has been wound down, the FCA now leads, and a not for profit body without enforcement powers will set standards [S20, pp. 3 to 4]. The FCA said it would consult on a long term framework by the end of 2026, subject to new legislation [S21].
 - Where the draft already matches its peers, I left the comparison out of the main text. India and the UK also forbid providers from holding bank credentials [S4, para 14(9)] [S18, reg. 70(3)]. India gives one month for redress, then appeal to RBI [S4, paras 38, 39]. India writes identity consent into statute: a requesting entity must tell the person what will be shared, how it will be used and what the alternatives are [S9, s. 8(2)(a) and 8(3)], and offline verification carries the same duty [S9, s. 8A].
@@ -180,5 +180,7 @@ Pakistan built the rails. Adoption is the hard part, and it is decided where one
 - [S33] GSMA, Mobile Gender Gap Report 2025. Primary.
 - [S34] Dawn, "Pakistan's privacy debate", August 2026. Secondary.
 - [S35] SBP, Annual Payment Systems Review FY26. Primary.
+- [S36] Banco Central do Brasil, Joint Resolution 1 consolidated to 22 October 2026. Primary.
+- [S37] Ministry of IT and Telecommunication, Personal Data Protection Bill 2018 draft. Primary.
 
 Links are in the sources table for this part.

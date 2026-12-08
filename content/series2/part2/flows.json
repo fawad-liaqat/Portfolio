@@ -3,12 +3,13 @@
   "flow": "g2p",
   "step": 1,
   "layer": "Identity",
-  "what": "The beneficiary, a woman (BISP pays women by design), is linked by CNIC to BISP's registry as an enrolled Benazir Kafaalat beneficiary (Rs14,500 a quarter; 12m households per the President's Secretariat, 10.2m beneficiaries per Dawn).",
+  "what": "The beneficiary, a woman (BISP pays women by design), is linked by CNIC to BISP's registry as an enrolled Benazir Kafaalat beneficiary (Rs14,500 a quarter; 12m households per the President's Secretariat; 10.20m beneficiaries to March 2026 per the Finance Division's Economic Survey, as Dawn also reported).",
   "friction": "In 2021 officials said under 7% of beneficiaries could not be verified by fingerprint because of age and occupation; they got 16 attempts before referral to a bank.",
   "friction_type": "sourced",
   "who_fixes": "NADRA, BISP",
   "source": [
    "S4",
+   "S36",
    "S3",
    "S16"
   ]
@@ -47,13 +48,15 @@
   "step": 4,
   "layer": "Payments",
   "what": "Government credits the stipend. BISP payments moved to wallets in July 2026; over 84% of G2P transaction volume runs on Raast.",
-  "friction": "Whether BISP credits travel over Raast is not confirmed; in Oct 2025 BISP said funds would move 'through RAAST', a plan. SBP's FY26 review does not mention BISP.",
+  "friction": "Whether BISP credits travel over Raast is not confirmed; in Oct 2025 BISP said funds would move 'through RAAST', a plan. SBP's FY26 review does not mention BISP, and the Economic Survey names partner institutions, not Raast, for wallet transaction processing. An SBP circular routes BISP Sahulat bank accounts in an eight city pilot through RAAST/IBFT; it does not cover wallets.",
   "friction_type": "sourced",
   "who_fixes": "Finance Division, SBP, BISP",
   "source": [
    "S12",
    "S11",
-   "S19"
+   "S19",
+   "S36",
+   "S37"
   ]
  },
  {
@@ -92,6 +95,7 @@
   "friction_type": "sourced",
   "who_fixes": "Partner banks, BISP, SBP",
   "source": [
+   "S35",
    "S9",
    "S10",
    "S3",
@@ -116,10 +120,11 @@
   "step": 9,
   "layer": "Payments",
   "what": "Better ending: the beneficiary spends inside the wallet by Raast QR or transfer instead of withdrawing.",
-  "friction": "Raast transfers from the wallet are free and 1.73m merchants actively use Raast QR, but no data shows how many BISP women spend digitally.",
+  "friction": "Raast transfers from the wallet are free and 1.73m merchants actively use Raast QR, but no data shows how many BISP beneficiaries spend digitally.",
   "friction_type": "analysis",
   "who_fixes": "SBP, banks, BISP",
   "source": [
+   "S35",
    "S9",
    "S12"
   ]

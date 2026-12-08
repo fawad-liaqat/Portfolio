@@ -35,7 +35,7 @@ These rules are my reading of how the layers connect in Pakistan.
 
 ## How it works, flow 1: a BISP payment can arrive in seconds and still fail at the agent
 
-The beneficiary, a woman, is enrolled in the Benazir Kafaalat programme; BISP pays women by design. The President's Secretariat reported in June 2026 that the quarterly stipend of Rs14,500 reaches 12 million households, with a planned rise to Rs18,000 from January 2027 [S4]. Dawn, in August 2026, put beneficiaries at 10.2 million [S3]. BISP's own website does not publish a current count, so I report both.
+The beneficiary, a woman, is enrolled in the Benazir Kafaalat programme; BISP pays women by design. The President's Secretariat reported in June 2026 that the quarterly stipend of Rs14,500 reaches 12 million households, with a planned rise to Rs18,000 from January 2027 [S4]. The Finance Division's Economic Survey counts 10.20 million beneficiaries of the cash transfer in FY2026, to March 2026 [S36, pp. 280 to 281], the figure Dawn also reported in August 2026 [S3]. One figure counts households and the other beneficiaries, and BISP's own website publishes no current count, so I report both.
 
 **Step 1. Identity: the beneficiary is enrolled.** Fingerprints are the weak point. In 2021 officials told a Senate committee that under 7 percent of beneficiaries could not be verified because of age and occupation, and were given 16 attempts before referral to a bank [S16].
 
@@ -49,7 +49,7 @@ By October 2026, BISP's Secretary reported 9.7 million SIMs activated and 9.3 mi
 
 Whether BISP credits themselves travel over Raast is not confirmed. In October 2025, reporting BISP's briefing to a National Assembly committee, Dawn wrote that funds would be held at the State Bank "before their transfer to beneficiaries through RAAST" [S11]. That was a plan.
 
-I found no BISP, SBP or Finance Division document confirming it is how the money moves now, and the State Bank's FY26 payments review does not mention BISP [S19]. From 16 November 2026, payments from Asaan Assignment Accounts were to go through Raast and cheques on them stopped [S13] [S14]; those are government spending accounts, not BISP wallets.
+I found no BISP, SBP or Finance Division document confirming that wallet credits move over Raast now. The State Bank's FY26 payments review does not mention BISP [S19], and the Finance Division's Economic Survey says partner institutions handle wallet creation, activation and transaction processing, without naming Raast [S36, p. 282]. The one official mention I found is narrower: a July 2025 SBP circular says that for BISP Sahulat bank accounts, piloted in eight cities, BISP will disburse "through RAAST/IBFT" [S37]. From 16 November 2026, payments from Asaan Assignment Accounts were to go through Raast and cheques on them stopped [S13] [S14]; those are government spending accounts, not BISP wallets.
 
 **Step 5. Enablers: an SMS confirms the money arrived.** BISP sends an SMS when funds land and another at withdrawal, and tells beneficiaries to quote the SMS if an agent underpays [S8]. Friction (analysis): the safeguard assumes the message is read on a phone the beneficiary controls. BISP warns that 8171 is its only official number [S10], a sign that fake messages circulate.
 
@@ -57,15 +57,15 @@ I found no BISP, SBP or Finance Division document confirming it is how the money
 
 Rule 3 in action: Raast and the wallet worked, the identity layer did not, and the payment was useless that day. A 2022 World Bank evaluation found that 9.5 percent of women paid under the biometric system reported having to return because of a long queue, and the share "very satisfied" fell from 72 to 54 percent [S17, pp. 14 and 16].
 
-**Step 7. Enablers: the agent hands over cash, minus deductions.** In July 2026 the State Bank's Deputy Governor told a National Assembly committee that the cash withdrawal fee on the interoperable wallet would be fixed at Rs280, while "online transfers and RAAST transactions would remain free" [S9]. By August, Dawn reported a standard Rs280 charge on each cash withdrawal [S10].
+**Step 7. Enablers: the agent hands over cash, minus deductions.** On 9 July 2026 the State Bank's Deputy Governor told the National Assembly's Standing Committee on Poverty Alleviation and Social Safety that "the transaction cost would be fixed at Rs. 280" for cash withdrawals from the wallet, while "online transfers and RAAST fund transfers would remain entirely free of charge" [S35] [S9]. The State Bank is to notify a schedule of charges every six months [S35]. By August, Dawn reported a standard Rs280 charge on each cash withdrawal [S10].
 
-Rs280 is 1.9 percent of Rs14,500 (my calculation from [S9] and [S4]). But Dawn found agents in Sindh deducting Rs1,500 to Rs2,000 a payment, and in one case Rs11,620 [S3]. That is 10 to 14 percent of the stipend (my calculation from [S3]).
+Rs280 is 1.9 percent of Rs14,500 (my calculation from [S35] and [S4]). But Dawn found agents in Sindh deducting Rs1,500 to Rs2,000 a payment, and in one case Rs11,620 [S3]. That is 10 to 14 percent of the stipend (my calculation from [S3]).
 
 The World Bank's 2022 evaluation found 48 percent of endline households reported side payments, almost all to retail agents. It noted BISP's limited capacity to monitor agents in the field [S17, pp. 12 to 13].
 
 **Step 8. Enablers: the complaint.** BISP's helpline is 0800-26477 [S8]. In Sindh, the Integrated Grievance Management System did not hold details of the July 2026 disbursement, so officials could not check deduction complaints for that cycle [S3]. Friction: the grievance layer had no access to the payment layer's data.
 
-**Step 9. Payments: the better ending is spending inside the wallet.** Paying a shop by Raast QR avoids the agent, the Rs280 fee and the deduction. The rules already favour this: Raast transfers from the wallet are free [S9]. The Finance Ministry counts 1.73 million merchants actively using Raast QR [S12]. Friction: nothing I found measures how many BISP beneficiaries spend digitally.
+**Step 9. Payments: the better ending is spending inside the wallet.** Paying a shop by Raast QR avoids the agent, the Rs280 fee and the deduction. The rules already favour this: Raast transfers from the wallet are free [S35]. The Finance Ministry counts 1.73 million merchants actively using Raast QR [S12]. Friction: nothing I found measures how many BISP beneficiaries spend digitally.
 
 | Step | Layer | Who fixes it |
 |---|---|---|
@@ -105,7 +105,7 @@ Friction: the draft names no offline route. Yet 46.1 million users are registere
 
 **Step 9. Enablers: redress.** Complaints must be acknowledged within an hour and disputes resolved within 30 days. The burden of proof sits with the bank and provider [S20, Annexure A, pp. 14 to 15; s. 8.2, p. 9].
 
-**Step 10. Enablers: law.** If data is misused outside the regulated chain, there is no data protection law to turn to. The bill has "sat in draft form since 2018" [S23].
+**Step 10. Enablers: law.** If data is misused outside the regulated chain, there is no data protection law to turn to. The bill has "sat in draft form since 2018" [S23] [S38].
 
 | Step | Layer | Who fixes it |
 |---|---|---|
@@ -124,7 +124,7 @@ Friction: the draft names no offline route. Yet 46.1 million users are registere
 
 **Identity is called twice in Flow 1 and once in Flow 2, and each call can fail.** The Charsadda outage stopped payments that had already arrived [S15].
 
-**The branchless agent is where value leaks.** Pakistan has 837,244 branchless banking agents [S19, p. 9]. Deductions of Rs1,500 to Rs2,000 [S3] are five to seven times the official Rs280 fee (my calculation from [S3] and [S9]). Side payments rose when biometric payments pushed women toward retail agents [S17, p. 12].
+**The branchless agent is where value leaks.** Pakistan has 837,244 branchless banking agents [S19, p. 9]. Deductions of Rs1,500 to Rs2,000 [S3] are five to seven times the official Rs280 fee (my calculation from [S3] and [S35]). Side payments rose when biometric payments pushed women toward retail agents [S17, p. 12].
 
 **Activation was the bottleneck, and the bottleneck may now be cash out.** Sindh's 30 percent activation in August [S3] against 9.7 million activated nationally in October [S5] suggests the problem is moving from opening wallets to what women do with them (analysis).
 
@@ -138,11 +138,11 @@ These are my proposals, not findings.
 
 1. **Proposal: measure cash out and complaints, not only percent digital.** "Paid into a wallet" counts as digital even if every rupee leaves through an agent minutes later. BISP and SBP could publish, each quarter, the share of stipend withdrawn within a week, the share spent by QR or transfer, complaints received and resolved, and deductions reported.
    - What changes for the customer: problems at the agent, and complaints made, are counted and visible rather than lost.
-2. **Proposal: make the agent fee visible.** Put "Fee Rs280. Nothing more." in the credit SMS and print it on the agent's receipt, with the helpline. The fee is fixed [S9]; women should be able to check it.
+2. **Proposal: make the agent fee visible.** Put "Fee Rs280. Nothing more." in the credit SMS and print it on the agent's receipt, with the helpline. The fee is fixed [S35]; beneficiaries should be able to check it.
    - What changes for the customer: the exact fee is known before reaching the agent, with proof in hand if more is taken.
 3. **Proposal: plan for NADRA being down.** BISP already routes fingerprint failures to bank branches [S17, p. 17]. During an outage, a time bound fallback could let a beneficiary withdraw with an OTP on the BISP SIM plus CNIC, with later reconciliation. This needs NADRA, SBP and banks to agree on liability.
    - What changes for the customer: an outage no longer means a wasted trip and going home without the money.
-4. **Proposal: make spending inside the wallet the default.** Raast transfers from the wallet are already free [S9]. Target Raast QR acceptance at shops near BISP campsites, and let bill payment run from the wallet.
+4. **Proposal: make spending inside the wallet the default.** Raast transfers from the wallet are already free [S35]. Target Raast QR acceptance at shops near BISP campsites, and let bill payment run from the wallet.
    - What changes for the customer: a shop or a bill can be paid straight from the wallet, with no agent, no fee and no deduction.
 
 **Evidence that these fixes work.** Brazil's state bank opened 100 million digital social savings accounts by November 2020, with a virtual debit card and QR payments built in [S31]. By April 2021 its president said more than half of recipients spent the benefit before withdrawing [S32]. That is proposal 4, already tried at scale.
@@ -167,7 +167,7 @@ Part 3 sets out the consent mechanism in the identity, payments and data sharing
 |---|---|---|---|
 | S1 | [UNDP: Digital public infrastructure](https://www.undp.org/digital/digital-public-infrastructure) | Primary | DPI definition and functions |
 | S2 | [UNDP: G20 Digital Ministers recognize DPI](https://www.undp.org/press-releases/g20-digital-ministers-recognize-digital-public-infrastructure-accelerator-global-goals) | Primary | G20 definition |
-| S3 | [Dawn: Price of collecting BISP stipend](https://dawn.com/news/2021629/price-of-collecting-bisp-stipend) | Secondary | Deductions, Sindh activation, grievance gap, 10.2m beneficiaries |
+| S3 | [Dawn: Price of collecting BISP stipend](https://dawn.com/news/2021629/price-of-collecting-bisp-stipend) | Secondary | Deductions, Sindh activation, grievance gap, 10.2m beneficiaries (also in S36) |
 | S4 | [President of Pakistan: First Lady briefed on BISP](https://president.gov.pk/first-lady-bibi-asifa-bhutto-zardari-briefed-on-benazir-income-support-programme-2) | Primary | Rs14,500 stipend, 12m households, Rs18,000 from Jan 2027 |
 | S5 | [The Nation: First Lady reviews BISP initiatives](https://www.nation.com.pk/29-Oct-2026/first-lady-reviews-bisp-initiatives-stresses-financial-inclusion-women-s-empowerment) | Secondary | 9.7m SIMs activated, 9.3m transacted |
 | S6 | [Business Recorder: 10.6m SIMs to be distributed](https://www.brecorder.com/news/amp/40393255) | Secondary | SIM rollout in three phases, individual accounts, interoperability |
@@ -198,3 +198,8 @@ Part 3 sets out the consent mechanism in the identity, payments and data sharing
 | S31 | [Mobile Time: Caixa reaches 100 million digital social savings accounts](https://www.mobiletime.com.br/coronavirus/04/11/2020/caixa-alcanca-a-marca-de-100-milhoes-de-poupancas-sociais-digitais/) | Secondary | Caixa Tem accounts, QR payments |
 | S32 | [Jornal Contábil: More than half of beneficiaries spend aid digitally](https://jornalcontabil.com.br/noticia/mais-da-metade-dos-beneficiarios-gasta-auxilio-de-forma-digital/) | Secondary | Spending before withdrawal |
 | S33 | [Banco Central do Brasil: Annual Report 2025](https://bcb.gov.br/content/publications/Annual_Report_docs/AR-2025.pdf) | Primary | Pix users, open finance customers |
+| S34 | [State Bank of Pakistan: Raast](https://www.sbp.org.pk/dfs/Raast.html) | Primary | Raast as the instant payment system for individuals, businesses and government |
+| S35 | [National Assembly of Pakistan: Standing Committee on Poverty Alleviation and Social Safety, 9 July 2026](https://na.gov.pk/en/pressrelease_detail.php?id=7921) | Primary | Rs280 cash withdrawal fee, Raast transfers free, charges notified every six months |
+| S36 | [Finance Division: Pakistan Economic Survey 2025-26, Social Protection](https://www.finance.gov.pk/survey/chapter_26/16_Social_Protection.pdf) | Primary | 10.20m cash transfer beneficiaries to March 2026 (pp. 280 to 281); partner institutions process wallet transactions (p. 282) |
+| S37 | [State Bank of Pakistan: BPRD Circular Letter No. 17 of 2025, BISP Sahulat Account](https://www.sbp.org.pk/bprd/2025/CL17.htm) | Primary | Pilot in eight cities; BISP disburses to these bank accounts through RAAST/IBFT |
+| S38 | [Ministry of IT and Telecommunication: Personal Data Protection Bill 2018, draft](https://moitt.gov.pk/SiteImage/Legislations/PERSONAL-DATA-PROTECTION-BILL-July-18-Draft.pdf) | Primary | Bill published as a draft in 2018 |

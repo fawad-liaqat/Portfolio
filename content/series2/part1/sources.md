@@ -35,3 +35,4 @@
 | S33 | [Biometric Update: Mandatory digital ID for banking policy goes into effect in Ethiopia](https://www.biometricupdate.com/202501/mandatory-digital-id-for-banking-policy-goes-into-effect-in-ethiopia) | Secondary | Bank accounts to be linked to Fayda by 31 December 2026 |
 | S34 | [Biometric Update: Pakistan fast tracks digital identity as Digital Nation Act takes effect](https://www.biometricupdate.com/202607/pakistan-fast-tracks-digital-identity-as-digital-nation-act-takes-effect) | Secondary | Prime Minister's push for unified digital ID; still no data protection law (July 2026) |
 | S35 | [Dawn: Personal data protection bill still a draft (August 2026)](https://www.dawn.com/news/2021159) | Secondary | Bill in draft since 2018 |
+| S36 | [Ministry of IT and Telecommunication: Personal Data Protection Bill 2018, draft](https://moitt.gov.pk/SiteImage/Legislations/PERSONAL-DATA-PROTECTION-BILL-July-18-Draft.pdf) | Primary | Bill published as a draft in 2018 |

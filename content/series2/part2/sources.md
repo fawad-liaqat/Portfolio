@@ -6,7 +6,7 @@ Primary means the issuing body's own document, page or data. Secondary means rep
 |---|---|---|---|
 | S1 | [UNDP: Digital public infrastructure](https://www.undp.org/digital/digital-public-infrastructure) | Primary | DPI definition and functions |
 | S2 | [UNDP: G20 Digital Ministers recognize DPI](https://www.undp.org/press-releases/g20-digital-ministers-recognize-digital-public-infrastructure-accelerator-global-goals) | Primary | G20 definition |
-| S3 | [Dawn: Price of collecting BISP stipend](https://dawn.com/news/2021629/price-of-collecting-bisp-stipend) | Secondary | Deductions, Sindh activation, grievance gap, 10.2m beneficiaries |
+| S3 | [Dawn: Price of collecting BISP stipend](https://dawn.com/news/2021629/price-of-collecting-bisp-stipend) | Secondary | Deductions, Sindh activation, grievance gap, 10.2m beneficiaries (also in S36) |
 | S4 | [President of Pakistan: First Lady briefed on BISP](https://president.gov.pk/first-lady-bibi-asifa-bhutto-zardari-briefed-on-benazir-income-support-programme-2) | Primary | Rs14,500 stipend, 12m households, Rs18,000 from Jan 2027 |
 | S5 | [The Nation: First Lady reviews BISP initiatives](https://www.nation.com.pk/29-Oct-2026/first-lady-reviews-bisp-initiatives-stresses-financial-inclusion-women-s-empowerment) | Secondary | 9.7m SIMs activated, 9.3m transacted |
 | S6 | [Business Recorder: 10.6m SIMs to be distributed](https://www.brecorder.com/news/amp/40393255) | Secondary | SIM rollout in three phases, individual accounts, interoperability |
@@ -37,3 +37,8 @@ Primary means the issuing body's own document, page or data. Secondary means rep
 | S31 | [Mobile Time: Caixa reaches 100 million digital social savings accounts](https://www.mobiletime.com.br/coronavirus/04/11/2020/caixa-alcanca-a-marca-de-100-milhoes-de-poupancas-sociais-digitais/) | Secondary | Caixa Tem accounts, QR payments |
 | S32 | [Jornal Contábil: More than half of beneficiaries spend aid digitally](https://jornalcontabil.com.br/noticia/mais-da-metade-dos-beneficiarios-gasta-auxilio-de-forma-digital/) | Secondary | Spending before withdrawal |
 | S33 | [Banco Central do Brasil: Annual Report 2025](https://bcb.gov.br/content/publications/Annual_Report_docs/AR-2025.pdf) | Primary | Pix users, open finance customers |
+| S34 | [State Bank of Pakistan: Raast](https://www.sbp.org.pk/dfs/Raast.html) | Primary | Raast as the instant payment system for individuals, businesses and government |
+| S35 | [National Assembly of Pakistan: Standing Committee on Poverty Alleviation and Social Safety, 9 July 2026](https://na.gov.pk/en/pressrelease_detail.php?id=7921) | Primary | Rs280 cash withdrawal fee, Raast transfers free, charges notified every six months |
+| S36 | [Finance Division: Pakistan Economic Survey 2025-26, Social Protection](https://www.finance.gov.pk/survey/chapter_26/16_Social_Protection.pdf) | Primary | 10.20m cash transfer beneficiaries to March 2026 (pp. 280 to 281); partner institutions process wallet transactions (p. 282) |
+| S37 | [State Bank of Pakistan: BPRD Circular Letter No. 17 of 2025, BISP Sahulat Account](https://www.sbp.org.pk/bprd/2025/CL17.htm) | Primary | Pilot in eight cities; BISP disburses to these bank accounts through RAAST/IBFT |
+| S38 | [Ministry of IT and Telecommunication: Personal Data Protection Bill 2018, draft](https://moitt.gov.pk/SiteImage/Legislations/PERSONAL-DATA-PROTECTION-BILL-July-18-Draft.pdf) | Primary | Bill published as a draft in 2018 |
