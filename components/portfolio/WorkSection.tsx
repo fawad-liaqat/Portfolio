@@ -1,6 +1,6 @@
 import { projects, type Project } from "@/data/projects";
 import { workGroups } from "@/data/guide";
-import SeriesSection from "@/components/series/SeriesSection";
+import SeriesSection, { Series2Section } from "@/components/series/SeriesSection";
 import ResearchSection from "./ResearchSection";
 
 const STATUS_LABELS: Record<Project["status"], string> = {
@@ -93,9 +93,9 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 /**
- * The Work section: one section with three groups, in this order:
- * Series (#series), Articles (#articles, also #research) and Projects
- * (#projects). Each group has a one line hook from data/guide.ts.
+ * The Work section: one section with four groups, in this order:
+ * Series (#series), Series 2 (#series-2), Articles (#articles, also
+ * #research) and Projects (#projects). Each group has a one line hook from data/guide.ts.
  */
 export default function WorkSection() {
   return (
@@ -106,18 +106,20 @@ export default function WorkSection() {
           <h2 className="section-title">{workGroups.title}</h2>
           <nav className="group-jump" aria-label="Parts of Work">
             <a href="#series">{workGroups.series.label}</a>
+            <a href="#series-2">{workGroups.series2.label}</a>
             <a href="#articles">{workGroups.articles.label}</a>
             <a href="#projects">{workGroups.projects.label}</a>
           </nav>
         </header>
 
         <SeriesSection />
+        <Series2Section />
         <ResearchSection />
 
         <div id="projects" className="work-group">
           <header className="group-head" data-reveal>
             <h3 className="group-label">
-              <span className="group-index" aria-hidden="true">03</span>
+              <span className="group-index" aria-hidden="true">04</span>
               {workGroups.projects.label}
             </h3>
             <p className="group-hook">{workGroups.projects.hook}</p>

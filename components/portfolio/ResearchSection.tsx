@@ -1,7 +1,7 @@
 import { research } from "@/data/research";
 import { workGroups } from "@/data/guide";
 
-// Second group of the Work section: the articles. It used to be its own
+// Third group of the Work section: the articles. It used to be its own
 // Research section; the anchor #research is kept so old links still land here.
 export default function ResearchSection() {
   return (
@@ -9,7 +9,7 @@ export default function ResearchSection() {
       <span id="research" className="anchor-alias" aria-hidden="true" />
       <header className="group-head" data-reveal>
         <h3 className="group-label">
-          <span className="group-index" aria-hidden="true">02</span>
+          <span className="group-index" aria-hidden="true">03</span>
           {workGroups.articles.label}
         </h3>
         <p className="group-hook">{workGroups.articles.hook}</p>

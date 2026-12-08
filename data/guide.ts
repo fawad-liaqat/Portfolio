@@ -49,12 +49,16 @@ export const guide = {
   ] satisfies GuideItem[],
 };
 
-/** Headings and hooks for the three groups in the Work section, in page order. */
+/** Headings and hooks for the four groups in the Work section, in page order. */
 export const workGroups = {
   title: "Series, articles and projects",
   series: {
     label: "Series",
     hook: "The big picture in four short parts. New here? Start with Part 1.",
+  },
+  /** Series 2. Its hook is the owner's line in data/series2.ts. */
+  series2: {
+    label: "Series 2",
   },
   articles: {
     label: "Articles",
