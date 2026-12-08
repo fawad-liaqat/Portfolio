@@ -92,14 +92,15 @@ body{margin:0;background:var(--bg);color:var(--muted);font:16px/1.6 var(--font-s
 h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;color:var(--text);line-height:1.12;letter-spacing:-.015em;margin:0 0 .4em;text-wrap:balance}
 h3{font-size:22px}h4{font-size:18px}
 strong{color:var(--text);font-weight:600}
-a{color:var(--text);text-decoration-color:var(--link-line);text-underline-offset:3px}
+a{color:var(--accent);text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:1px;text-underline-offset:4px;transition:color 150ms ease,text-decoration-color 150ms ease}
+a:hover{color:var(--text);text-decoration-color:var(--accent)}
 .wrap{max-width:var(--page-width);margin:0 auto;padding:0 max(4vw,16px)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,2.4vw,26px)}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .eyebrow{font:500 13px/1.4 var(--font-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--meta)}
-.src{font-size:13px;color:var(--meta);line-height:1.5}.src a{color:var(--muted)}
+.src{font-size:13px;color:var(--meta);line-height:1.5}.src a{color:var(--muted)}.src a:hover{color:var(--text)}
 .badge{display:inline-block;font:500 12px/1.7 var(--font-mono);text-transform:uppercase;letter-spacing:.06em;padding:0 8px;border-radius:6px;white-space:nowrap;border:1px solid var(--line-strong);color:var(--muted)}
 .b-src{background:var(--surface-2);color:var(--text);border-color:transparent}
 .b-an{border-style:dashed}
@@ -107,10 +108,17 @@ button{cursor:pointer}
 .b-pk{background:var(--accent-soft);color:var(--accent);border-color:transparent}
 .b-dr{border-style:dashed}
 .btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line-strong);background:transparent;color:var(--text);font-weight:500}
-.btn:hover{background:var(--surface-2)}
+/* hover and motion copied from the portfolio's globals.css: .btn, .btn-secondary:hover, .btn-primary:hover, .card, .card:hover, .disclosure */
+.btn,.chip,.jump a,.dot,.stg,.rung,.lane li button,.sw,.fr{transition:background-color 150ms ease,color 150ms ease,box-shadow 150ms ease,border-color 150ms ease}
+.btn:hover,.chip:hover,.jump a:hover,.dot:hover,.stg:hover,.rung:hover,.lane li button:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+.btn.pri:hover,.dot[aria-current=step]:hover{color:var(--on-accent);background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.btn[aria-pressed=true]:hover,.rung[aria-pressed=true]:hover,.stg[aria-pressed=true]:hover,.lane li button[aria-current=step]:hover{background:var(--accent-soft)}
+.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:translate 180ms ease,border-color 180ms ease,background-color 180ms ease}
+.card:hover{translate:0 -3px;border-color:var(--line-strong);background:var(--surface-2)}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--text)}
 .btn:disabled{opacity:.45;cursor:default}
+.btn:disabled:hover{border-color:var(--line-strong);color:var(--text);box-shadow:none}
 .howto{font-size:15px;color:var(--meta);margin:0 0 12px;max-width:var(--prose-width)}
 .howto b{color:var(--muted);font-weight:600}
 .gl{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline dotted var(--meta);text-underline-offset:3px;cursor:help}
@@ -119,12 +127,18 @@ details.more{border-top:1px solid var(--line);margin-top:22px}
 details.more:last-of-type{border-bottom:1px solid var(--line)}
 details.more>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:52px;padding:12px 0;cursor:pointer;list-style:none}
 details.more>summary::-webkit-details-marker{display:none}
-details.more>summary::before{content:"+";font:500 18px var(--font-mono);color:var(--accent);width:16px}
-details.more[open]>summary::before{content:"\2212"}
-details.more>summary b{color:var(--text);font:600 18px var(--font-display)}
+details.more>summary::before,.others>summary::after{content:"";width:7px;height:7px;margin:0 9px 0 4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;translate:0 -3px;transition:rotate 200ms ease;color:var(--accent);flex:none;align-self:center}
+details.more[open]>summary::before,.others[open]>summary::after{rotate:-135deg;translate:0 2px}
+details.more>summary b{color:var(--accent);font:600 18px var(--font-display);transition:color 150ms ease}
+details.more>summary:hover b{color:var(--text)}
+details.more::details-content,.others::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size 280ms ease,opacity 280ms ease,content-visibility 280ms allow-discrete}
+details.more[open]::details-content,.others[open]::details-content{block-size:auto;opacity:1}
 details.more>summary span{font-size:14px;color:var(--meta);flex-basis:100%;padding-left:28px}
 details.more>.in{padding:4px 0 24px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:no-preference){
+.reveal-on [data-reveal]{opacity:0;transform:translateY(10px);transition:opacity 520ms ease,transform 520ms ease,translate 180ms ease,border-color 180ms ease,background-color 180ms ease}
+.reveal-on [data-reveal].is-visible{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.card:hover{translate:none}}
 </style>
 </head>
 <body>
@@ -162,7 +176,6 @@ details.more>.in{padding:4px 0 24px}
 .jump{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:18px 0 0}
 .jump span{margin-right:6px}
 .jump a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-size:15px;color:var(--muted)}
-.jump a:hover{background:var(--surface-2);color:var(--text)}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .spine{margin-top:clamp(40px,5vw,60px)}
@@ -186,7 +199,7 @@ details.more>.in{padding:4px 0 24px}
 .af .ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0}
 .af svg{display:block;width:100%}
 .af svg text{font-family:var(--font-sans)}
-.af .card{margin-top:12px;min-height:6em}
+.af .hopcard{margin-top:12px;min-height:6em}
 .af .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--meta);margin-top:6px}
 .af .legend span{display:inline-flex;align-items:center;gap:6px}
 .af .legend svg{width:30px;height:10px}
@@ -202,7 +215,6 @@ details.more>.in{padding:4px 0 24px}
 .af.all .lane li.fut{display:block}
 .dots{display:flex;gap:4px;flex-wrap:wrap}
 .dot{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:transparent;color:var(--text);font:500 14px var(--font-mono)}
-.dot:hover{background:var(--surface-2)}
 .dot[aria-current=step]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .dot.hasfr{position:relative}
 .dot.hasfr::after{content:"!";position:absolute;top:0;right:4px;color:var(--figure);font:700 14px var(--font-sans)}
@@ -215,23 +227,24 @@ details.more>.in{padding:4px 0 24px}
 .fric{border-left:2px solid var(--figure);padding:4px 0 4px 12px;margin:10px 0}
 .prop{border:1px dashed var(--accent);border-radius:8px;padding:10px 12px;margin:10px 0}
 .ev{border-left:2px solid var(--line-strong);padding:2px 0 2px 12px;margin:10px 0 0;font-size:15px}
-.others summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--text)}
+.others summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500;color:var(--accent);list-style:none;transition:color 150ms ease}
+.others summary::-webkit-details-marker{display:none}
+.others summary:hover{color:var(--text)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
 .chip{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid var(--line-strong);border-radius:8px;font-size:14px;text-align:left;text-decoration:none;color:var(--text)}
-.chip:hover{background:var(--surface-2)}
 </style>
 <main>
 <section class="view" id="v-start" aria-labelledby="h-st">
   <div class="wrap">
     <h2 class="q small" id="h-st">Three questions, one layer each, the same four steps every time</h2>
     <p class="ans">Pakistan built the rails: identity, payments and data sharing, held up by agents, phones, law and complaints. Each tab follows how a layer works with the others, where it breaks, how to fix it, and what that changes for the customer.</p>
-    <ol class="steps4" aria-label="The four steps in every tab"><li><b>1. How it works</b>What this layer hands to the other layers.</li><li><b>2. Where it breaks</b>The friction at those handoffs, marked Sourced or Analysis.</li><li><b>3. How to fix it</b>The author's proposals, each linked to the friction it fixes.</li><li><b>4. What changes for the customer</b>One plain line per fix on the customer's experience.</li></ol>
+    <ol class="steps4" data-reveal aria-label="The four steps in every tab"><li><b>1. How it works</b>What this layer hands to the other layers.</li><li><b>2. Where it breaks</b>The friction at those handoffs, marked Sourced or Analysis.</li><li><b>3. How to fix it</b>The author's proposals, each linked to the friction it fixes.</li><li><b>4. What changes for the customer</b>One plain line per fix on the customer's experience.</li></ol>
     <div class="start">
-      <div class="panel qc"><span class="eyebrow">Question 1, identity</span><h3>What is digital ID vs digitized ID?</h3><p>A digitized ID lives in a computer but you prove it in person; a digital ID lets you prove who you are from your own phone.</p><a class="btn pri" href="#identity">Go to identity</a></div>
-      <div class="panel qc"><span class="eyebrow">Question 2, all layers</span><h3>How do the layers of DPI interact?</h3><p>As a chain: ID opens the account, the account carries payments, data sharing builds on both, and one weak link stops the rest.</p><a class="btn pri" href="#layers">Go to layers</a></div>
-      <div class="panel qc"><span class="eyebrow">Question 3, consent</span><h3>What is the consent mechanism in each layer?</h3><p>A passcode for an ID check, a PIN for a payment, a time bound permission for data, and no consent at all where law decides.</p><a class="btn pri" href="#consent">Go to consent</a></div>
+      <div class="panel qc card" data-reveal><span class="eyebrow">Question 1, identity</span><h3>What is digital ID vs digitized ID?</h3><p>A digitized ID lives in a computer but you prove it in person; a digital ID lets you prove who you are from your own phone.</p><a class="btn pri" href="#identity">Go to identity</a></div>
+      <div class="panel qc card" data-reveal><span class="eyebrow">Question 2, all layers</span><h3>How do the layers of DPI interact?</h3><p>As a chain: ID opens the account, the account carries payments, data sharing builds on both, and one weak link stops the rest.</p><a class="btn pri" href="#layers">Go to layers</a></div>
+      <div class="panel qc card" data-reveal><span class="eyebrow">Question 3, consent</span><h3>What is the consent mechanism in each layer?</h3><p>A passcode for an ID check, a PIN for a payment, a time bound permission for data, and no consent at all where law decides.</p><a class="btn pri" href="#consent">Go to consent</a></div>
     </div>
-    <div class="spine" id="start-arch">
+    <div class="spine" data-reveal id="start-arch">
       <p class="eyebrow">The whole system</p>
       <h3>Who hands what to whom, across the four layers</h3>
       <p class="howto"><b>How to read this:</b> rows are the layers and boxes the actors, in the order they appear. Press Play or Next to reveal one hop at a time: what passes, on what basis, its legal status and its source. Dashed hops are draft or planned; hops marked ! carry a friction.</p>
@@ -247,7 +260,6 @@ details.more>.in{padding:4px 0 24px}
 .ladder::before,.ladder::after{content:"";position:absolute;top:-8px;bottom:-8px;width:4px;border-radius:2px;background:var(--line-strong)}
 .ladder::before{left:0}.ladder::after{right:0}
 .rung{position:relative;z-index:1;display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px;align-items:center;text-align:left;min-height:54px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);transition:opacity .3s}
-.rung:hover{background:var(--surface-2)}
 .rung b{grid-row:span 3;font:500 20px var(--font-mono);color:var(--meta)}
 .rung strong{font-weight:600}
 .rung small{color:var(--meta);font-size:13px}
@@ -279,7 +291,7 @@ details.more>.in{padding:4px 0 24px}
 .fr strong{font-size:16px;font-weight:500}
 .fr .meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--meta)}
 .fxl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,30em),1fr));gap:14px;align-items:start}
-.fix{border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px}
+.fix{padding:16px 20px}
 .fix.hl{border-color:var(--accent);background:var(--accent-soft)}
 .fix h4{margin:6px 0}
 .fix p{margin:.35em 0}
@@ -297,7 +309,7 @@ details.more>.in{padding:4px 0 24px}
     <p class="ans">A digitized ID keeps your records in a computer, but you still prove who you are in person, with a card or a thumb on a scanner at a counter. A digital ID is itself digital, so you can prove who you are from your own phone and choose what each organisation may see.</p>
     <nav class="jump" aria-label="Jump to"><span class="eyebrow">Jump to</span><a href="#identity-how">1. How it works</a><a href="#identity-breaks">2. Where it breaks</a><a href="#identity-fix">3. How to fix it</a><a href="#identity-customer">4. What changes for the customer</a><a href="#identity-sources">Sources</a></nav>
 
-    <div class="spine" id="identity-how"><p class="eyebrow">Step 1, how it works</p><h3>Identity hands a verified person to payments and to data sharing</h3>
+    <div class="spine" data-reveal id="identity-how"><p class="eyebrow">Step 1, how it works</p><h3>Identity hands a verified person to payments and to data sharing</h3>
       <p class="howto"><b>How to read this:</b> each hop is a handoff between identity and another layer; press Next or Play to follow it, and open a hop marked ! to see its friction and fix.</p>
       <div class="af panel" data-arch="account" data-tab="identity"></div>
       <div class="grid2 sub" id="identity-ladder">
@@ -313,14 +325,14 @@ details.more>.in{padding:4px 0 24px}
       </div>
     </div>
 
-    <div class="spine" id="identity-breaks"><p class="eyebrow">Step 2, where it breaks</p><h3>The counter model leaves out people who cannot reach a counter or hold a smartphone</h3>
+    <div class="spine" data-reveal id="identity-breaks"><p class="eyebrow">Step 2, where it breaks</p><h3>The counter model leaves out people who cannot reach a counter or hold a smartphone</h3>
       <p class="howto"><b>How to read this:</b> tap a friction to select its rung on the ladder and highlight the proposal that fixes it.</p>
       <div class="frl" id="frl-identity"></div>
       <details class="more" id="identity-numbers"><summary><b>Who is left out, in numbers</b><span>Shares of men and women with an ID, a phone and a smartphone, with sources.</span></summary><div class="in"><div class="bars" id="bars"></div></div></details>
     </div>
-    <div class="spine" id="identity-fix"><p class="eyebrow">Step 3, how to fix it</p><h3>Four proposals, each backed by evidence that the fix can work</h3><p class="note">These are the author's proposals, offered for discussion, not findings.</p><div class="fxl" id="fxl-identity"></div></div>
-    <div class="spine" id="identity-customer"><p class="eyebrow">Step 4, what changes for the customer</p><h3>People prove who they are where they are, not where the counter is</h3><ul class="cust" id="cust-identity"></ul></div>
-    <div class="spine" id="identity-sources" data-p="p1"></div>
+    <div class="spine" data-reveal id="identity-fix"><p class="eyebrow">Step 3, how to fix it</p><h3>Four proposals, each backed by evidence that the fix can work</h3><p class="note">These are the author's proposals, offered for discussion, not findings.</p><div class="fxl" id="fxl-identity"></div></div>
+    <div class="spine" data-reveal id="identity-customer"><p class="eyebrow">Step 4, what changes for the customer</p><h3>People prove who they are where they are, not where the counter is</h3><ul class="cust" id="cust-identity"></ul></div>
+    <div class="spine" data-reveal id="identity-sources" data-p="p1"></div>
   </div>
 </section>
 
@@ -339,7 +351,7 @@ details.more>.in{padding:4px 0 24px}
     <p class="ans">They work as a chain: your ID opens an account, the account carries payments, and data sharing builds on the history those payments leave, while agents, phones, law and complaints hold it all up. When one link fails, every step above it fails too.</p>
     <nav class="jump" aria-label="Jump to"><span class="eyebrow">Jump to</span><a href="#layers-how">1. How it works</a><a href="#layers-breaks">2. Where it breaks</a><a href="#layers-fix">3. How to fix it</a><a href="#layers-customer">4. What changes for the customer</a><a href="#layers-sources">Sources</a></nav>
 
-    <div class="spine" id="layers-how"><p class="eyebrow">Step 1, how it works</p><h3>Two journeys, and what each layer hands to the next</h3>
+    <div class="spine" data-reveal id="layers-how"><p class="eyebrow">Step 1, how it works</p><h3>Two journeys, and what each layer hands to the next</h3>
       <p class="howto"><b>How to read this:</b> pick a journey and press Next or Play; each hop is one actor handing something to another, often across layers.</p>
       <div class="af panel" data-arch="g2p,data" data-tab="layers"></div>
       <details class="more" id="layers-steps"><summary><b>The same journeys step by step, with every friction</b><span>Nine steps of a BISP payment and ten of a data sharing request, each placed in its layer.</span></summary><div class="in">
@@ -368,15 +380,15 @@ details.more>.in{padding:4px 0 24px}
       </div></div></details>
     </div>
 
-    <div class="spine" id="layers-breaks"><p class="eyebrow">Step 2, where it breaks</p><h3>The flows break at the handoffs, not inside the layers</h3>
+    <div class="spine" data-reveal id="layers-breaks"><p class="eyebrow">Step 2, where it breaks</p><h3>The flows break at the handoffs, not inside the layers</h3>
       <p class="howto"><b>How to read this:</b> tap a friction to open its step and highlight the proposal that fixes it. Analysis means the author's analysis.</p>
       <div id="sharedL"></div>
       <h4 class="sub">A BISP payment</h4><div class="frl" id="frl-layers-g2p"></div>
       <details class="more" id="layers-data-fr"><summary><b>A data sharing request: ten more frictions</b><span>Every step reuses identity, the SIM and the bank app; most of these are fixed by Part 3's proposals.</span></summary><div class="in"><div class="frl" id="frl-layers-data"></div></div></details>
     </div>
-    <div class="spine" id="layers-fix"><p class="eyebrow">Step 3, how to fix it</p><h3>Four fixes, each aimed at a weak handoff</h3><p class="note">These are the author's proposals, not findings. Frictions in the data sharing request are mostly fixed by Part 3's proposals, linked from each friction.</p><div class="fxl" id="fxl-layers"></div></div>
-    <div class="spine" id="layers-customer"><p class="eyebrow">Step 4, what changes for the customer</p><h3>The stipend arrives in full, and the payment history starts to count</h3><ul class="cust" id="cust-layers"></ul></div>
-    <div class="spine" id="layers-sources" data-p="p2"></div>
+    <div class="spine" data-reveal id="layers-fix"><p class="eyebrow">Step 3, how to fix it</p><h3>Four fixes, each aimed at a weak handoff</h3><p class="note">These are the author's proposals, not findings. Frictions in the data sharing request are mostly fixed by Part 3's proposals, linked from each friction.</p><div class="fxl" id="fxl-layers"></div></div>
+    <div class="spine" data-reveal id="layers-customer"><p class="eyebrow">Step 4, what changes for the customer</p><h3>The stipend arrives in full, and the payment history starts to count</h3><ul class="cust" id="cust-layers"></ul></div>
+    <div class="spine" data-reveal id="layers-sources" data-p="p2"></div>
   </div>
 </section>
 
@@ -386,7 +398,6 @@ details.more>.in{padding:4px 0 24px}
 .track{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-bottom:14px}
 @media(max-width:760px){.track{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .stg{min-height:56px;border:1px solid var(--line-strong);border-radius:8px;background:transparent;color:var(--text);font-size:14px;font-weight:500;padding:6px 4px;line-height:1.2}
-.stg:hover{background:var(--surface-2)}
 .stg small{display:block;font:500 12px var(--font-mono);color:var(--meta)}
 .stg[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
 .stg.has{border-style:dashed}
@@ -397,7 +408,7 @@ details.more>.in{padding:4px 0 24px}
 .xr .st .gy{color:var(--accent)}.xr .st .gn{color:var(--figure)}
 .xr p{grid-column:1/-1;margin:0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
-.scen{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.scen{display:flex;flex-direction:column;gap:6px;padding:16px 18px}
 .scen p{margin:.3em 0}
 .scen.off{border-color:var(--accent);background:var(--accent-soft)}
 .sw{display:inline-flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;padding:0;font-weight:500;color:var(--text);margin-top:auto;text-align:left}
@@ -411,7 +422,7 @@ details.more>.in{padding:4px 0 24px}
     <p class="ans">Consent is the gate that lets your identity, money or data cross from one layer to another, and it works differently in each: a passcode for an ID check, a PIN for a payment, a time bound permission for data. Some crossings, such as a BISP payment or KYC at account opening, run on law, and you are not asked at all.</p>
     <nav class="jump" aria-label="Jump to"><span class="eyebrow">Jump to</span><a href="#consent-how">1. How it works</a><a href="#consent-breaks">2. Where it breaks</a><a href="#consent-fix">3. How to fix it</a><a href="#consent-customer">4. What changes for the customer</a><a href="#consent-sources">Sources</a></nav>
 
-    <div class="spine" id="consent-how"><p class="eyebrow">Step 1, how it works</p><h3>Consent is the gate at each crossing between layers</h3>
+    <div class="spine" data-reveal id="consent-how"><p class="eyebrow">Step 1, how it works</p><h3>Consent is the gate at each crossing between layers</h3>
       <p class="note" id="csNote"></p>
       <p class="howto"><b>How to read this:</b> pick a path and press Next or Play; each hop shows its basis, consent, law or contract. Hops on SBP's draft are dashed, because the draft is not law.</p>
       <div class="af panel" data-arch="consent,revoke,law,account" data-tab="consent" id="consent-diagram"></div>
@@ -423,13 +434,13 @@ details.more>.in{padding:4px 0 24px}
       <details class="more" id="consent-switch"><summary><b>Try it: switch a consent off</b><span>Four cases under Pakistan's draft or Pakistan's law, and what revoking does in each.</span></summary><div class="in"><div class="cards" id="scen"></div></div></details>
     </div>
 
-    <div class="spine" id="consent-breaks"><p class="eyebrow">Step 2, where it breaks</p><h3>The journey assumes a reader with a smartphone, and the draft leaves key terms open</h3>
+    <div class="spine" data-reveal id="consent-breaks"><p class="eyebrow">Step 2, where it breaks</p><h3>The journey assumes a reader with a smartphone, and the draft leaves key terms open</h3>
       <p class="howto"><b>How to read this:</b> tap a friction to move the diagram to its hop and highlight the proposal that fixes it.</p>
       <div class="frl" id="frl-consent"></div>
     </div>
-    <div class="spine" id="consent-fix"><p class="eyebrow">Step 3, how to fix it</p><h3>Six proposals, with evidence where a fix has worked</h3><p class="note">These are the author's proposals for the final rules, not findings. Other countries appear only where they show a fix has worked.</p><div class="fxl" id="fxl-consent"></div></div>
-    <div class="spine" id="consent-customer"><p class="eyebrow">Step 4, what changes for the customer</p><h3>Consent the customer can understand, limit and withdraw without an app</h3><ul class="cust" id="cust-consent"></ul></div>
-    <div class="spine" id="consent-sources" data-p="p3"></div>
+    <div class="spine" data-reveal id="consent-fix"><p class="eyebrow">Step 3, how to fix it</p><h3>Six proposals, with evidence where a fix has worked</h3><p class="note">These are the author's proposals for the final rules, not findings. Other countries appear only where they show a fix has worked.</p><div class="fxl" id="fxl-consent"></div></div>
+    <div class="spine" data-reveal id="consent-customer"><p class="eyebrow">Step 4, what changes for the customer</p><h3>Consent the customer can understand, limit and withdraw without an app</h3><ul class="cust" id="cust-consent"></ul></div>
+    <div class="spine" data-reveal id="consent-sources" data-p="p3"></div>
   </div>
 </section>
 </main>
@@ -559,7 +570,7 @@ const frChip=(fr,ctx)=>{const tab=tabOf(fr),r=FR[tab].find(x=>x.id===fr);return 
 const frLink=(fr,ctx)=>{const tab=tabOf(fr),r=FR[tab].find(x=>x.id===fr);return `<a href="#fr-${fr}" data-fr="${fr}">${tab!==ctx?TABN[tab]+": ":""}${E(r.t)}</a>`};
 const frCard=r=>{const fx=FXBY(r.id),ctx=tabOf(r.id);return `<button class="fr" id="fr-${r.id}" data-fr="${r.id}" aria-pressed="${sel[ctx]===r.id}">${r.lab?`<span class="eyebrow">${E(r.lab)}</span>`:""}<strong>${E(r.t)}</strong>${r.x?`<span>${E(r.x)}</span>`:""}<span class="meta">${badge(r.ty)}${fx.length?fx.map(f=>`<span>Fix: ${E(PN(f,ctx))}</span>`).join(""):"<span>No proposal in this series</span>"}${S(r.p,r.s)}</span></button>`};
 const drawFr=tab=>{if(tab==="layers"){["g2p","data"].forEach(f=>$("frl-layers-"+f).innerHTML=FR.layers.filter(r=>r.at[0]===f).map(frCard).join(""))}else $("frl-"+tab).innerHTML=FR[tab].map(frCard).join("")};
-const drawFx=tab=>{const s=sel[tab];$("fxl-"+tab).innerHTML=FX.filter(f=>f.tab===tab).map(f=>`<div class="fix${s&&f.fr.includes(s)?" hl":""}" id="fix-${f.id}"><p style="margin:0">${PROP} <span class="eyebrow">Proposal ${E(f.id.split("-")[1])}</span></p><h4>${E(f.t)}</h4><p>${E(f.x)}</p>${f.xs?S(SRCP[f.tab],f.xs):""}<p class="src" style="margin:.5em 0 0"><span class="eyebrow">Fixes</span> ${f.fr.map(x=>frLink(x,tab)).join("; ")}</p>${f.ev?`<details class="others"><summary>Evidence it can work (${f.ev.map(e=>E(e[0])).join(", ")})</summary>${f.ev.map(([c,t,s,p])=>`<div class="ev"><strong>${E(c)}:</strong> ${E(t)} ${S(p,s)}</div>`).join("")}</details>`:""}</div>`).join("")};
+const drawFx=tab=>{const s=sel[tab];$("fxl-"+tab).innerHTML=FX.filter(f=>f.tab===tab).map(f=>`<div class="fix card${s&&f.fr.includes(s)?" hl":""}" id="fix-${f.id}"><p style="margin:0">${PROP} <span class="eyebrow">Proposal ${E(f.id.split("-")[1])}</span></p><h4>${E(f.t)}</h4><p>${E(f.x)}</p>${f.xs?S(SRCP[f.tab],f.xs):""}<p class="src" style="margin:.5em 0 0"><span class="eyebrow">Fixes</span> ${f.fr.map(x=>frLink(x,tab)).join("; ")}</p>${f.ev?`<details class="others"><summary>Evidence it can work (${f.ev.map(e=>E(e[0])).join(", ")})</summary>${f.ev.map(([c,t,s,p])=>`<div class="ev"><strong>${E(c)}:</strong> ${E(t)} ${S(p,s)}</div>`).join("")}</details>`:""}</div>`).join("")};
 const custLine=f=>{const s=((D.cust||{})[SRCP[f.tab]]||{})[f.id.split("-")[1]];return s?s.charAt(0).toUpperCase()+s.slice(1):f.cust};
 const drawHer=tab=>{$("cust-"+tab).innerHTML=FX.filter(f=>f.tab===tab).map(f=>`<li><a class="src" href="#fix-${f.id}">Proposal ${E(f.id.split("-")[1])}: ${E(f.t)}</a><span>${E(custLine(f))}</span></li>`).join("")};
 const inPic=(ids,ctx)=>ids.length?`<div class="inpic"><h4>Where it breaks here</h4>${ids.map(r=>`<div class="chips">${badge(r.ty)} <a href="#fr-${r.id}" data-fr="${r.id}">${E(r.t)}</a> ${FXBY(r.id).map(f=>fixChip(f,ctx)).join("")||'<span class="src">No proposal in this series</span>'}</div>`).join("")}</div>`:"";
@@ -611,7 +622,7 @@ const Arch=root=>{
   if(!ks.length){root.innerHTML=`<p class="src">The architecture flow appears here once its hops are verified.</p>`;return null}
   const st={k:ks[0],i:0,all:false,fixed:false,timer:null,anim:null,prev:null};
   const uid="a"+archs.length;
-  root.innerHTML=`<div class="seg" role="group" aria-label="Journey">${ks.map(k=>`<button class="btn" data-k="${k}">${E(AV[k].t)}</button>`).join("")}</div><div class="ctrl"><button class="btn" data-a="prev">Previous</button><button class="btn pri" data-a="next">Next</button><button class="btn" data-a="play" aria-pressed="false">Play</button><div class="dots" role="group" aria-label="Hops"></div><label class="swl"><input type="checkbox" data-a="all"> Show all hops</label>${tab?`<label class="swl"><input type="checkbox" data-a="fixed"> Show the fixed journey (proposed)</label>`:""}</div><p class="banner">Proposed, not real: ringed hops show the author's proposed fix.</p><div class="fig"><svg role="img" aria-label="Architecture flow across the layers"></svg></div><ol class="lane" aria-label="Hops in order"></ol><div class="legend"><span><svg viewBox="0 0 30 10" aria-hidden="true"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--meta)" stroke-width="2"/></svg>in force or operational</span><span><svg viewBox="0 0 30 10" aria-hidden="true"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--meta)" stroke-width="2" stroke-dasharray="6 4"/></svg>draft, announced or plan</span><span><b style="color:var(--figure)">!</b> friction on this hop</span></div><div class="card" aria-live="polite"></div>`;
+  root.innerHTML=`<div class="seg" role="group" aria-label="Journey">${ks.map(k=>`<button class="btn" data-k="${k}">${E(AV[k].t)}</button>`).join("")}</div><div class="ctrl"><button class="btn" data-a="prev">Previous</button><button class="btn pri" data-a="next">Next</button><button class="btn" data-a="play" aria-pressed="false">Play</button><div class="dots" role="group" aria-label="Hops"></div><label class="swl"><input type="checkbox" data-a="all"> Show all hops</label>${tab?`<label class="swl"><input type="checkbox" data-a="fixed"> Show the fixed journey (proposed)</label>`:""}</div><p class="banner">Proposed, not real: ringed hops show the author's proposed fix.</p><div class="fig"><svg role="img" aria-label="Architecture flow across the layers"></svg></div><ol class="lane" aria-label="Hops in order"></ol><div class="legend"><span><svg viewBox="0 0 30 10" aria-hidden="true"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--meta)" stroke-width="2"/></svg>in force or operational</span><span><svg viewBox="0 0 30 10" aria-hidden="true"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--meta)" stroke-width="2" stroke-dasharray="6 4"/></svg>draft, announced or plan</span><span><b style="color:var(--figure)">!</b> friction on this hop</span></div><div class="hopcard" aria-live="polite"></div>`;
   const svg=root.querySelector("svg"),fig=root.querySelector(".fig");
   const draw=()=>{root.classList.toggle("narrow",root.clientWidth<520);root.classList.toggle("all",st.all);root.classList.toggle("fixed",st.fixed);
     const W=fig.clientWidth;if(!W||root.classList.contains("narrow"))return;
@@ -637,7 +648,7 @@ const Arch=root=>{
     root.querySelector(".lane").innerHTML=hops.map((x,i)=>{const a=AACT[x.from],b=AACT[x.to];return `<li class="${i>st.i?"fut":""}"><button data-h="${i}" ${i===st.i?'aria-current="step"':""}><b>${i+1}${x.friction?'<span style="color:var(--figure)">!</span>':""}</b><span class="lyr">${E(x.from_layer||a.layer)} to ${E(x.to_layer||b.layer)}${DASHED(x.status)?", "+E(x.status):""}</span><strong>${E(a.name)} to ${E(b.name)}</strong><span>${E(x.what_passes)}</span></button></li>`}).join("");
     const frs=tab==="consent"?FR.consent.filter(r=>r.at&&r.at[0]===st.k&&r.at[1]===h.n):[];
     const ev=fxo&&fxo.ev?fxo.ev:[];
-    root.querySelector(".card").innerHTML=`<p class="eyebrow" style="margin:0">${E(v.t)}, hop ${st.i+1} of ${hops.length}</p><h4 style="margin:6px 0">${E(fa.name)} <span class="src">(${E(h.from_layer||fa.layer)})</span> to ${E(ta.name)} <span class="src">(${E(h.to_layer||ta.layer)})</span></h4><p style="margin:.3em 0"><strong>What passes:</strong> ${E(h.what_passes)}</p>${st.i===0&&JS[v.j]&&!v.f?`<p class="src" style="margin:.2em 0">${E(JS[v.j])}</p>`:""}<div class="kv"><span class="badge">Basis: ${E(BASIS(h))}</span><span class="badge${DASHED(h.status)?" b-dr":""}">Status: ${E(h.status)}</span></div>${S(h.src_part,h.source)}`+
+    root.querySelector(".hopcard").innerHTML=`<p class="eyebrow" style="margin:0">${E(v.t)}, hop ${st.i+1} of ${hops.length}</p><h4 style="margin:6px 0">${E(fa.name)} <span class="src">(${E(h.from_layer||fa.layer)})</span> to ${E(ta.name)} <span class="src">(${E(h.to_layer||ta.layer)})</span></h4><p style="margin:.3em 0"><strong>What passes:</strong> ${E(h.what_passes)}</p>${st.i===0&&JS[v.j]&&!v.f?`<p class="src" style="margin:.2em 0">${E(JS[v.j])}</p>`:""}<div class="kv"><span class="badge">Basis: ${E(BASIS(h))}</span><span class="badge${DASHED(h.status)?" b-dr":""}">Status: ${E(h.status)}</span></div>${S(h.src_part,h.source)}`+
       (st.fixed&&fx?`<div class="prop"><p style="margin:0 0 4px">${PROP} <strong>${E(PN(fxo,tab))}: ${E(fxo.t)}</strong></p><p style="margin:0">${E(fx[1])}</p></div>`:"")+
       (h.friction?`<div class="fric"><p style="margin:0 0 4px"><strong>Friction on this handoff</strong> ${badge(h.friction.type)}</p><p style="margin:0">${E(h.friction.text)}</p>${h.friction.source?S(h.friction.src_part||h.src_part,h.friction.source):""}<div class="chips">${fxo?fixChip(fxo,tab):'<span class="src">No proposal in this series targets this friction.</span>'}</div></div>`:"")+
       inPic(frs,tab)+(ev.length?`<details class="others"><summary>How others handle this hop</summary>${ev.map(([c,t,s,p])=>`<div class="ev"><strong>${E(c)}:</strong> ${E(t)} ${S(p,s)}</div>`).join("")}</details>`:"");
@@ -775,7 +786,7 @@ $("track").addEventListener("click",e=>{const b=e.target.closest(".stg");if(b){s
 drawStg();
 const SCN=C.scenarios.filter(s=>!/India|Brazil/.test(s.title));
 const revoked={};
-const drawScen=()=>{$("scen").innerHTML=SCN.map((s,i)=>{const off=!!revoked[i],law=/cannot revoke/i.test(s.on_revoke);return `<div class="scen${off?" off":""}"><h4 style="margin:0">${E(s.title)}</h4><p><strong>${off?"After revoking:":"While consent is on:"}</strong> ${E(off?s.on_revoke:s.allows)}</p><p class="src" style="margin:0"><strong>Risk:</strong> ${E(s.risk)}</p>${S("p3",s.source)}<button class="sw" role="switch" data-i="${i}" aria-checked="${off}"><span class="t"></span>${off?(law?"Nothing to revoke: tap to reset":"Revoked: tap to restore"):"Consent on: tap to revoke"}</button></div>`}).join("")};
+const drawScen=()=>{$("scen").innerHTML=SCN.map((s,i)=>{const off=!!revoked[i],law=/cannot revoke/i.test(s.on_revoke);return `<div class="scen card${off?" off":""}"><h4 style="margin:0">${E(s.title)}</h4><p><strong>${off?"After revoking:":"While consent is on:"}</strong> ${E(off?s.on_revoke:s.allows)}</p><p class="src" style="margin:0"><strong>Risk:</strong> ${E(s.risk)}</p>${S("p3",s.source)}<button class="sw" role="switch" data-i="${i}" aria-checked="${off}"><span class="t"></span>${off?(law?"Nothing to revoke: tap to reset":"Revoked: tap to restore"):"Consent on: tap to revoke"}</button></div>`}).join("")};
 $("scen").addEventListener("click",e=>{const b=e.target.closest(".sw");if(b){const i=+b.dataset.i;revoked[i]=!revoked[i];drawScen();$("scen").querySelector(`.sw[data-i="${i}"]`).focus()}});
 drawScen();
 ["identity","layers","consent"].forEach(t=>{drawFr(t);drawFx(t);drawHer(t)});
@@ -803,8 +814,13 @@ const route=first=>{const h=decodeURIComponent(location.hash.slice(1));let v=VIE
   if(target&&target.id.startsWith("fix-")){const el=target;el.classList.add("hl");setTimeout(()=>el.classList.remove("hl"),2400)}
   G();
   if(target)target.scrollIntoView({behavior:RM||first?"auto":"smooth",block:/^(fr|fix)-/.test(target.id)?"center":"start"});else if(changed&&!first)scrollTo(0,0)};
-addEventListener("hashchange",()=>route(false));
+/* scroll reveal, as the portfolio's Enhancements.tsx: off under reduced motion or without IntersectionObserver;
+   elements already on screen when their tab opens are left as they are */
+const REV=!RM&&"IntersectionObserver" in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("is-visible");REV.unobserve(e.target)}},{rootMargin:"0px 0px -8% 0px"}):null;
+const markShown=()=>{if(!REV)return;document.querySelectorAll(".view.on [data-reveal]:not(.is-visible)").forEach(el=>{if(el.getBoundingClientRect().top<innerHeight){el.classList.add("is-visible");REV.unobserve(el)}})};
+addEventListener("hashchange",()=>{route(false);markShown()});
 route(true);
+if(REV){markShown();document.querySelectorAll("[data-reveal]").forEach(el=>{if(!el.classList.contains("is-visible"))REV.observe(el)});document.documentElement.classList.add("reveal-on")}
 }
 </script>
 </body>
