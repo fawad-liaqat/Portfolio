@@ -1736,6 +1736,15 @@ a:hover {
   content: " \2192";
 }
 
+/* Series 2 part pages: link to the part's tab in the dashboard. */
+.series-dashboard-link {
+  margin-top: 12px;
+}
+
+.series-dashboard-link a::after {
+  content: " \2192";
+}
+
 /* Part pages */
 .series-hero {
   padding: 48px 0 36px;

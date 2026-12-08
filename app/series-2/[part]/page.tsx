@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import {
+  series2DashboardLink,
+  series2Parts,
+  series2Path,
+  series2Title,
+} from "@/data/series2";
+import { siteConfig } from "@/data/site";
+import { loadPart, publishedParts, SERIES_2 } from "@/lib/series";
+import SeriesPartView from "@/components/series/SeriesPartView";
+
+// One static page per published Series 2 part: /series-2/part1/ and so on.
+// Content: content/series2/partN/. Series 1 pages are in app/series/.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return publishedParts(SERIES_2).map((p) => ({ part: `part${p.number}` }));
+}
+
+function partNumber(param: string) {
+  const m = param.match(/^part(\d+)$/);
+  return m ? Number(m[1]) : NaN;
+}
+
+type Props = { params: Promise<{ part: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const part = loadPart(partNumber((await params).part), SERIES_2);
+  if (!part) return {};
+  const title = `Series 2, Part ${part.meta.number}: ${part.title} · ${siteConfig.name}`;
+  const description = part.meta.finding ?? part.meta.scope;
+  // No share image of its own yet, so the site's image is used.
+  const image = { url: "/og.png", width: 1200, height: 630, alt: `${series2Title}, Part ${part.meta.number}` };
+  return {
+    title,
+    description,
+    alternates: { canonical: series2Path(part.meta.number) },
+    openGraph: {
+      title,
+      description,
+      url: series2Path(part.meta.number),
+      type: "article",
+      siteName: siteConfig.name,
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
+  };
+}
+
+export default async function Series2PartPage({ params }: Props) {
+  const part = loadPart(partNumber((await params).part), SERIES_2);
+  if (!part) notFound();
+  const meta = series2Parts.find((p) => p.number === part.meta.number)!;
+  return (
+    <SeriesPartView
+      part={part}
+      parts={series2Parts}
+      live={new Set(publishedParts(SERIES_2).map((p) => p.number))}
+      pathFor={series2Path}
+      backHref="/#series-2"
+      seriesLabel="Series 2"
+      backLabel="All parts of Series 2"
+      dashboard={{
+        href: series2DashboardLink(meta.dashboardTab),
+        label: `Open Part ${meta.number} in the dashboard`,
+      }}
+    />
+  );
+}
