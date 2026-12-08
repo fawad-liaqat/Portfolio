@@ -4,7 +4,9 @@
 
 Evidence as of December 2026. Source markers such as [S2] refer to the source list at the end.
 
-## How it works: a digitized ID needs you at a counter; a digital ID works wherever you are
+## How it works
+
+**A digitized ID needs you at a counter; a digital ID works wherever you are.**
 
 Series 1 discussed what DPI is; this series looks at how it works at each layer, starting with identity. A digitized ID keeps your records in a computer, but you still prove who you are by turning up with a card or a thumb at a counter. A digital ID makes the credential itself digital, so you can prove who you are electronically, from wherever you are, to any organisation allowed to ask.
 
@@ -12,13 +14,15 @@ That difference decides who gets included. A system that needs your body at a co
 
 A train ticket makes it concrete. A digitized ID is a printed ticket whose number the railway keeps on file: the conductor still checks the paper in your hand. A digital ID is an electronic ticket: the gate checks it against the system, and you could have shown it from home.
 
-**A note on terms.** The World Bank's Identification for Development (ID4D) programme has no formal definition of a "digitized ID". It says ID systems "can be paper-based or digitized", and that digital ID systems are those that "use digital technology throughout the identity lifecycle" [S1]. It also says the term digital ID is usually linked to online use, while such credentials can support in person checks too [S1].
+### A note on terms
+
+The World Bank's Identification for Development (ID4D) programme has no formal definition of a "digitized ID". It says ID systems "can be paper-based or digitized", and that digital ID systems are those that "use digital technology throughout the identity lifecycle" [S1]. It also says the term digital ID is usually linked to online use, while such credentials can support in person checks too [S1].
 
 A credential, in ID4D's examples, can be a unique number, a card, a digital certificate or a mobile ID [S2]. The split I use here is my reading of that wording, not an official category.
 
 The World Bank's 2025 update on Pakistan uses a very similar test. It asks three things of an ID system: does it reach everyone, can it be verified digitally when the person is present, and does it allow secure remote transactions. It says Pakistan has made progress on the first two and needs significant investment for the third [S4, p. 27].
 
-## How it works: six rungs lead from a paper card to reusable login with consent
+### Six rungs lead from a paper card to reusable login with consent
 
 I find it clearer as a ladder with six rungs. Each rung adds one ability. The rungs are my framing, built on the ID4D wording and the World Bank tests above [S1] [S4, p. 27].
 
@@ -33,7 +37,7 @@ I find it clearer as a ladder with six rungs. Each rung adds one ability. The ru
 
 The jump that matters for inclusion is from rung 3 to rung 5: from "come to us" to "prove it where you are".
 
-## How it works: Pakistan proves identity well in person, and only in pieces remotely
+### Pakistan proves identity well in person, and only in pieces remotely
 
 | Rung | Pakistan's position |
 |---|---|
@@ -42,29 +46,37 @@ The jump that matters for inclusion is from rung 3 to rung 5: from "come to us" 
 | 5 | Exists in pieces, mainly for smartphone users |
 | 6 | A pilot on paper |
 
-**Rungs 2 and 3 are strong.** NADRA reports 227 million registered citizens and coverage of nearly 97 percent. It says it ran 465 million biometric verifications in 2025 [S5] [S6]. The fingerprint check is built into daily life.
+#### Rungs 2 and 3 are strong
+
+NADRA reports 227 million registered citizens and coverage of nearly 97 percent. It says it ran 465 million biometric verifications in 2025 [S5] [S6]. The fingerprint check is built into daily life.
 
 PTA allows SIM sales, duplicates and transfers only after online verification against NADRA [S21]. The State Bank's 2025 onboarding framework makes biometric verification the primary check at a branch, with account opening systems integrated with a NADRA biometric module and connected to a biometric device [S17, pp. 6 to 7]. BISP pays its beneficiaries, mostly women, through biometric checks; the World Bank evaluated that switch from a 2016 baseline to 2019 [S22, pp. 5 and 8].
 
-**Rung 4 is being stepped onto.** NADRA says its Digital Identity Regulations 2025, issued in October 2025 [S13], give the digital CNIC in the Pak ID app the same legal status as the card, and that Regulation 10 requires entities to accept it. In March 2026 NADRA said several offices and service providers were still refusing it [S9].
+#### Rung 4 is being stepped onto
+
+NADRA says its Digital Identity Regulations 2025, issued in October 2025 [S13], give the digital CNIC in the Pak ID app the same legal status as the card, and that Regulation 10 requires entities to accept it. In March 2026 NADRA said several offices and service providers were still refusing it [S9].
 
 A World Bank project document reported 849,177 digital IDs issued from August to December 2025, as cited in the press [S16]. NADRA reports more than 12 million Pak ID app downloads [S6]. From August 2026, NADRA began issuing a chipless card with a signed QR code, read by the Pak ID app.
 
 Dawn reports the reason plainly: the chip card of the last 14 years "could not be fully utilised as chip readers and supporting infrastructure were never widely available" [S10]. Pakistan put a chip in millions of cards, and almost nobody could read it. Estonia shows the opposite: its ID card is mandatory from age 15 [S30, p. 11], 99 percent of residents have one, and its chip is used to log into banks and sign documents [S29], because readers and services were built around it.
 
-**Rung 5 exists in pieces.** NADRA launched contactless fingerprint matching through a smartphone camera for banks in 2021, starting with five banks in a pilot, to allow remote account opening [S19]. The State Bank's framework now says biometric verification "may be conducted in-app, in-branch or through other authenticated means" [S17, p. 6].
+#### Rung 5 exists in pieces
+
+NADRA launched contactless fingerprint matching through a smartphone camera for banks in 2021, starting with five banks in a pilot, to allow remote account opening [S19]. The State Bank's framework now says biometric verification "may be conducted in-app, in-branch or through other authenticated means" [S17, p. 6].
 
 Face verification as a fallback is written in, but only "once facial recognition verification feature of NADRA becomes operationalized" [S17, p. 6]. NADRA began issuing face based verification certificates at its centres in January 2026, for Rs20 and valid for seven days. Banks still need software and counter cameras before people can use it there [S20].
 
 So remote proof exists, but it runs through bank apps on smartphones, one institution at a time. The World Bank's regional assessment calls Pak ID "under development" for remote authentication and classes Pakistan's digital ID as a pilot [S3, pp. 16 to 17 and p. 57].
 
-**Rung 6 is a pilot on paper.** The Digital Nation Pakistan Act 2025 (Act I of 2025, in force since 29 January 2025) names digital identity and data exchange layers as part of digital public infrastructure. It gives the Pakistan Digital Authority oversight of both [S11, s. 2 and s. 8]. The Authority was set up in August 2025 [S12].
+#### Rung 6 is a pilot on paper
+
+The Digital Nation Pakistan Act 2025 (Act I of 2025, in force since 29 January 2025) names digital identity and data exchange layers as part of digital public infrastructure. It gives the Pakistan Digital Authority oversight of both [S11, s. 2 and s. 8]. The Authority was set up in August 2025 [S12].
 
 NADRA issued regulations for a National Data Exchange Layer in 2025 [S13]. Under the World Bank funded Digital Economy Enhancement Project, single sign on has been integrated with that layer, and by October 2026 ten priority public services had been selected [S15].
 
 The project's January 2025 report showed zero transactions on the exchange layer against a target of more than 13 million, and the project closes in July 2028 [S14, pp. 4 and 6]. A later project report, as cited in the press, put the layer at 1.2 million transactions with seven entities connected as of January 2026 [S16]. There is still no personal data protection law; the bill has been a draft since 2018 [S36] [S35] [S34].
 
-## How it works: identity hands a verified person to payments and to data sharing
+### Identity hands a verified person to payments and to data sharing
 
 Identity does little on its own. Its job is to pass a verified person to the next layer, and each handoff today runs through a fingerprint check.
 
@@ -77,7 +89,11 @@ Identity does little on its own. Its job is to pass a verified person to the nex
 
 In return, identity leans on the enablers layer for its remote checks: the OTP goes to a SIM paired with the CNIC, and the face or fingerprint check runs on a phone (analysis). So the handoff is only as wide as the phones people hold.
 
-## Where the friction lies: the step up needs three things the counter model never did
+## Where the friction lies
+
+**The step up needs three things the counter model never did, and the counter model leaves out people who cannot reach a counter or hold a smartphone.**
+
+### The step up needs three things the counter model never did
 
 My reading is that Pakistan built identity for verification in person and did it very well. The business of identity runs through counters: banks, branchless agents, SIM shops and BISP points pay to check a thumb.
 
@@ -91,9 +107,11 @@ That is analysis, not a finding from any one source.
 
 The new rules repeat the old model. SBP's draft Open Banking Regulations, a consultation draft that is not law, ask the third party provider to "conduct NADRA BVS to verify customer identity" [S18, pp. 7 to 8], so the data sharing layer inherits the counter model.
 
-## Where the friction lies: the counter model leaves out people who cannot reach a counter or hold a smartphone
+### The counter model leaves out people who cannot reach a counter or hold a smartphone
 
-**Women without an ID.** The surveys and NADRA disagree, and both are worth showing. They answer different questions, so I do not average them.
+#### Women without an ID
+
+The surveys and NADRA disagree, and both are worth showing. They answer different questions, so I do not average them.
 
 | Source | What it counts | Figure |
 |---|---|---|
@@ -103,48 +121,64 @@ The new rules repeat the old model. SBP's draft Open Banking Regulations, a cons
 
 The April 2025 page carries no footnote for its figure. The only dated ID source on it is the ID4D Global Dataset 2021, so I treat it as older data. A register counts records; a survey asks adults whether they hold a card. What all three agree on is direction: women are less covered.
 
-**Women without a phone.** Remote authentication assumes a phone, usually a smartphone. Findex 2025 finds 63 percent of Pakistani adults own a mobile phone and a 65 point gap between men and women [S7, p. 25 and p. 298].
+#### Women without a phone
+
+Remote authentication assumes a phone, usually a smartphone. Findex 2025 finds 63 percent of Pakistani adults own a mobile phone and a 65 point gap between men and women [S7, p. 25 and p. 298].
 
 GSMA's 2026 report, on 2025 data, finds 93 percent of men and 68 percent of women own a phone, and 57 percent of men and 40 percent of women own a smartphone [S8]. The surveys differ in size, not direction. Findex also reports that 40 percent of Pakistani women without a phone name family disapproval as a reason [S7, p. 32].
 
-**People whose fingerprints fail.** In 2021 officials told a committee that fewer than seven percent of BISP beneficiaries faced verification problems, linked to age and occupation [S23]. A World Bank evaluation of BISP's biometric payments found that biometrics more than tripled the chance that women collected cash themselves, which is a real gain.
+#### People whose fingerprints fail
+
+In 2021 officials told a committee that fewer than seven percent of BISP beneficiaries faced verification problems, linked to age and occupation [S23]. A World Bank evaluation of BISP's biometric payments found that biometrics more than tripled the chance that women collected cash themselves, which is a real gain.
 
 It also found repeated attempts rose, the share of women who were very satisfied fell from 72 to 54 percent, and 48 percent of households reported side payments [S22, pp. 2, 13 to 16]. The fallbacks still mostly need a trip. PTA sends elderly people and amputees whose prints fail to customer service centres [S21], and NADRA's face certificate is issued at its centres [S20].
 
-**Distance and outages.** NADRA runs 938 centres and 231 mobile vans [S6]. Before biometric payments, 16 percent of BISP beneficiaries' collectors travelled over an hour [S22, p. 7].
+#### Distance and outages
+
+NADRA runs 938 centres and 231 mobile vans [S6]. Before biometric payments, 16 percent of BISP beneficiaries' collectors travelled over an hour [S22, p. 7].
 
 In March 2026 a prolonged NADRA verification disruption in Charsadda stopped BISP payouts at several cash points; some people had travelled from distant areas [S24]. When identity only works at a counter, a broken link at the counter stops the money.
 
-**Basic phone users.** Pakistan already has channels that work without internet. The Asaan Mobile Account runs on a basic or smart phone, without internet, through the short code *2262# [S26], and 46.1 million users are registered for call centre or IVR banking [S25].
+#### Basic phone users
+
+Pakistan already has channels that work without internet. The Asaan Mobile Account runs on a basic or smart phone, without internet, through the short code *2262# [S26], and 46.1 million users are registered for call centre or IVR banking [S25].
 
 But the onboarding framework says Asaan Mobile Accounts "will be debit-blocked until successful BV or alternate verification mechanism" [S17, p. 6]. The basic phone path stops at the identity step.
 
-## How to mitigate it: four proposals, each backed by evidence that the fix can work
+## How to mitigate it
+
+**Four proposals, each backed by evidence that the fix can work.**
 
 The World Bank's advice for Pakistan is specific. It calls for clear legal recognition of digital ID, and remote authentication that "requires risk-based authentication, secure APIs, and institutional capacity, not just biometrics", starting with a few high impact uses [S3, p. 79]. The first is now largely done [S9]. The proposals below target what remains.
 
 These are my proposals, offered for discussion, not findings.
 
 1. **Proposal: a consented remote authentication API for regulated entities.** NADRA would offer yes or no authentication by default and share named attributes only with consent recorded per request. The State Bank would accept it as equal to a branch biometric check for set account tiers.
-   - Evidence it can work: India's UIDAI requires entities to obtain consent before authentication, and plain authentication returns only yes or no [S27]. Ethiopia's Fayda, built on the open source MOSIP platform [S31], had more than 39 million registrations, more than 78 million authentications and over 100 integrated institutions by March 2026 [S32, pp. 2 to 3]. Its central bank requires bank accounts to be linked to Fayda by 31 December 2026 [S33]. The risk is that a mandate excludes anyone the ID has not yet reached; Ethiopia is still working to operationalise a Data Protection Commission [S32, p. 4].
-   - What changes for the customer: proving identity to a bank from a phone, without a branch visit, with the bank seeing only the details the customer agrees to share.
+   - **Evidence it can work:** India's UIDAI requires entities to obtain consent before authentication, and plain authentication returns only yes or no [S27]. Ethiopia's Fayda, built on the open source MOSIP platform [S31], had more than 39 million registrations, more than 78 million authentications and over 100 integrated institutions by March 2026 [S32, pp. 2 to 3]. Its central bank requires bank accounts to be linked to Fayda by 31 December 2026 [S33]. The risk is that a mandate excludes anyone the ID has not yet reached; Ethiopia is still working to operationalise a Data Protection Commission [S32, p. 4].
+   - **What changes for the customer:** proving identity to a bank from a phone, without a branch visit, with the bank seeing only the details the customer agrees to share.
 2. **Proposal: at least two ways to prove identity, everywhere.** Every bank, branchless agent and SIM outlet would offer fingerprint plus one other mode (face, OTP on the CNIC paired SIM, or assisted checks). Set a deadline for face verification at counters, and publish failure rates by gender and age.
-   - Evidence it can work: UIDAI offers demographic matching, an OTP to the registered mobile, fingerprint or iris, and combinations of these; eKYC can only be done with OTP and/or biometrics [S27]. In November 2025 there were 231 crore authentications, 47.19 crore eKYC transactions and 28.29 crore face authentications [S28].
-   - What changes for the customer: a failed fingerprint is met with another way at the same counter, instead of a trip to a NADRA centre.
+   - **Evidence it can work:** UIDAI offers demographic matching, an OTP to the registered mobile, fingerprint or iris, and combinations of these; eKYC can only be done with OTP and/or biometrics [S27]. In November 2025 there were 231 crore authentications, 47.19 crore eKYC transactions and 28.29 crore face authentications [S28].
+   - **What changes for the customer:** a failed fingerprint is met with another way at the same counter, instead of a trip to a NADRA centre.
 3. **Proposal: a basic phone route to lift the debit block.** The framework already accepts Verisys plus CNIC and mobile number pairing and an OTP or call back, with a debit block [S17, p. 6]. Allow low value debits under that check, with limits, so a USSD account can be used before a counter visit.
-   - What changes for the customer: a basic phone user can open an account and use small amounts of money, within limits, before ever reaching a counter.
+   - **What changes for the customer:** a basic phone user can open an account and use small amounts of money, within limits, before ever reaching a counter.
 4. **Proposal: pass the data protection law before data exchange and open banking scale, and publish the numbers.** Publish monthly authentication counts by mode and gender, as UIDAI publishes monthly totals [S28], so exclusion is visible.
-   - What changes for the customer: personal data has legal protection before it is shared widely, and if checks fail more often for women or older people, public numbers show it.
+   - **What changes for the customer:** personal data has legal protection before it is shared widely, and if checks fail more often for women or older people, public numbers show it.
 
-What would change my mind: evidence that remote checks already work at scale for women on basic phones. I did not find it.
+## What changes for the customer
 
-## What changes for the customer: proving identity where people are, not where the counter is
+**Proving identity where people are, not where the counter is.**
 
 Today anyone who wants an account must reach a counter, press a thumb that may fail, and travel again if it does. A basic phone account stays blocked until that visit.
 
 With the four changes, the counter becomes one option among several. Customers could verify from a phone, fall back to a face check or an OTP when a print fails, and use a basic phone account within limits from day one. What they share would be their choice, backed by a law.
 
+## Next
+
 Identity is only the first layer a person passes through. Part 2 follows a BISP payment and a data sharing request step by step, and shows where identity hands off to the other layers and where those handoffs break.
+
+## Limits
+
+What would change my mind: evidence that remote checks already work at scale for women on basic phones. I did not find it.
 
 ## Sources
 
