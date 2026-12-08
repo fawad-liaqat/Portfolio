@@ -168,7 +168,7 @@ If data is misused outside the regulated chain, there is no data protection law 
 
 **The branchless agent is where value leaks.** Pakistan has 837,244 branchless banking agents [S19, p. 9]. Deductions of Rs1,500 to Rs2,000 [S3] are five to seven times the official Rs280 fee (my calculation from [S3] and [S35]). Side payments rose when biometric payments pushed women toward retail agents [S17, p. 12].
 
-**Activation was the bottleneck, and the bottleneck may now be cash out.** Sindh's 30 percent activation in August [S3] against 9.7 million activated nationally in October [S5] suggests the problem is moving from opening wallets to what women do with them (analysis).
+**Activation was the bottleneck, and the bottleneck may now be cash out.** Sindh's 30 percent activation in August [S3] against 9.7 million activated nationally in October [S5] suggests the problem is moving from opening wallets to what beneficiaries do with them (analysis).
 
 **The grievance layer cannot see the payment layer.** The July cycle was missing from the complaints system [S3].
 
