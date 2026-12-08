@@ -158,10 +158,10 @@ details.more>.in{padding:4px 0 24px}
     <h1>How Pakistan's DPI fits together</h1>
     <p>After we discussed what DPI is, we look at how it works at different layers. Every number links to its source, marked Primary or Secondary.</p>
     <nav class="tabs" aria-label="Sections">
-      <a href="#start">Start here</a>
-      <a href="#identity">1. Digital or digitized ID</a>
-      <a href="#layers">2. How the layers interact</a>
-      <a href="#consent">3. Consent in each layer</a>
+      <a href="#start">Start</a>
+      <a href="#identity">1. Identity</a>
+      <a href="#layers">2. Layers</a>
+      <a href="#consent">3. Consent</a>
     </nav>
   </div>
 </header>
@@ -175,6 +175,8 @@ details.more>.in{padding:4px 0 24px}
 .note{max-width:var(--prose-width);color:var(--meta);font-size:15px;margin:0 0 14px}
 .jump{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:18px 0 0}
 .jump span{margin-right:6px}
+.partlink{margin:28px 0 0;font-weight:500}
+.partlink a::after{content:" \2192"}
 .jump a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-size:15px;color:var(--muted)}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
@@ -247,10 +249,10 @@ details.more>.in{padding:4px 0 24px}
     <div class="spine" data-reveal id="start-arch">
       <p class="eyebrow">The whole system</p>
       <h3>Who hands what to whom, across the four layers</h3>
-      <p class="howto"><b>How to read this:</b> rows are the layers and boxes the actors, in the order they appear. Press Play or Next to reveal one hop at a time: what passes, on what basis, its legal status and its source. Dashed hops are draft or planned; hops marked ! carry a friction.</p>
+      <p class="howto"><b>How to read this:</b> rows are layers and boxes are actors; press Play or Next to reveal one hop at a time, where dashed means draft or planned and ! marks a friction.</p>
       <div class="af panel" data-arch="account,g2p,data"></div>
     </div>
-    <p class="howto sub"><b>How to use this page:</b> the round chips inside a tab jump to its four steps. Tap a friction to see where it sits and which proposal fixes it. Dotted words show a short meaning when you tap or hover.</p>
+    <p class="howto sub"><b>How to use this page:</b> inside a tab, the step chips jump to the four steps, and dotted words show a short meaning on tap or hover.</p>
   </div>
 </section>
 
@@ -307,10 +309,10 @@ details.more>.in{padding:4px 0 24px}
   <div class="wrap">
     <h2 class="q" id="h-id">What is digital ID vs digitized ID?</h2>
     <p class="ans">A digitized ID keeps your records in a computer, but you still prove who you are in person, with a card or a thumb on a scanner at a counter. A digital ID is itself digital, so you can prove who you are from your own phone and choose what each organisation may see.</p>
-    <nav class="jump" aria-label="Jump to"><span class="eyebrow">Jump to</span><a href="#identity-how">1. How it works</a><a href="#identity-breaks">2. Where it breaks</a><a href="#identity-fix">3. How to fix it</a><a href="#identity-customer">4. What changes for the customer</a><a href="#identity-sources">Sources</a></nav>
+    <nav class="jump" aria-label="Steps in this tab"><span class="eyebrow">Steps</span><a href="#identity-how">1 How it works</a><a href="#identity-breaks">2 Where it breaks</a><a href="#identity-fix">3 How to fix it</a><a href="#identity-customer">4 What changes</a><a href="#identity-sources">Sources</a></nav>
 
-    <div class="spine" data-reveal id="identity-how"><p class="eyebrow">Step 1, how it works</p><h3>Identity hands a verified person to payments and to data sharing</h3>
-      <p class="howto"><b>How to read this:</b> each hop is a handoff between identity and another layer; press Next or Play to follow it, and open a hop marked ! to see its friction and fix.</p>
+    <div class="spine" data-reveal id="identity-how"><p class="eyebrow">Step 1 of 4: How it works</p><h3>Identity hands a verified person to payments and to data sharing</h3>
+      <p class="howto"><b>How to read this:</b> press Next or Play to follow each handoff; a hop marked ! opens its friction and fix.</p>
       <div class="af panel" data-arch="account" data-tab="identity"></div>
       <div class="grid2 sub" id="identity-ladder">
         <div>
@@ -325,14 +327,15 @@ details.more>.in{padding:4px 0 24px}
       </div>
     </div>
 
-    <div class="spine" data-reveal id="identity-breaks"><p class="eyebrow">Step 2, where it breaks</p><h3>The counter model leaves out people who cannot reach a counter or hold a smartphone</h3>
-      <p class="howto"><b>How to read this:</b> tap a friction to select its rung on the ladder and highlight the proposal that fixes it.</p>
+    <div class="spine" data-reveal id="identity-breaks"><p class="eyebrow">Step 2 of 4: Where it breaks</p><h3>The counter model leaves out people who cannot reach a counter or hold a smartphone</h3>
+      <p class="howto"><b>How to read this:</b> tap a friction to see its rung and the proposal that fixes it.</p>
       <div class="frl" id="frl-identity"></div>
       <details class="more" id="identity-numbers"><summary><b>Who is left out, in numbers</b><span>Shares of men and women with an ID, a phone and a smartphone, with sources.</span></summary><div class="in"><div class="bars" id="bars"></div></div></details>
     </div>
-    <div class="spine" data-reveal id="identity-fix"><p class="eyebrow">Step 3, how to fix it</p><h3>Four proposals, each backed by evidence that the fix can work</h3><p class="note">These are the author's proposals, offered for discussion, not findings.</p><div class="fxl" id="fxl-identity"></div></div>
-    <div class="spine" data-reveal id="identity-customer"><p class="eyebrow">Step 4, what changes for the customer</p><h3>People prove who they are where they are, not where the counter is</h3><ul class="cust" id="cust-identity"></ul></div>
+    <div class="spine" data-reveal id="identity-fix"><p class="eyebrow">Step 3 of 4: How to fix it</p><h3>Four proposals, each backed by evidence that the fix can work</h3><p class="note">These are the author's proposals, offered for discussion, not findings.</p><div class="fxl" id="fxl-identity"></div></div>
+    <div class="spine" data-reveal id="identity-customer"><p class="eyebrow">Step 4 of 4: What changes for the customer</p><h3>People prove who they are where they are, not where the counter is</h3><ul class="cust" id="cust-identity"></ul></div>
     <div class="spine" data-reveal id="identity-sources" data-p="p1"></div>
+    <p class="partlink"><a href="/series-2/part1/">Read Part 1 in full</a></p>
   </div>
 </section>
 
@@ -349,15 +352,15 @@ details.more>.in{padding:4px 0 24px}
   <div class="wrap">
     <h2 class="q" id="h-ly">How do the layers of DPI interact with each other?</h2>
     <p class="ans">They work as a chain: your ID opens an account, the account carries payments, and data sharing builds on the history those payments leave, while agents, phones, law and complaints hold it all up. When one link fails, every step above it fails too.</p>
-    <nav class="jump" aria-label="Jump to"><span class="eyebrow">Jump to</span><a href="#layers-how">1. How it works</a><a href="#layers-breaks">2. Where it breaks</a><a href="#layers-fix">3. How to fix it</a><a href="#layers-customer">4. What changes for the customer</a><a href="#layers-sources">Sources</a></nav>
+    <nav class="jump" aria-label="Steps in this tab"><span class="eyebrow">Steps</span><a href="#layers-how">1 How it works</a><a href="#layers-breaks">2 Where it breaks</a><a href="#layers-fix">3 How to fix it</a><a href="#layers-customer">4 What changes</a><a href="#layers-sources">Sources</a></nav>
 
-    <div class="spine" data-reveal id="layers-how"><p class="eyebrow">Step 1, how it works</p><h3>Two journeys, and what each layer hands to the next</h3>
-      <p class="howto"><b>How to read this:</b> pick a journey and press Next or Play; each hop is one actor handing something to another, often across layers.</p>
+    <div class="spine" data-reveal id="layers-how"><p class="eyebrow">Step 1 of 4: How it works</p><h3>Two journeys, and what each layer hands to the next</h3>
+      <p class="howto"><b>How to read this:</b> pick a journey, then press Next or Play to follow each handoff.</p>
       <div class="af panel" data-arch="g2p,data" data-tab="layers"></div>
       <details class="more" id="layers-steps"><summary><b>The same journeys step by step, with every friction</b><span>Nine steps of a BISP payment and ten of a data sharing request, each placed in its layer.</span></summary><div class="in">
       <div class="grid2" id="layers-player">
         <div>
-          <p class="howto"><b>How to read this:</b> each numbered dot is one step, placed in the layer it touches; tap a dot to open it.</p>
+          <p class="howto"><b>How to read this:</b> tap a numbered dot to open that step.</p>
           <div class="fig" id="archFig"><svg id="arch" role="img" aria-label="Journey steps across the four layers"></svg></div>
         </div>
         <div id="lPanel">
@@ -380,15 +383,16 @@ details.more>.in{padding:4px 0 24px}
       </div></div></details>
     </div>
 
-    <div class="spine" data-reveal id="layers-breaks"><p class="eyebrow">Step 2, where it breaks</p><h3>The flows break at the handoffs, not inside the layers</h3>
-      <p class="howto"><b>How to read this:</b> tap a friction to open its step and highlight the proposal that fixes it. Analysis means the author's analysis.</p>
+    <div class="spine" data-reveal id="layers-breaks"><p class="eyebrow">Step 2 of 4: Where it breaks</p><h3>The flows break at the handoffs, not inside the layers</h3>
+      <p class="howto"><b>How to read this:</b> tap a friction to open its step and its fix; Analysis marks the author's analysis.</p>
       <div id="sharedL"></div>
       <h4 class="sub">A BISP payment</h4><div class="frl" id="frl-layers-g2p"></div>
       <details class="more" id="layers-data-fr"><summary><b>A data sharing request: ten more frictions</b><span>Every step reuses identity, the SIM and the bank app; most of these are fixed by Part 3's proposals.</span></summary><div class="in"><div class="frl" id="frl-layers-data"></div></div></details>
     </div>
-    <div class="spine" data-reveal id="layers-fix"><p class="eyebrow">Step 3, how to fix it</p><h3>Four fixes, each aimed at a weak handoff</h3><p class="note">These are the author's proposals, not findings. Frictions in the data sharing request are mostly fixed by Part 3's proposals, linked from each friction.</p><div class="fxl" id="fxl-layers"></div></div>
-    <div class="spine" data-reveal id="layers-customer"><p class="eyebrow">Step 4, what changes for the customer</p><h3>The stipend arrives in full, and the payment history starts to count</h3><ul class="cust" id="cust-layers"></ul></div>
+    <div class="spine" data-reveal id="layers-fix"><p class="eyebrow">Step 3 of 4: How to fix it</p><h3>Four fixes, each aimed at a weak handoff</h3><p class="note">These are the author's proposals, not findings. Frictions in the data sharing request are mostly fixed by Part 3's proposals, linked from each friction.</p><div class="fxl" id="fxl-layers"></div></div>
+    <div class="spine" data-reveal id="layers-customer"><p class="eyebrow">Step 4 of 4: What changes for the customer</p><h3>The stipend arrives in full, and the payment history starts to count</h3><ul class="cust" id="cust-layers"></ul></div>
     <div class="spine" data-reveal id="layers-sources" data-p="p2"></div>
+    <p class="partlink"><a href="/series-2/part2/">Read Part 2 in full</a></p>
   </div>
 </section>
 
@@ -420,11 +424,11 @@ details.more>.in{padding:4px 0 24px}
   <div class="wrap">
     <h2 class="q" id="h-cs">What is the consent mechanism in each layer of DPI?</h2>
     <p class="ans">Consent is the gate that lets your identity, money or data cross from one layer to another, and it works differently in each: a passcode for an ID check, a PIN for a payment, a time bound permission for data. Some crossings, such as a BISP payment or KYC at account opening, run on law, and you are not asked at all.</p>
-    <nav class="jump" aria-label="Jump to"><span class="eyebrow">Jump to</span><a href="#consent-how">1. How it works</a><a href="#consent-breaks">2. Where it breaks</a><a href="#consent-fix">3. How to fix it</a><a href="#consent-customer">4. What changes for the customer</a><a href="#consent-sources">Sources</a></nav>
+    <nav class="jump" aria-label="Steps in this tab"><span class="eyebrow">Steps</span><a href="#consent-how">1 How it works</a><a href="#consent-breaks">2 Where it breaks</a><a href="#consent-fix">3 How to fix it</a><a href="#consent-customer">4 What changes</a><a href="#consent-sources">Sources</a></nav>
 
-    <div class="spine" data-reveal id="consent-how"><p class="eyebrow">Step 1, how it works</p><h3>Consent is the gate at each crossing between layers</h3>
+    <div class="spine" data-reveal id="consent-how"><p class="eyebrow">Step 1 of 4: How it works</p><h3>Consent is the gate at each crossing between layers</h3>
       <p class="note" id="csNote"></p>
-      <p class="howto"><b>How to read this:</b> pick a path and press Next or Play; each hop shows its basis, consent, law or contract. Hops on SBP's draft are dashed, because the draft is not law.</p>
+      <p class="howto"><b>How to read this:</b> pick a path and press Next or Play; each hop shows its basis, and dashed hops rest on SBP's draft, which is not law.</p>
       <div class="af panel" data-arch="consent,revoke,law,account" data-tab="consent" id="consent-diagram"></div>
       <details class="more" id="consent-layers"><summary><b>Consent in each layer, in Pakistan</b><span>Identity: a passcode per check. Payments: a PIN per payment. Data sharing: a time bound permission under the draft. And where law decides.</span></summary><div class="in"><div class="lyc" id="lyc"></div></div></details>
       <details class="more" id="consent-law"><summary><b>When is consent the basis, and when is it law?</b><span>Seven crossings, from an ID check to a BISP payment, and whether the customer is asked.</span></summary><div class="in"><div class="xl" id="cross"></div></div></details>
@@ -434,13 +438,14 @@ details.more>.in{padding:4px 0 24px}
       <details class="more" id="consent-switch"><summary><b>Try it: switch a consent off</b><span>Four cases under Pakistan's draft or Pakistan's law, and what revoking does in each.</span></summary><div class="in"><div class="cards" id="scen"></div></div></details>
     </div>
 
-    <div class="spine" data-reveal id="consent-breaks"><p class="eyebrow">Step 2, where it breaks</p><h3>The journey assumes a reader with a smartphone, and the draft leaves key terms open</h3>
-      <p class="howto"><b>How to read this:</b> tap a friction to move the diagram to its hop and highlight the proposal that fixes it.</p>
+    <div class="spine" data-reveal id="consent-breaks"><p class="eyebrow">Step 2 of 4: Where it breaks</p><h3>The journey assumes a reader with a smartphone, and the draft leaves key terms open</h3>
+      <p class="howto"><b>How to read this:</b> tap a friction to move the diagram to its hop and show its fix.</p>
       <div class="frl" id="frl-consent"></div>
     </div>
-    <div class="spine" data-reveal id="consent-fix"><p class="eyebrow">Step 3, how to fix it</p><h3>Six proposals, with evidence where a fix has worked</h3><p class="note">These are the author's proposals for the final rules, not findings. Other countries appear only where they show a fix has worked.</p><div class="fxl" id="fxl-consent"></div></div>
-    <div class="spine" data-reveal id="consent-customer"><p class="eyebrow">Step 4, what changes for the customer</p><h3>Consent the customer can understand, limit and withdraw without an app</h3><ul class="cust" id="cust-consent"></ul></div>
+    <div class="spine" data-reveal id="consent-fix"><p class="eyebrow">Step 3 of 4: How to fix it</p><h3>Six proposals, with evidence where a fix has worked</h3><p class="note">These are the author's proposals for the final rules, not findings. Other countries appear only where they show a fix has worked.</p><div class="fxl" id="fxl-consent"></div></div>
+    <div class="spine" data-reveal id="consent-customer"><p class="eyebrow">Step 4 of 4: What changes for the customer</p><h3>Consent the customer can understand, limit and withdraw without an app</h3><ul class="cust" id="cust-consent"></ul></div>
     <div class="spine" data-reveal id="consent-sources" data-p="p3"></div>
+    <p class="partlink"><a href="/series-2/part3/">Read Part 3 in full</a></p>
   </div>
 </section>
 </main>
