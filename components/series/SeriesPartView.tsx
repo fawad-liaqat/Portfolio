@@ -73,7 +73,7 @@ export default function SeriesPartView({
             part.asOf && <p className="source-note">Evidence as of {formatMonth(part.asOf)}</p>,
             ...(dashboard
               ? [
-                  <p className="series-dashboard-link">
+                  <p key="dashboard" className="series-dashboard-link">
                     <a className="text-link" href={dashboard.href}>
                       {dashboard.label}
                     </a>
