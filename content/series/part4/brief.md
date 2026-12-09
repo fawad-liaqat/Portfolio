@@ -139,7 +139,7 @@ Seen from the customer's side, the same four conditions are about inclusion, exp
 
 **[Part 1](/series/part-1/)** asked how complete Pakistan's digital public infrastructure is. The payment rail holds up against India, Brazil and Egypt. Digital ID is a pilot, the data sharing layer is a draft, and there is no data protection law.
 
-**[Part 2](/series/part-2/)** asked who is outside and why. Access is the first gap, led by women, income, phones and family permission. Once inside, most account owners do pay digitally [S1, p. 171]. Financial literacy is one enabler among several, and Pakistan has no direct measure of it.
+**[Part 2](/series/part-2/)** asked who is outside and why. Access is the first gap, led by women, income, phones and family permission. Once inside, most account owners do pay digitally [S1, p. 171]. Financial literacy is one enabler among several, and Part 2 shows it is now measured directly and is low where exclusion is high.
 
 **[Part 3](/series/part-3/)** looks at the State Bank's open banking draft as a consumer product: whether people can understand and control what they consent to.
 
