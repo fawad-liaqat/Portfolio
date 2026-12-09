@@ -8,13 +8,13 @@ Evidence as of December 2026. Source markers such as [S2] refer to the source li
 
 **Consent is the gate at each crossing between layers, and some crossings do not use it.**
 
-Series 1 discussed what DPI is; this series looks at how it works at each layer, and this part looks at the consent that carries a person between them. In the identity layer, consent lets someone check who you are. In the payments layer, it is the instruction that moves your money; in the data sharing layer, it is a time bound permission for someone else to read your records.
+In the identity layer, consent lets someone check who you are. In the payments layer, it is the instruction that moves your money; in the data sharing layer, it is a time bound permission for someone else to read your records.
 
 Some crossings, such as a BISP payment or KYC at account opening, do not rest on consent at all. The law decides them.
 
 Series 1 found SBP's draft Open Banking Regulations strong on paper but built for people with two apps. SBP published the draft on 30 October 2026 and took comments until 30 November 2026 [S2]. It is a consultation draft, not law. The draft itself prints no date or deadline [S1], and its legal basis is the Payment Systems and Electronic Fund Transfers Act 2007 [S1, s. 4, p. 5].
 
-Consent is the gate at each crossing between layers. The table shows, for Pakistan only, what the gate does at each crossing and where it is weakest.
+The table shows, for Pakistan only, what the gate does at each crossing and where it is weakest.
 
 | Crossing | What consent does | The gate in Pakistan | Where the friction sits |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Consent is the gate at each crossing between layers. The table shows, for Pakist
 | Payments to data sharing | Lets a third party read account data for a purpose and period | Explicit, specific, time bound [S1, s. 7] | No maximum period; consent is managed in apps |
 | Crossings with no consent | Law orders the crossing | BISP runs on an Act of Parliament [S29]; KYC is a duty under the AML Act [S28] | People may believe they have a control they do not |
 
-### In the identity layer, consent is a passcode practice, not a published rule
+### In the identity layer, consent is a passcode practice, not a published rule {#identity-layer}
 
 NADRA said that from 2 March 2023 its "Ijazat Ap Ki" service would send a six digit passcode to the citizen's registered mobile for each verification request, and that sharing the passcode counts as consent [S24]. That is a real control, and it works on any phone. But I found it described only in press reports, not in a published regulation [S24].
 
@@ -32,7 +32,7 @@ NADRA also issued Digital Identity Regulations 2025 and National Data Exchange L
 
 In the draft, a provider first verifies the customer through NADRA's biometric service, then the bank sends a one time password to the customer's registered mobile [S1, s. 7.2, p. 7]. So one consent journey depends on two identity checks and one SIM.
 
-### In the payments layer, consent is authorisation, and I found no standing mandate on Raast
+### In the payments layer, consent is authorisation, and I found no standing mandate on Raast {#payments-layer}
 
 In payments, consent and authorisation are the same act: the customer types a PIN and the money moves. The hard question is standing consent for repeat payments.
 
@@ -42,7 +42,7 @@ I found no Raast recurring mandate in the SBP circulars and payment reviews I re
 
 The draft adds third party payment initiation. Consent must state daily and monthly limits [S1, s. 7, p. 7], and the customer approves with a bank MPIN or T PIN inside the bank's app [S1, s. 7.3]. Revoking consent does not undo payments already authorised [S1, s. 7.5, p. 8]. Allowed uses are business to business, consumer to business, transfers between a firm's own accounts, and any other use SBP approves [S1, s. 5.3.1].
 
-### In the data sharing layer, the draft sets out a nine stage consent journey
+### In the data sharing layer, the draft sets out a nine stage consent journey {#data-layer}
 
 | Stage | What the draft says |
 |---|---|
@@ -58,7 +58,7 @@ The draft adds third party payment initiation. Consent must state daily and mont
 
 On paper this is a complete journey. Pakistan has no live service yet: Neem, DigiKhata and Swich completed open banking tests in SBP's first sandbox cohort, which SBP says is not regulatory approval [S3].
 
-### G2P payments and KYC run on law, so consent should not be promised there
+### G2P payments and KYC run on law, so consent should not be promised there {#law-not-consent}
 
 #### G2P
 
@@ -86,7 +86,7 @@ The draft assumes a customer with a smartphone, two apps, working fingerprints, 
 
 These figures describe the population, not open banking users. At the inform stage, 39 percent of Pakistanis aged ten and over are not literate, and 47 percent of women (my calculation from [S31]). At the authenticate stage, a shared or missing SIM breaks the journey. At the revoke stage, the dashboard is online only.
 
-### The draft leaves key terms open
+### The draft leaves key terms open {#key-terms}
 
 - **No maximum period.** Consent must be explicit, specific and time bound, but the draft sets no maximum duration (my reading of [S1]).
 - **Open purposes.** The allowed purposes for account information end with "any other use case" [S1, s. 5.3.2, p. 6].
@@ -116,18 +116,18 @@ These are my proposals for the final rules, not findings.
 6. **Proposal: say where consent is not the basis.** Name G2P and KYC as legal duties, so consent is not oversold.
    - **What changes for the customer:** it is clear when saying no is possible, and when the remedy is a complaint instead.
 
-### A standard consent record would support proposals 1, 2 and 4 (my analysis)
+### A standard consent record would support proposals 1, 2 and 4 (my analysis) {#consent-record}
 
 India turns consent into a signed machine file. Its Directions require identity, nature of information, purpose, recipients, a notification address, creation and expiry dates, and the aggregator's signature [S4, para 17], and the artefact must be "logged, audited and verified", with the customer able to see every consent and recipient [S4, paras 21, 35].
 
 Sahamati's example adds data range, how long the receiver may keep the data (15 days for a loan), how often it may fetch, and whether data is stored or only viewed [S5]. DEPA's principles are that consent be open, revocable, granular, auditable, with notice to all parties and secure by design [S6, p. 16]. A shared record would let the Incident Register, the dashboard and any audit read the same thing.
 
-### Two more fixes have worked elsewhere, though I make no proposal on them
+### Two more fixes have worked elsewhere, though I make no proposal on them {#more-fixes}
 
 - *Purpose limits.* India keeps the aggregator out of the data: it may not hold what it passes on [S4, para 14(7)], a design NITI Aayog calls "data blind" [S6, p. 15]. UK providers may not use data for any purpose beyond the service requested [S18, reg. 70(3)(f)].
 - *Standing mandates.* UK law lets a payer consent to a series of payments and withdraw it at any time [S17, reg. 67]; sweeping payments reached 7.73 million in June 2026 [S22], and the UK Payments Initiative was announced in June 2026 [S21]. India's electronic mandates need an extra factor once, then run up to ₹15,000 per debit (₹1 lakh for insurance, mutual funds and card bills), with 24 hours' notice and the right to skip or withdraw [S10, paras 2, 4, 6, 8]. More than 50 million new UPI AutoPay mandates were registered in July 2025; press reports put revocations at 20 million a month, citing unnamed sources [S11]. Brazil's Pix Automático, launched 16 June 2025, lets a customer authorise once, set a cap and cancel any time [S14] [S15, p. 95].
 
-### The final rules also need four things outside the consent journey (my reading of the text)
+### The final rules also need four things outside the consent journey (my reading of the text) {#final-rules}
 
 - **A go live date for banks.** The draft obliges every bank, microfinance bank and EMI to expose APIs [S1, s. 5.1] but sets no deadline. The UK began with a timetable in a CMA order [S23].
 - **A pricing rule between banks and providers.** RPP may not charge providers, and customers paying a business pay nothing. But prices between banks and providers need only be "reasonable" and "mutually agreed" with the banks' representative body [S1, s. 15, p. 12], which hands the incumbents a veto. Brazil bans reimbursement for payment initiation calls and for at least two registration data calls a month per customer [S12, art. 43].
@@ -140,11 +140,9 @@ Sahamati's example adds data range, how long the receiver may keep the data (15 
 
 Today the draft assumes the customer can read a screen, holds a SIM and smartphone of their own, and manages consents online. Where those assumptions fail, its safeguards do not reach people.
 
-With these changes, customers hear a short Urdu summary before they agree, know the permission will expire, and can stop it by text, call or at a branch. Where the law, not consent, decides, they are told so and know the remedy is a complaint.
+## How Pakistan's DPI fits together: the handoffs decide who is served {#series-finding}
 
-## How Pakistan's DPI fits together: the handoffs decide who is served
-
-Part 1 found that identity works well at the counter and only in pieces remotely. Part 2 found that a BISP payment and a data sharing request break at the handoffs between layers, not inside them. This part found that consent, the gate at those handoffs, matches India, Brazil and the UK on paper but assumes an app, a smartphone and a reader.
+[Part 1](/series-2/part1/) found that identity works well at the counter and only in pieces remotely. [Part 2](/series-2/part2/) found that a BISP payment and a data sharing request break at the handoffs between layers, not inside them. This part found that consent, the gate at those handoffs, matches India, Brazil and the UK on paper but assumes an app, a smartphone and a reader.
 
 Pakistan built the rails. Adoption is the hard part, and it is decided where one layer hands a person to the next.
 

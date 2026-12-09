@@ -266,20 +266,24 @@ export function sourceRefParts(text: string): { text: string; id?: string }[] {
 }
 
 /* ------------------------------------------------------------------------
- * Series 2 reading guide. Series 1 never calls this, so its pages do not change.
+ * Reading guide, used by both series (READABILITY_SPEC.md, "One job map").
  *
- * A Series 2 part page is built from two files, each with one job
- * (see content/series2/README.md):
- * - explainer.md, the short layer: "## In short" (question, answer, three key
- *   points), then one plain section per spine step.
- * - brief.md, the full layer: one "## " section per spine step, each opening
- *   with a bold one sentence takeaway. Inside a step, text before the first
- *   "### " is shown open and every "### " block becomes a closed Evidence
- *   disclosure. Then the closing section (Next, or the series conclusion),
- *   Limits and Sources.
+ * The page is built from two files, each with one job:
+ * - explainer.md holds only "## In short": the question in bold, a one line
+ *   answer and three key points, each a pointer to its section.
+ * - brief.md holds everything else, once. Each "## " section opens with a
+ *   bold one line takeaway. Text before the first "### " shows open; every
+ *   "### " block is a closed row. "## Next..." becomes the note on the pager's
+ *   Next card, "## Limits..." goes to Limits and method, "## Sources" is
+ *   replaced by the page's source list.
+ * Series 2 (spine: true) has four sections, matched to the spine steps and
+ * numbered. Series 1 (spine: false) keeps its own sections.
+ *
+ * Stable ids: a heading may end with {#some-id}; otherwise its id is made
+ * from its text. The dashboard links to these ids, so keep them stable.
  * ---------------------------------------------------------------------- */
 
-/** The four spine steps, matched by the start of each "## " heading. */
+/** The four spine steps of Series 2, matched by the start of each "## " heading. */
 const SPINE = [
   { re: /^How it works/i, label: "How it works" },
   { re: /^Where the friction/i, label: "Where it breaks" },
@@ -293,31 +297,41 @@ export interface GuideDetail {
   html: string;
 }
 
-export interface GuideStep {
-  /** 1 to 4. */
-  n: number;
+export interface GuideSection {
+  /** Step number (Series 2 only). */
+  n?: number;
   id: string;
+  /** Short label for the "On this page" list. */
   label: string;
-  /** The brief's bold opening sentence, as inline HTML. */
+  /** Section heading. */
+  title: string;
+  /** The bold opening line, as inline HTML. */
   takeaway: string;
-  /** The explainer's section for this step. */
-  plainHtml: string;
-  /** The brief's text before its first "### ". */
+  /** Text before the first "### ". */
   introHtml: string;
-  /** Each "### " block of the brief, shown closed. */
+  /** Each "### " block, shown closed. */
   details: GuideDetail[];
 }
 
 export interface PartGuide {
-  /** The brief's lines before its first "## ": subtitle and evidence date. */
+  spine: boolean;
+  /** The brief's lines before its first "## ": subtitle and evidence note. */
   leadHtml: string;
   /** "## In short" from explainer.md. */
   shortHtml: string;
-  steps: GuideStep[];
-  /** Brief sections after the steps, such as "Next" or the series conclusion. */
-  closing: { id: string; title: string; html: string; plainHtml: string }[];
+  sections: GuideSection[];
+  /** "## Next..." from brief.md, shown on the pager's Next card. */
+  nextHtml: string;
   /** "## Limits..." from brief.md, if any. */
   limitsHtml: string;
+}
+
+/** "Title {#id}" gives ["Title", "id"]; without an id the id is made from the title. */
+function headingId(raw: string): [string, string] {
+  const m = raw.match(/^(.*?)\s*\{#([a-z0-9-]+)\}\s*$/);
+  if (m) return [m[1].trim(), m[2]];
+  const title = raw.trim();
+  return [title, slug(title)];
 }
 
 function h2Sections(md: string): { heading: string; body: string }[] {
@@ -335,18 +349,29 @@ function slug(text: string): string {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
-    .slice(0, 48);
+    .slice(0, 80)
+    .replace(/-$/, "");
+}
+
+/** "#### Title {#id}" (or without an id) becomes a heading that carries its id. */
+function h4WithIds(md: string): string {
+  return md.replace(/^#### (.+)$/gm, (_, raw: string) => {
+    const [title, id] = headingId(raw);
+    return `<h4 id="${id}">${title}</h4>`;
+  });
 }
 
 /**
- * Proposals ("1. **Proposal: ...**") become cards: the evidence line opens on
- * request and the customer line sits at the foot of the card.
+ * Proposals ("1. **Proposal: ...**") become cards with ids proposal-1 and so
+ * on: the evidence line opens on request and the customer line sits at the
+ * foot of the card.
  */
 function proposalCards(html: string): string {
   if (!html.includes("<li><strong>Proposal:")) return html;
+  let k = 0;
   return html
     .replace(/<ol>(\s*<li><strong>Proposal:)/, '<ol class="s2-proposals">$1')
-    .replace(/<li><strong>Proposal:/g, '<li class="card s2-proposal"><strong>Proposal:')
+    .replace(/<li><strong>Proposal:/g, () => `<li class="card s2-proposal" id="proposal-${++k}"><strong>Proposal:`)
     .replace(
       /<li><strong>(Evidence it (?:can )?works?):<\/strong>\s*([\s\S]*?)<\/li>/g,
       '<li class="s2-proposal-evidence"><details class="disclosure"><summary>$1</summary><div class="disclosure-body">$2</div></details></li>',
@@ -357,67 +382,73 @@ function proposalCards(html: string): string {
     );
 }
 
-export function loadGuide(n: number, series: SeriesSource, known: Set<string>): PartGuide | null {
+/** A short label for the "On this page" list: up to the first full stop or question mark, then the colon if still long. */
+function navLabel(title: string): string {
+  const stop = title.search(/[.?](\s|$)/);
+  let label = stop > 3 ? title.slice(0, stop) : title;
+  if (label.length > 40 && label.includes(":")) label = label.slice(0, label.indexOf(":"));
+  return label;
+}
+
+export function loadGuide(
+  n: number,
+  series: SeriesSource,
+  known: Set<string>,
+  spine: boolean,
+): PartGuide | null {
   const brief = readFile(n, "brief.md", series);
   const explainer = readFile(n, "explainer.md", series);
   if (!brief || !explainer) return null;
   const cited = new Set<string>();
-  const md = (text: string) => render(text, cited, known);
+  const md = (text: string) => render(h4WithIds(text), cited, known);
   const inlineMd = (text: string) =>
     linkSources(marked.parseInline(text, { async: false }) as string, cited, known);
 
-  const plain = h2Sections(splitTitle(explainer)[1]);
-  const shortSec = plain.find((s) => /^In short/i.test(s.heading));
-  const plainFor = (re: RegExp) => plain.find((s) => re.test(s.heading));
+  const shortSec = h2Sections(splitTitle(explainer)[1]).find((s) => /^In short/i.test(s.heading));
 
-  const steps: GuideStep[] = [];
-  const closing: PartGuide["closing"] = [];
+  const sections: GuideSection[] = [];
   let limitsHtml = "";
+  let nextHtml = "";
   const briefBody = splitTitle(brief)[1];
   const leadHtml = md(briefBody.split(/^## /m)[0]);
   for (const sec of h2Sections(briefBody)) {
     if (/^Sources/i.test(sec.heading)) continue;
     if (/^Limits/i.test(sec.heading)) {
       // "Limits: the draft may change, ..." keeps its own words as a lead line.
-      const sub = sec.heading.replace(/^Limits:?\s*/i, "");
+      const sub = headingId(sec.heading)[0].replace(/^Limits[^:]*:?\s*/i, "");
       const lead = sub ? `**${sub.charAt(0).toUpperCase()}${sub.slice(1)}.**\n\n` : "";
       limitsHtml = md(lead + sec.body);
       continue;
     }
-    const k = SPINE.findIndex((s) => s.re.test(sec.heading));
-    if (k === -1) {
-      // The explainer's "Next" line is a shorter copy of the brief's, so only
-      // a closing section with its own plain version (Part 3) shows both.
-      const p = plain.find(
-        (s) => !/^(In short|Next)/i.test(s.heading) && !SPINE.some((x) => x.re.test(s.heading)),
-      );
-      const title = sec.heading.replace(/^Next$/i, "What comes next");
-      closing.push({
-        id: slug(sec.heading),
-        title,
-        html: md(sec.body),
-        plainHtml: p && !/^Next$/i.test(sec.heading) ? md(p.body) : "",
-      });
+    if (/^Next\b/i.test(sec.heading)) {
+      nextHtml = inlineMd(sec.body.trim().replace(/\n+/g, " "));
       continue;
     }
+    const [title, ownId] = headingId(sec.heading);
+    const k = spine ? SPINE.findIndex((s) => s.re.test(title)) : -1;
     const take = sec.body.match(/^\s*\*\*([^\n]+?)\*\*\s*\n/);
     const rest = take ? sec.body.slice(take[0].length) : sec.body;
     const [intro, ...blocks] = rest.split(/^### /m);
-    const id = `step-${k + 1}`;
-    steps.push({
-      n: k + 1,
+    const id = k >= 0 ? `step-${k + 1}` : ownId;
+    sections.push({
+      n: k >= 0 ? k + 1 : undefined,
       id,
-      label: SPINE[k].label,
+      label: k >= 0 ? SPINE[k].label : navLabel(title),
+      title: k >= 0 ? SPINE[k].label : title,
       takeaway: take ? inlineMd(take[1]) : "",
-      plainHtml: md(plainFor(SPINE[k].re)?.body ?? ""),
       introHtml: proposalCards(md(intro)),
       details: blocks.map((b) => {
         const nl = b.indexOf("\n");
-        const title = b.slice(0, nl).trim();
-        return { id: `${id}-${slug(title)}`, title, html: md(b.slice(nl + 1)) };
+        const [dTitle, dId] = headingId(b.slice(0, nl));
+        return { id: dId, title: dTitle, html: md(b.slice(nl + 1)) };
       }),
     });
   }
-  steps.sort((a, b) => a.n - b.n);
-  return { leadHtml, shortHtml: md(shortSec?.body ?? ""), steps, closing, limitsHtml };
+  if (spine) {
+    // A closing section that is not a step (Part 3's series conclusion) keeps its place after step 4.
+    const steps = sections.filter((s) => s.n).sort((a, b) => a.n! - b.n!);
+    const others = sections.filter((s) => !s.n);
+    sections.splice(0, sections.length, ...steps, ...others);
+  }
+  return { spine, leadHtml, shortHtml: md(shortSec?.body ?? ""), sections, nextHtml, limitsHtml };
 }

@@ -8,13 +8,11 @@ Evidence as of December 2026. Source markers such as [S2] refer to the source li
 
 **A digitized ID needs you at a counter; a digital ID works wherever you are.**
 
-Series 1 discussed what DPI is; this series looks at how it works at each layer, starting with identity. A digitized ID keeps your records in a computer, but you still prove who you are by turning up with a card or a thumb at a counter. A digital ID makes the credential itself digital, so you can prove who you are electronically, from wherever you are, to any organisation allowed to ask.
-
 That difference decides who gets included. A system that needs your body at a counter serves people who can reach a counter. Series 1 rated Pakistan's digital ID with remote login as a pilot; this part explains why, where it breaks, and what would fix it.
 
 A train ticket makes it concrete. A digitized ID is a printed ticket whose number the railway keeps on file: the conductor still checks the paper in your hand. A digital ID is an electronic ticket: the gate checks it against the system, and you could have shown it from home.
 
-### A note on terms
+### A note on terms {#terms}
 
 The World Bank's Identification for Development (ID4D) programme has no formal definition of a "digitized ID". It says ID systems "can be paper-based or digitized", and that digital ID systems are those that "use digital technology throughout the identity lifecycle" [S1]. It also says the term digital ID is usually linked to online use, while such credentials can support in person checks too [S1].
 
@@ -22,7 +20,7 @@ A credential, in ID4D's examples, can be a unique number, a card, a digital cert
 
 The World Bank's 2025 update on Pakistan uses a very similar test. It asks three things of an ID system: does it reach everyone, can it be verified digitally when the person is present, and does it allow secure remote transactions. It says Pakistan has made progress on the first two and needs significant investment for the third [S4, p. 27].
 
-### Six rungs lead from a paper card to reusable login with consent
+### Six rungs lead from a paper card to reusable login with consent {#ladder}
 
 I find it clearer as a ladder with six rungs. Each rung adds one ability. The rungs are my framing, built on the ID4D wording and the World Bank tests above [S1] [S4, p. 27].
 
@@ -37,7 +35,7 @@ I find it clearer as a ladder with six rungs. Each rung adds one ability. The ru
 
 The jump that matters for inclusion is from rung 3 to rung 5: from "come to us" to "prove it where you are".
 
-### Pakistan proves identity well in person, and only in pieces remotely
+### Pakistan proves identity well in person, and only in pieces remotely {#pakistan-rungs}
 
 | Rung | Pakistan's position |
 |---|---|
@@ -48,7 +46,7 @@ The jump that matters for inclusion is from rung 3 to rung 5: from "come to us" 
 
 #### Rungs 2 and 3 are strong
 
-NADRA reports 227 million registered citizens and coverage of nearly 97 percent. It says it ran 465 million biometric verifications in 2025 [S5] [S6]. The fingerprint check is built into daily life.
+NADRA has run a central database under the NADRA Ordinance 2000, which the Digital Nation Act names as the basis for digital identity [S11]. NADRA reports 227 million registered citizens and coverage of nearly 97 percent. It says it ran 465 million biometric verifications in 2025 [S5] [S6]. The fingerprint check is built into daily life.
 
 PTA allows SIM sales, duplicates and transfers only after online verification against NADRA [S21]. The State Bank's 2025 onboarding framework makes biometric verification the primary check at a branch, with account opening systems integrated with a NADRA biometric module and connected to a biometric device [S17, pp. 6 to 7]. BISP pays its beneficiaries, mostly women, through biometric checks; the World Bank evaluated that switch from a 2016 baseline to 2019 [S22, pp. 5 and 8].
 
@@ -76,7 +74,7 @@ NADRA issued regulations for a National Data Exchange Layer in 2025 [S13]. Under
 
 The project's January 2025 report showed zero transactions on the exchange layer against a target of more than 13 million, and the project closes in July 2028 [S14, pp. 4 and 6]. A later project report, as cited in the press, put the layer at 1.2 million transactions with seven entities connected as of January 2026 [S16]. There is still no personal data protection law; the bill has been a draft since 2018 [S36] [S35] [S34].
 
-### Identity hands a verified person to payments and to data sharing
+### Identity hands a verified person to payments and to data sharing {#handoffs}
 
 Identity does little on its own. Its job is to pass a verified person to the next layer, and each handoff today runs through a fingerprint check.
 
@@ -93,7 +91,7 @@ In return, identity leans on the enablers layer for its remote checks: the OTP g
 
 **The step up needs three things the counter model never did, and the counter model leaves out people who cannot reach a counter or hold a smartphone.**
 
-### The step up needs three things the counter model never did
+### The step up needs three things the counter model never did {#step-up}
 
 My reading is that Pakistan built identity for verification in person and did it very well. The business of identity runs through counters: banks, branchless agents, SIM shops and BISP points pay to check a thumb.
 
@@ -107,7 +105,7 @@ That is analysis, not a finding from any one source.
 
 The new rules repeat the old model. SBP's draft Open Banking Regulations, a consultation draft that is not law, ask the third party provider to "conduct NADRA BVS to verify customer identity" [S18, pp. 7 to 8], so the data sharing layer inherits the counter model.
 
-### The counter model leaves out people who cannot reach a counter or hold a smartphone
+### The counter model leaves out people who cannot reach a counter or hold a smartphone {#left-out}
 
 #### Women without an ID
 
@@ -169,8 +167,6 @@ These are my proposals, offered for discussion, not findings.
 **Proving identity where people are, not where the counter is.**
 
 Today anyone who wants an account must reach a counter, press a thumb that may fail, and travel again if it does. A basic phone account stays blocked until that visit.
-
-With the four changes, the counter becomes one option among several. Customers could verify from a phone, fall back to a face check or an OTP when a print fails, and use a basic phone account within limits from day one. What they share would be their choice, backed by a law.
 
 ## Next
 

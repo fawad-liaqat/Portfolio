@@ -1,5 +1,5 @@
 /*
- * Series 2 part pages only (imported by app/series-2/[part]/page.tsx).
+ * Part pages of both series (placed inline by components/series/PartGuideView.tsx).
  * Layout from series2/_shared/READABILITY_SPEC.md: a sticky "On this page"
  * list, an In short box, four numbered steps with closed Evidence blocks,
  * proposal cards, then Limits and method and Sources.
@@ -513,4 +513,35 @@
 
 .s2-lead > * + * {
   margin-top: 0.4em;
+}
+
+/* "See it move": a one line link to the dashboard block for this step. */
+.s2-move {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.s2-move a::after {
+  content: " \2192";
+}
+
+/* In short: each key point ends with a link to its section. */
+.s2-short-body ul li a:last-child {
+  margin-left: 4px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.s2-data {
+  margin-top: 24px;
+}
+
+/* The brief's Next line on the pager's Next card. */
+.pager-note {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
 }

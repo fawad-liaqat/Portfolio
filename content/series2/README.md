@@ -11,29 +11,29 @@ Files a part needs before it appears as a page: `brief.md`, `explainer.md`
 and `sources.md`. `method.md` is shown collapsed as "Method and decisions".
 `gaps.md` stays with the research and is not copied here.
 
-How a part page is built (components/series/Series2Guide.tsx, read by
-`loadGuide` in lib/series.ts). Keep these headings, or the page loses its
-shape:
+How a part page is built (components/series/PartGuideView.tsx, read by
+`loadGuide` in lib/series.ts). Each piece of content has one home; keep these
+headings, or the page loses its shape:
 
-- `explainer.md`: `## In short` (bold question, one line answer, three key
-  points, the series line), then `## How it works`, `## Where the friction
-  lies`, `## How to fix it`, `## What changes for the customer`, and
-  `## Next` (Part 3: `## What the series found`).
-- `brief.md`: one `## ` section per step, in that order, headed `## How it
-  works`, `## Where the friction lies`, `## How to mitigate it`, `## What
-  changes for the customer`. Each opens with one bold sentence, the step's
-  takeaway. Text before the first `### ` shows open; each `### ` block is a
-  closed Evidence row. Proposals stay a numbered list starting
-  `**Proposal: ...**`, with `**Evidence it can work:**` and `**What changes
-  for the customer:**` lines; they show as cards, and the dashboard build
-  reads the customer lines. Then `## Next` (or the series conclusion),
-  `## Limits` and `## Sources`.
+- `explainer.md`: only `## In short`: the bold question, a one line answer,
+  three key points that each end with a link to their step, and the series
+  line.
+- `brief.md`: one `## ` section per step, in this order: `## How it works`,
+  `## Where the friction lies`, `## How to mitigate it`, `## What changes for
+  the customer`. Each opens with one bold sentence, the step's takeaway.
+  Text before the first `### ` shows open; each `### ` block is a closed
+  Evidence row. Proposals stay a numbered list starting `**Proposal: ...**`,
+  with `**Evidence it can work:**` and `**What changes for the customer:**`
+  lines; they show as cards with ids `proposal-1` and so on. Then an optional
+  closing section (Part 3's series conclusion), `## Next` (shown on the
+  pager's Next card), `## Limits` and `## Sources`.
+- Stable ids: a heading may end with `{#id}`, such as `### Flow 1: ...
+  {#flow-1}` or `#### Step 6. ... {#flow-1-step-6}`. The dashboard links to
+  these ids ("Read the reasoning", "See the evidence"), so do not rename
+  them. Headings without one get an id made from their text.
 
-The page shows: In short, steps 1 to 4 (takeaway, the explainer's plain
-words, the brief's text and Evidence rows), the closing section, Limits and
-method, and Sources (closed; an S2 link opens it). The "On this page" list
-and its script are in components/series/GuideNav.tsx; the styles are in
-styles/series2.css, placed inline so Series 1 pages never change.
+The dashboard build (series2/dashboard/_build/build.py) reads the proposal
+titles and the step 4 takeaway from each brief, so they are written once.
 
 The JSON files (`ladder.json`, `flows.json`, `consent.json`) are the data
 behind the dashboard. They do not match the table readers in

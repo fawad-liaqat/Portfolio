@@ -17,10 +17,12 @@ import SourcesList from "@/components/series/SourcesList";
  * and passes in what differs between the series: where "Series" and "Back"
  * lead, how a part's URL is built, and, for Series 2, the dashboard link.
  *
- * Series 2 also passes `guide`, its reading guide body (Series2Guide). With
- * it, the hero shows the dashboard link as a button and no chip list, and
- * the guide replaces the explainer, brief, method and sources blocks.
- * Without it (Series 1) the page renders exactly as before.
+ * Both series pass `guide`, the reading guide body (PartGuideView). With it,
+ * the hero shows only the title (the In short box and the lead below hold the
+ * answer and the evidence date), the dashboard link is a button, and the
+ * guide replaces the explainer, brief, method and sources blocks. `nextNote`
+ * is the brief's "Next" line, shown on the pager's Next card. Without a guide
+ * the page falls back to the older layout.
  */
 export interface SeriesPartViewProps {
   part: LoadedPart;
@@ -37,8 +39,10 @@ export interface SeriesPartViewProps {
   backLabel: string;
   /** Link to this part in a dashboard, if the series has one. */
   dashboard?: { href: string; label: string };
-  /** Series 2 only: the page body that replaces the standard blocks. */
+  /** The reading guide body that replaces the standard blocks. */
   guide?: ReactNode;
+  /** The brief's "Next" line as inline HTML, shown on the Next card. */
+  nextNote?: string;
 }
 
 function formatMonth(iso?: string) {
@@ -57,6 +61,7 @@ export default function SeriesPartView({
   backLabel,
   dashboard,
   guide,
+  nextNote,
 }: SeriesPartViewProps) {
   const n = part.meta.number;
   const total = parts.length;
@@ -77,8 +82,8 @@ export default function SeriesPartView({
               <Link href={backHref}>{seriesLabel}</Link> · Part {n} of {total}
             </p>,
             <h1 className="series-title">{part.title}</h1>,
-            part.meta.finding && <p className="series-finding">{part.meta.finding}</p>,
-            part.asOf && <p className="source-note">Evidence as of {formatMonth(part.asOf)}</p>,
+            !guide && part.meta.finding && <p className="series-finding">{part.meta.finding}</p>,
+            !guide && part.asOf && <p className="source-note">Evidence as of {formatMonth(part.asOf)}</p>,
             ...(dashboard
               ? [
                   guide ? (
@@ -191,6 +196,7 @@ export default function SeriesPartView({
                 <a className="card pager-link pager-next" href={pathFor(next.number)}>
                   <span className="eyebrow">Next</span>
                   <span>Part {next.number}: {next.title}</span>
+                  {nextNote && <span className="pager-note" dangerouslySetInnerHTML={{ __html: nextNote }} />}
                 </a>
               ) : (
                 <div className="card pager-link pager-next is-pending">

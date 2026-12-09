@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { seriesParts, seriesPath } from "@/data/series";
 import { siteConfig } from "@/data/site";
-import { loadPart, publishedParts } from "@/lib/series";
+import { loadGuide, loadPart, publishedParts, SERIES_1 } from "@/lib/series";
 import SeriesPartView from "@/components/series/SeriesPartView";
+import PartGuideView from "@/components/series/PartGuideView";
 
 // One static page per published part: /series/part-1/ and so on.
 // Parts without content are not built; they show as "In progress" cards.
@@ -51,6 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SeriesPartPage({ params }: Props) {
   const part = loadPart(partNumber((await params).part));
   if (!part) notFound();
+  const guide = loadGuide(part.meta.number, SERIES_1, new Set(part.sources.map((s) => s.id)), false);
   return (
     <SeriesPartView
       part={part}
@@ -60,6 +62,8 @@ export default async function SeriesPartPage({ params }: Props) {
       backHref="/#series"
       seriesLabel="Series"
       backLabel="All parts of the series"
+      guide={guide ? <PartGuideView part={part} guide={guide} /> : undefined}
+      nextNote={guide?.nextHtml || undefined}
     />
   );
 }

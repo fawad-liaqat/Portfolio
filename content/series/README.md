@@ -6,8 +6,10 @@ the site repo; change it at the source and copy it in again.
 
 Files a part needs before it appears as a page:
 
-- `brief.md` the full brief. Its first heading is used as the page title.
-- `explainer.md` the plain words version, shown first.
+- `brief.md` the full brief, and the single home of every point. Its first
+  heading is used as the page title.
+- `explainer.md` only `## In short`: the bold question, a one line answer
+  and three key points, each ending with a link to its section.
 - `sources.md` the source list. Its table rows (`| S1 | ... |`) become the
   numbered Sources list on the page.
 
@@ -21,6 +23,14 @@ Optional:
   decisions".
 
 `gaps.md` stays with the research and is not copied here.
+
+How the page reads (components/series/PartGuideView.tsx, `loadGuide` in
+lib/series.ts): In short at the top; then each `## ` section of the brief,
+opening with a bold one line takeaway, with text before its first `### `
+open and each `### ` block as a closed row; the charts open and the data
+table closed in the section named by `dataIn` in `data/series.ts`; then
+Limits and method, and Sources, closed. `## Next...` becomes the note on the
+pager's Next card. A heading may end with `{#id}` for a stable link.
 
 Until a part has the three required files, the series section shows it as an
 "In progress" card. The short finding and the card text for each part are in

@@ -9,7 +9,7 @@ import {
 import { siteConfig } from "@/data/site";
 import { loadGuide, loadPart, publishedParts, SERIES_2 } from "@/lib/series";
 import SeriesPartView from "@/components/series/SeriesPartView";
-import Series2Guide from "@/components/series/Series2Guide";
+import PartGuideView from "@/components/series/PartGuideView";
 
 // One static page per published Series 2 part: /series-2/part1/ and so on.
 // Content: content/series2/partN/. Series 1 pages are in app/series/.
@@ -62,7 +62,14 @@ export default async function Series2PartPage({ params }: Props) {
     href: series2DashboardLink(meta.dashboardTab),
     label: `Open Part ${meta.number} in the dashboard`,
   };
-  const guide = loadGuide(part.meta.number, SERIES_2, new Set(part.sources.map((s) => s.id)));
+  const guide = loadGuide(part.meta.number, SERIES_2, new Set(part.sources.map((s) => s.id)), true);
+  // "See it move": each step links to the matching block of its dashboard tab.
+  const tab = meta.dashboardTab;
+  const moveLinks = {
+    "step-1": series2DashboardLink(`${tab}-how`),
+    "step-2": series2DashboardLink(`${tab}-breaks`),
+    "step-3": series2DashboardLink(`${tab}-fix`),
+  };
   return (
     <SeriesPartView
       part={part}
@@ -73,7 +80,8 @@ export default async function Series2PartPage({ params }: Props) {
       seriesLabel="Series 2"
       backLabel="All parts of Series 2"
       dashboard={dashboard}
-      guide={guide ? <Series2Guide part={part} guide={guide} dashboard={dashboard} /> : undefined}
+      guide={guide ? <PartGuideView part={part} guide={guide} dashboard={dashboard} moveLinks={moveLinks} /> : undefined}
+      nextNote={guide?.nextHtml || undefined}
     />
   );
 }

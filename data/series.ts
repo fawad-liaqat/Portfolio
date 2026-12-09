@@ -56,6 +56,11 @@ export interface SeriesPart {
   data?: SeriesData;
   /** Charts shown above the table, drawn from the same data. */
   charts?: SeriesChart[];
+  /**
+   * Id of the brief section where the charts show (open) and the table sits
+   * (closed). Defaults to the last section.
+   */
+  dataIn?: string;
 }
 
 export const seriesTitle = "Pakistan built the rails";
@@ -67,10 +72,11 @@ export const seriesParts: SeriesPart[] = [
     number: 1,
     title: "How complete is the stack?",
     scope: "Identity, payments and data sharing in Pakistan, compared with India, Brazil and Egypt.",
-    // From the closing lines of part1/explainer.md.
+    // The answer in part1/explainer.md (In short).
     finding:
       "Pakistan has mostly built these systems. The open question is why so many people are still outside them.",
     data: { file: "scorecard.json", shape: "scorecard", label: "Scorecard" },
+    dataIn: "scorecard",
     charts: [
       {
         title:
@@ -90,6 +96,7 @@ export const seriesParts: SeriesPart[] = [
     finding:
       "Access is the first gap, and it is mostly about women, income, phones and family permission.",
     data: { file: "adoption_data.json", shape: "tables", label: "Data" },
+    dataIn: "four-numbers",
     charts: [
       {
         title: "Account, digital payments, phone and internet use by country (% of adults 15 and over)",
@@ -110,18 +117,20 @@ export const seriesParts: SeriesPart[] = [
     number: 3,
     title: "Open banking and the informed consumer",
     scope: "The State Bank's draft open banking rules read as a consumer product, with lessons from the UK, Brazil and India.",
-    // From "Why it matters" in part3/explainer.md.
+    // The card line for Part 3. Its page answers the same question in In short.
     finding: "Rights on paper help only people who know them and can use them.",
     data: { file: "comparison.json", shape: "comparison", label: "Comparison" },
+    dataIn: "compare",
   },
   {
     number: 4,
     title: "A casebook of use cases",
     scope: "One documented success story per sector, and what it would take in Pakistan.",
-    // From "The series in one line" in part4/explainer.md.
+    // From the last key point of In short in part4/explainer.md.
     finding:
       "Pakistan has built the rails. The next step is helping more people get on them, and giving them good reasons to stay.",
     data: { file: "casebook.json", shape: "casebook", label: "Casebook" },
+    dataIn: "common",
   },
 ];
 

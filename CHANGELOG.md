@@ -1,5 +1,26 @@
 # Changelog
 
+## One job per place (9 December 2026)
+
+- Each piece of content has one home. The brief is the home of every point
+  in both series; the explainer is now only In short (the question, a one
+  line answer and three key points, each linking to its section). Unique
+  plain words examples moved into the brief section they illustrate.
+- Series 1 part pages read in the same pattern as Series 2: In short,
+  sections that open with a bold takeaway, longer evidence in closed rows,
+  charts open and the data table closed in their section, then Limits and
+  method, and Sources. The hero shows only the title; the brief's Next line
+  shows on the pager's Next card.
+- Series 2 part pages lose the "In plain words" boxes, which restated each
+  step, and gain "See it move" links to the matching dashboard block.
+  Headings and proposal cards carry stable ids for deep links.
+- The dashboard keeps its pictures and controls, one line frictions and fix
+  titles, and one customer line per tab. Each links to its home on the part
+  page ("Read the reasoning", "See the evidence"). Start offers "Read it" and
+  "See it move" for each question. Hop sources stay.
+- The key figures strip links to Series 1 Part 1, where the figures sit with
+  their context.
+
 ## Series 2: reading guide (9 December 2026)
 
 - Each Series 2 part page now reads in one order: In short (question, one

@@ -1,49 +1,51 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { LoadedPart, PartGuide } from "@/lib/series";
+import { buildChart } from "@/lib/series-charts";
 import GuideNav, { type GuideNavItem } from "@/components/series/GuideNav";
 import SourcesList from "@/components/series/SourcesList";
+import BarChart from "@/components/series/BarChart";
+import DataTables from "@/components/series/DataTables";
 
 /**
- * Body of a Series 2 part page, in the order set in
- * series2/_shared/READABILITY_SPEC.md: In short, the four numbered steps,
- * the closing section, Limits and method, Sources. Rendered by
- * SeriesPartView only when the Series 2 route passes it in, so Series 1
- * pages are untouched.
+ * Body of a part page in both series, in the order set in
+ * series2/_shared/READABILITY_SPEC.md: In short, the sections (Series 2: the
+ * four numbered steps), Limits and method, Sources. Each piece of content
+ * has one home here; the dashboard links in with "See it move" links back.
  *
- * Its styles are styles/series2.css, read at build time and placed inline:
- * a separate CSS file would change the build's shared runtime and so every
- * Series 1 page.
+ * Its styles are styles/series2.css, read at build time and placed inline
+ * (they started with Series 2 and now serve both series).
  */
-const CSS = fs.readFileSync(path.join(process.cwd(), "styles", "series2.css"), "utf8")
+const CSS = fs
+  .readFileSync(path.join(process.cwd(), "styles", "series2.css"), "utf8")
   .replace(/\/\*[\s\S]*?\*\//g, "")
   .replace(/\s+/g, " ")
   .trim();
-export default function Series2Guide({
-  part,
-  guide,
-  dashboard,
-}: {
+
+export interface PartGuideViewProps {
   part: LoadedPart;
   guide: PartGuide;
+  /** Series 2: the dashboard tab, and "See it move" links by section id. */
   dashboard?: { href: string; label: string };
-}) {
+  moveLinks?: Record<string, string>;
+}
+
+export default function PartGuideView({ part, guide, dashboard, moveLinks = {} }: PartGuideViewProps) {
   const items: GuideNavItem[] = [
     { id: "in-short", label: "In short" },
-    ...guide.steps.map((s) => ({ id: s.id, label: s.label, num: s.n })),
+    ...guide.sections.map((s) => ({ id: s.id, label: s.label, num: s.n })),
     { id: "limits", label: "Limits and method" },
     { id: "sources", label: "Sources" },
   ];
-  const total = guide.steps.length;
+  const steps = guide.sections.filter((s) => s.n).length;
+  const dataIn = part.data && part.meta.data ? (part.meta.dataIn ?? guide.sections.at(-1)?.id) : undefined;
 
   return (
     <div className="container s2-layout">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <GuideNav items={items} />
       <div className="s2-main">
-        {guide.leadHtml.trim() && (
-          <div className="md s2-lead" dangerouslySetInnerHTML={{ __html: guide.leadHtml }} />
-        )}
+        {guide.leadHtml.trim() && <div className="md s2-lead" dangerouslySetInnerHTML={{ __html: guide.leadHtml }} />}
         <section id="in-short" className="s2-short" aria-labelledby="in-short-title">
           <h2 id="in-short-title" className="eyebrow s2-short-label">
             In short
@@ -51,61 +53,66 @@ export default function Series2Guide({
           <div className="md s2-short-body" dangerouslySetInnerHTML={{ __html: guide.shortHtml }} />
         </section>
 
-        {guide.steps.map((s) => (
+        {guide.sections.map((s) => (
           <section key={s.id} id={s.id} className="s2-step" aria-labelledby={`${s.id}-title`}>
-            <p className="eyebrow s2-step-num">
-              Step {s.n} of {total}
-            </p>
+            {s.n && (
+              <p className="eyebrow s2-step-num">
+                Step {s.n} of {steps}
+              </p>
+            )}
             <h2 id={`${s.id}-title`} className="s2-step-title">
-              {s.label}
+              {s.title}
             </h2>
             {s.takeaway && <p className="s2-takeaway" dangerouslySetInnerHTML={{ __html: s.takeaway }} />}
-            {s.plainHtml && (
-              <div className="s2-plain">
-                <p className="eyebrow">In plain words</p>
-                <div className="md" dangerouslySetInnerHTML={{ __html: s.plainHtml }} />
-              </div>
+            {moveLinks[s.id] && (
+              <p className="s2-move">
+                <a href={moveLinks[s.id]}>See it move in the dashboard</a>
+              </p>
             )}
             {s.introHtml.trim() && (
               <div className="prose md s2-intro" dangerouslySetInnerHTML={{ __html: s.introHtml }} />
             )}
-            {s.details.length > 0 && (
+            {dataIn === s.id && part.data && part.meta.data && (
+              <div className="s2-data">
+                {(part.meta.charts ?? []).map((spec, i) => (
+                  <BarChart key={i} id={`chart-${i}`} chart={buildChart(spec, part.data!, part.meta.number)} />
+                ))}
+              </div>
+            )}
+            {(s.details.length > 0 || dataIn === s.id) && (
               <div className="s2-details">
                 {s.details.map((d) => (
                   <details key={d.id} id={d.id} className="disclosure s2-detail">
                     <summary>
-                      <span className="s2-detail-kind">Evidence</span>
+                      <span className="s2-detail-kind">{guide.spine ? "Evidence" : "Detail"}</span>
                       <span className="s2-detail-title">{d.title}</span>
                     </summary>
                     <div className="disclosure-body prose md" dangerouslySetInnerHTML={{ __html: d.html }} />
                   </details>
                 ))}
+                {dataIn === s.id && part.data && part.meta.data && (
+                  <details id="data" className="disclosure s2-detail">
+                    <summary>
+                      <span className="s2-detail-kind">Table</span>
+                      <span className="s2-detail-title">{part.meta.data.label}: every value with its source</span>
+                    </summary>
+                    <div className="disclosure-body">
+                      <DataTables view={part.data} id="data" />
+                    </div>
+                  </details>
+                )}
               </div>
             )}
           </section>
         ))}
 
-        {guide.closing.map((c) => (
-          <section key={c.id} id={c.id} className="s2-closing" aria-labelledby={`${c.id}-title`}>
-            <h2 id={`${c.id}-title`} className="s2-closing-title">
-              {c.title}
-            </h2>
-            {c.plainHtml && (
-              <div className="s2-plain">
-                <p className="eyebrow">In plain words</p>
-                <div className="md" dangerouslySetInnerHTML={{ __html: c.plainHtml }} />
-              </div>
-            )}
-            <div className="prose md" dangerouslySetInnerHTML={{ __html: c.html }} />
-            {dashboard && (
-              <p className="s2-dash-end">
-                <a className="btn btn-secondary" href={dashboard.href}>
-                  {dashboard.label}
-                </a>
-              </p>
-            )}
-          </section>
-        ))}
+        {dashboard && (
+          <p className="s2-dash-end">
+            <a className="btn btn-secondary" href={dashboard.href}>
+              {dashboard.label}
+            </a>
+          </p>
+        )}
 
         <section id="limits" className="s2-end" aria-labelledby="limits-title">
           <h2 id="limits-title" className="s2-end-title">
