@@ -1,4 +1,4 @@
-import { signals, signalsSource } from "@/data/signals";
+import { signals, signalsHome, signalsSource } from "@/data/signals";
 
 export default function SignalStrip() {
   return (
@@ -27,6 +27,11 @@ export default function SignalStrip() {
           ))}
         </dl>
         <p className="source-note">{signalsSource}</p>
+        <p className="source-note">
+          <a className="text-link" href={signalsHome.href}>
+            {signalsHome.label}
+          </a>
+        </p>
       </div>
     </section>
   );

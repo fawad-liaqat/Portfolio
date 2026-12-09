@@ -9,6 +9,12 @@ export interface Signal {
 
 // All figures: State Bank of Pakistan, Payment Systems Review FY26
 // (July 2025 to June 2026). FY26 figures are provisional in the source.
+/** The figures' home: Series 1, Part 1, where each sits with its source and context. */
+export const signalsHome = {
+  href: "/series/part-1/#payments",
+  label: "These figures in context: Series 1, Part 1, payments",
+};
+
 export const signalsSource =
   "Source: State Bank of Pakistan, Payment Systems Review FY26. FY26 figures are provisional.";
 
