@@ -16,7 +16,7 @@ export const credentials: CredentialGroup[] = [
     id: "education",
     label: "Education",
     items: [
-      "BS Financial Technology, FAST NUCES Islamabad. Graduating January 2027.",
+      "BS Financial Technology, FAST NUCES Islamabad. Graduating December 2026.",
     ],
   },
   {
