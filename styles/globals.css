@@ -65,12 +65,17 @@
   --page-width: 1140px;
   --prose-width: 68ch;
   --gutter: 32px;
-  --header-height: 64px;
+  --header-min: 64px;
+  --header-height: var(--header-min); /* Navbar.tsx raises it when the header wraps */
   --radius: 10px;
 
   /* Lets disclosures animate to their natural height where supported. */
   interpolate-size: allow-keywords;
+
+  /* "only" keeps a browser's own dark mode from recolouring either theme.
+     The first value is for browsers that do not know "only". */
   color-scheme: dark;
+  color-scheme: only dark;
 }
 
 /*
@@ -102,6 +107,7 @@
   --rail-live: rgba(10, 112, 94, 0.3);
 
   color-scheme: light;
+  color-scheme: only light;
 }
 
 /* 2. Base ----------------------------------------------------------------- */
@@ -443,8 +449,11 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap; /* only happens with much larger text */
   gap: 24px;
-  min-height: var(--header-height);
+  min-height: var(--header-min);
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 .skip-link {
@@ -491,6 +500,7 @@ a:hover {
 
 .site-nav ul {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -686,6 +696,7 @@ a:hover {
 
 .stack-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 12px;
 }
@@ -1526,7 +1537,7 @@ a[href^="#source-"] {
 @media (max-width: 760px) {
   :root {
     --gutter: 20px;
-    --header-height: 60px;
+    --header-min: 60px;
   }
 
   .section {
@@ -1766,6 +1777,7 @@ a[href^="#source-"] {
     --header-bg: #ffffff;
     --stack-bg: #ffffff;
     color-scheme: light;
+    color-scheme: only light;
   }
 
   body {

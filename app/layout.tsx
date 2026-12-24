@@ -53,6 +53,9 @@ const personJsonLd = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  // Tells browsers that both themes exist, so none has to darken the page itself.
+  // The theme in use is set by color-scheme in styles/globals.css.
+  colorScheme: 'light dark',
   themeColor: THEME_COLORS.dark,
 };
 

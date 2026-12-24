@@ -3,14 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Pakistan DPI Dashboard</title>
 <script>
 {
 const d=document.documentElement;d.classList.remove("no-js");const set=t=>d.setAttribute("data-theme",t==="light"?"light":"dark");
-let t=null;try{t=new URLSearchParams(location.search).get("theme")}catch(e){}
-if(t!=="light"&&t!=="dark"){try{t=localStorage.getItem("theme")}catch(e){}}
+const ok=v=>v==="light"||v==="dark",saved=()=>{try{return localStorage.getItem("theme")}catch(e){return null}};
+let t=saved();
+/* ?theme= from another project page wins, is stored, then leaves the address bar, as on the other pages. */
+try{const u=new URL(location.href),q=u.searchParams.get("theme");if(ok(q)){t=q;try{localStorage.setItem("theme",q)}catch(e){}u.searchParams.delete("theme");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}}catch(e){}
 set(t);
-addEventListener("storage",e=>{if(e.key==="theme"&&e.newValue)set(e.newValue)});
+const sync=()=>{const s=saved();if(ok(s))set(s)};
+addEventListener("storage",e=>{if(e.key==="theme")sync()});
+addEventListener("pageshow",e=>{if(e.persisted)sync()});
 try{if(window.parent&&window.parent!==window){const pd=window.parent.document.documentElement,m=()=>{const v=pd.getAttribute("data-theme");if(v)set(v)};m();new MutationObserver(m).observe(pd,{attributes:true,attributeFilter:["data-theme"]})}}catch(e){}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,11 +51,13 @@ try{if(window.parent&&window.parent!==window){const pd=window.parent.document.do
   --page-width: 1140px;
   --prose-width: 68ch;
   --gutter: 32px;
-  --header-height: 64px;
+  --header-min: 64px;
+  --header-height: var(--header-min); /* raised by the script below when the header wraps */
   --radius: 10px;
 
   interpolate-size: allow-keywords;
   color-scheme: dark;
+  color-scheme: only dark;
 }
 :root[data-theme="light"] {
   --bg: #f5f7fa;
@@ -75,9 +82,13 @@ try{if(window.parent&&window.parent!==window){const pd=window.parent.document.do
   --rail-live: rgba(10, 112, 94, 0.3);
 
   color-scheme: light;
+  color-scheme: only light;
 }
 
-:root{--dim-filter:opacity(.42);--l1:color-mix(in srgb,var(--accent) 15%,var(--surface));--l2:color-mix(in srgb,var(--figure) 15%,var(--surface));--l3:color-mix(in srgb,var(--accent-2) 15%,var(--surface));--l4:color-mix(in srgb,var(--meta) 13%,var(--surface))}
+/* Layer tints. Fixed values first, for browsers without color-mix(). */
+:root{--dim-filter:opacity(.42);--l1:#17333a;--l2:#312c2a;--l3:#192f43;--l4:#1d2534}
+:root[data-theme="light"]{--l1:#daeae7;--l2:#f1e5db;--l3:#dae9ef;--l4:#e9ebed}
+@supports (color:color-mix(in srgb,red,blue)){:root,:root[data-theme]{--l1:color-mix(in srgb,var(--accent) 15%,var(--surface));--l2:color-mix(in srgb,var(--figure) 15%,var(--surface));--l3:color-mix(in srgb,var(--accent-2) 15%,var(--surface));--l4:color-mix(in srgb,var(--meta) 13%,var(--surface))}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--header-height) + 66px)}
 body{margin:0;background:var(--bg);color:var(--muted);font:16px/1.6 var(--font-sans);overflow-x:clip}
@@ -164,8 +175,11 @@ p.cust{font-size:clamp(17px,1.9vw,19px);color:var(--text);max-width:var(--prose-
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap; /* only happens with much larger text */
   gap: 24px;
-  min-height: var(--header-height);
+  min-height: var(--header-min);
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 .skip-link {
@@ -212,6 +226,7 @@ p.cust{font-size:clamp(17px,1.9vw,19px);color:var(--text);max-width:var(--prose-
 
 .site-nav ul {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -350,7 +365,7 @@ p.cust{font-size:clamp(17px,1.9vw,19px);color:var(--text);max-width:var(--prose-
 }
 
 @media (max-width:760px){
-  :root{--gutter:20px;--header-height:60px}
+  :root{--gutter:20px;--header-min:60px}
   .header-inner{gap:10px}
   .menu-button{display:inline-block;margin-left:auto}
   .site-nav{display:none;margin-left:0;position:absolute;top:100%;left:0;right:0;padding:8px var(--gutter) 14px;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -502,7 +517,7 @@ p.cust{font-size:clamp(17px,1.9vw,19px);color:var(--text);max-width:var(--prose-
 .in-tab .top h1{font-size:clamp(22px,2.6vw,28px);max-width:none;margin-bottom:.2em}
 .in-tab .top .intro{display:none}
 .tabbar{position:sticky;top:var(--header-height);z-index:6;background:var(--header-bg);border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:0 24px}
+.tabs{display:flex;flex-wrap:wrap;gap:0 24px}
 @media(max-width:480px){.tabs{gap:0;justify-content:space-between}}
 .tabs a{display:inline-flex;align-items:center;min-height:48px;padding:10px 0;text-decoration:none;color:var(--meta);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .tabs a:hover{color:var(--text)}
@@ -1154,6 +1169,9 @@ MOON=A+'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',T=[].sl
 function draw(){var light=d.getAttribute("data-theme")==="light",l=light?"Switch to dark mode":"Switch to light mode";
 T.forEach(function(t){var m=t.classList.contains("theme-toggle-menu");t.hidden=false;t.innerHTML=(light?MOON:SUN)+(m?"<span>"+l+"</span>":"");if(!m){t.setAttribute("aria-label",l);t.title=l}})}
 T.forEach(function(t){t.addEventListener("click",function(){var v=d.getAttribute("data-theme")==="light"?"dark":"light";d.setAttribute("data-theme",v);try{localStorage.setItem("theme",v)}catch(e){}draw()})});
+var h=document.querySelector(".header-inner");
+if(window.ResizeObserver)new ResizeObserver(function(){var v=h.offsetHeight;if(v>parseFloat(getComputedStyle(h).minHeight)+1)d.style.setProperty("--header-height",v+"px");else d.style.removeProperty("--header-height")}).observe(h);
+new MutationObserver(draw).observe(d,{attributes:true,attributeFilter:["data-theme"]});
 draw();
 })();
 </script>

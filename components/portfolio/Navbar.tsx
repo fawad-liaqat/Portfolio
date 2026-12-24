@@ -36,6 +36,28 @@ export default function Navbar({
   const activeSection = useActiveSection();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+
+  // With much larger text the header wraps onto two rows. Sticky bars and jump
+  // offsets read --header-height, so it follows the real height then.
+  useEffect(() => {
+    const inner = innerRef.current;
+    if (!inner || !("ResizeObserver" in window)) return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => {
+      const height = inner.offsetHeight;
+      if (height > parseFloat(getComputedStyle(inner).minHeight) + 1) {
+        root.style.setProperty("--header-height", `${height}px`);
+      } else {
+        root.style.removeProperty("--header-height");
+      }
+    });
+    observer.observe(inner);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--header-height");
+    };
+  }, []);
 
   // Escape closes the mobile menu and returns focus to the button.
   useEffect(() => {
@@ -55,7 +77,7 @@ export default function Navbar({
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <div className="container header-inner">
+      <div ref={innerRef} className="container header-inner">
         <a href={`${base}#hero`} className="site-name" onClick={() => setOpen(false)}>
           {siteConfig.name}
         </a>
