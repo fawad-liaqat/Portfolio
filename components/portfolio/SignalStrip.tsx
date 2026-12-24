@@ -2,7 +2,7 @@ import { signals, signalsHome, signalsSource } from "@/data/signals";
 
 export default function SignalStrip() {
   return (
-    <section id="signal" className="signals" aria-label="Key figures">
+    <section id="signal" className="signals" data-place="the key figures" aria-label="Key figures">
       <div className="container">
         <dl className="signal-grid">
           {signals.map((s) => (

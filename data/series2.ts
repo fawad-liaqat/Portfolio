@@ -42,9 +42,9 @@ export const series2Parts: Series2Part[] = [
     title: "Layers in motion",
     scope:
       "How the layers of digital public infrastructure hand off to each other, and where each handoff breaks.",
-    // From the takeaway "The flows break at the handoffs, not inside the
+    // From the takeaway "The flows break mostly at the handoffs between
     // layers" in part2/brief.md (step 2).
-    finding: "The flows break at the handoffs, not inside the layers.",
+    finding: "The flows break mostly at the handoffs between layers.",
     dashboardTab: "layers",
   },
   {
@@ -71,3 +71,11 @@ export const series2DashboardPath = "/series-2/dashboard/";
 export function series2DashboardLink(tab: string) {
   return `${series2DashboardPath}#${tab}`;
 }
+
+/** The Next card on the last part of Series 2. */
+export const nextAfterSeries = {
+  label: "Next",
+  title: "Articles",
+  note: "One question each, argued in depth.",
+  href: "/#articles",
+};

@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/data/site";
+import { HOME_SECTIONS } from "@/lib/sections";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import ThemeToggle from "./ThemeToggle";
 import type { CvLink } from "@/lib/cv";
 
-// To add a page section to the menu, add it here and to SECTIONS in
-// hooks/useActiveSection.ts. The id must match the section's id attribute.
+// The menu items come from lib/sections.ts.
 function DocIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
@@ -16,14 +16,6 @@ function DocIcon() {
     </svg>
   );
 }
-
-const NAV_ITEMS = [
-  { id: "about", label: "About" },
-  { id: "start", label: "Start" },
-  { id: "work", label: "Work" },
-  { id: "training", label: "Training" },
-  { id: "connect", label: "Connect" },
-] as const;
 
 /**
  * `base` is "" on the homepage (links like #work) and "/" on other pages
@@ -83,7 +75,7 @@ export default function Navbar({
           aria-label="Sections"
         >
           <ul>
-            {NAV_ITEMS.map((item) => (
+            {HOME_SECTIONS.map((item) => (
               <li key={item.id}>
                 <a
                   href={`${base}#${item.id}`}

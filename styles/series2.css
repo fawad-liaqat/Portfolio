@@ -8,6 +8,7 @@
  */
 
 .s2-dash .btn {
+  min-height: 44px;
   padding: 10px 18px;
   font-size: 15px;
 }
@@ -343,11 +344,11 @@
 
 /* End ---------------------------------------------------------------------- */
 
-.s2-dash-end {
-  margin-top: 28px;
+.s2-dash-top {
+  margin-top: 20px;
 }
 
-.s2-dash-end .btn::after {
+.s2-dash-top .btn::after {
   content: " \2192";
 }
 
@@ -498,23 +499,6 @@
   }
 }
 
-/* The brief's subtitle and evidence date, above In short. */
-.s2-lead {
-  max-width: var(--prose-width);
-  margin-bottom: 20px;
-  color: var(--meta);
-  font-size: 15px;
-}
-
-.s2-lead strong {
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.s2-lead > * + * {
-  margin-top: 0.4em;
-}
-
 /* "See it move": a one line link to the dashboard block for this step. */
 .s2-move {
   margin-top: 10px;
@@ -522,8 +506,15 @@
   font-weight: 500;
 }
 
+.s2-move a {
+  display: inline-flex;
+  gap: 0.35em;
+  align-items: center;
+  min-height: 32px;
+}
+
 .s2-move a::after {
-  content: " \2192";
+  content: "\2192";
 }
 
 /* In short: each key point ends with a link to its section. */

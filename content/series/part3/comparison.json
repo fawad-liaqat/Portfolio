@@ -53,13 +53,13 @@
           "value": "Standards body with directory and certification services",
           "sources": "S10 p.19",
           "evidence": "PRIMARY",
-          "note": "Whether traffic routes through a hub: NOT FOUND"
+          "note": ""
         },
         "BR": {
           "value": "Standardised system for sharing among participating institutions",
           "sources": "S7 p.102",
           "evidence": "PRIMARY",
-          "note": "Routing: NOT FOUND"
+          "note": ""
         },
         "IN": {
           "value": "Several licensed aggregators pass data from providers to users and may not hold it",
@@ -80,10 +80,10 @@
           "note": "No maximum duration; no non app path"
         },
         "UK": {
-          "value": "NOT FOUND",
+          "value": "Compared in Series 2, Part 3",
           "sources": "",
-          "evidence": "NOT FOUND",
-          "note": "The consent rule (regulation 67 of the Payment Services Regulations 2017) is outside the sources cited for this comparison"
+          "evidence": "",
+          "note": "The consent rule is regulation 67 of the Payment Services Regulations 2017"
         },
         "BR": {
           "value": "Customer authorises sharing to receive offers; Pix Automatico authorisation can be cancelled any time with a maximum amount, tracked in the bank app",
@@ -116,7 +116,7 @@
           "note": ""
         },
         "BR": {
-          "value": "NOT FOUND for open finance; for Pix, Special Refund Mechanism applies in scam or fraud",
+          "value": "For Pix, the Special Refund Mechanism applies in scam or fraud",
           "sources": "S7 p.95",
           "evidence": "PRIMARY",
           "note": "Pix rule, not an open finance rule"
@@ -134,8 +134,8 @@
       "label": "Uptake so far",
       "cells": {
         "PK": {
-          "value": "No live service; three firms (Neem, Digi Khata, Swich Retail) in the sandbox cohort selected January 2026, up to six months",
-          "sources": "S3 p.20; S4",
+          "value": "No live service; three firms (Neem, Digi Khata, Swich Retail) completed open banking tests in the sandbox, which is not regulatory approval",
+          "sources": "S3 p.20; S23",
           "evidence": "PRIMARY",
           "note": ""
         },

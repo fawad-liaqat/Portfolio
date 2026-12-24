@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { seriesParts, seriesPath } from "@/data/series";
+import { nextAfterSeries, seriesParts, seriesPath } from "@/data/series";
 import { siteConfig } from "@/data/site";
 import { loadGuide, loadPart, publishedParts, SERIES_1 } from "@/lib/series";
 import SeriesPartView from "@/components/series/SeriesPartView";
@@ -24,14 +24,14 @@ type Props = { params: Promise<{ part: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const part = loadPart(partNumber((await params).part));
   if (!part) return {};
-  const title = `Part ${part.meta.number}: ${part.title} · ${siteConfig.name}`;
+  const title = `Series 1, Part ${part.meta.number}: ${part.title} · ${siteConfig.name}`;
   const description = part.meta.finding ?? part.meta.scope;
   // Share image made by scripts/make-series-og.py.
   const image = {
     url: `/og/series-part-${part.meta.number}.png`,
     width: 1200,
     height: 630,
-    alt: `Part ${part.meta.number}: ${part.title}`,
+    alt: `Series 1, Part ${part.meta.number}: ${part.title}`,
   };
   return {
     title,
@@ -60,10 +60,11 @@ export default async function SeriesPartPage({ params }: Props) {
       live={new Set(publishedParts().map((p) => p.number))}
       pathFor={seriesPath}
       backHref="/#series"
-      seriesLabel="Series"
-      backLabel="All parts of the series"
+      seriesLabel="Series 1"
+      backLabel="All parts of Series 1"
       guide={guide ? <PartGuideView part={part} guide={guide} /> : undefined}
       nextNote={guide?.nextHtml || undefined}
+      after={nextAfterSeries}
     />
   );
 }

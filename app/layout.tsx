@@ -68,6 +68,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
           rel="stylesheet"
         />
+        {/* "Back to ..." after a jump, shared with the dashboard. See public/return.js. */}
+        <script src="/return.js" defer />
       </head>
       <body>
         {children}

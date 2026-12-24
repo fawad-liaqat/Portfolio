@@ -1,4 +1,6 @@
 import type { StackLayerId } from "./projects";
+import { seriesPath } from "./series";
+import { series2Path } from "./series2";
 
 /**
  * The three layers of Pakistan's digital public infrastructure, as drawn in
@@ -19,11 +21,13 @@ export interface StackLayer {
   state: "steady" | "live" | "draft";
   /** Optional short chip next to the layer name. */
   badge?: string;
-  /** Shown in place of the project list when no project is pinned here. */
-  note?: string;
-  /** Series part about this layer. Linked from the panel once it is published. */
-  seriesPart?: number;
+  /** Series parts about this layer, linked from its panel. */
+  series: { label: string; href: string }[];
 }
+
+/** What DPI is, shown in the diagram card. Its only home on the page. */
+export const stackDefinition =
+  "Digital public infrastructure means the shared systems a country runs its digital economy on: identity, payments and data sharing.";
 
 export const stackTitle = "Pakistan's digital public infrastructure stack";
 
@@ -33,6 +37,9 @@ export const stackLayers: StackLayer[] = [
     name: "Identity",
     facts: ["NADRA national ID"],
     state: "steady",
+    series: [
+      { label: "Series 2, Part 1: Identity: digitized or digital", href: series2Path(1) },
+    ],
   },
   {
     id: "payments",
@@ -40,6 +47,9 @@ export const stackLayers: StackLayer[] = [
     facts: ["Raast instant payments, live", "1LINK"],
     state: "live",
     badge: "Live",
+    series: [
+      { label: "Series 1, Part 1: How complete is the stack?", href: seriesPath(1) },
+    ],
   },
   {
     id: "data",
@@ -47,8 +57,10 @@ export const stackLayers: StackLayer[] = [
     facts: ["Open banking", "SBP draft regulations published October 2026"],
     state: "draft",
     badge: "Draft",
-    note: "Part 3 of the series, in progress",
-    seriesPart: 3,
+    series: [
+      { label: "Series 1, Part 3: Open banking and the informed consumer", href: seriesPath(3) },
+      { label: "Series 2, Part 3: Consent: the gate between layers", href: series2Path(3) },
+    ],
   },
 ];
 

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Navbar from "@/components/portfolio/Navbar";
 import Footer from "@/components/portfolio/Footer";
 import { CV_IMAGE, cvLink } from "@/lib/cv";
@@ -34,9 +33,9 @@ function Actions({ where }: { where: "top" | "bottom" }) {
         <DownloadIcon />
         Download PDF
       </a>
-      <Link className="btn btn-secondary" href="/">
+      <a className="btn btn-secondary" href="/">
         Back to the site
-      </Link>
+      </a>
     </div>
   );
 }
@@ -49,7 +48,7 @@ export default function CvPage() {
         <div className="container">
           <header className="cv-head">
             <p className="eyebrow">
-              <Link href="/">Home</Link> · CV
+              <a href="/">Home</a> · CV
             </p>
             <h1 className="cv-title">CV</h1>
             <p className="cv-intro">One page. Read it here or download the PDF.</p>

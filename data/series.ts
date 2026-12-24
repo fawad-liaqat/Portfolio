@@ -6,6 +6,8 @@
  * `finding` is the one line shown on the card and under the page title.
  * For a published part, take it from the part's own text.
  */
+import { series2Intro, series2Parts, series2Path } from "./series2";
+
 /**
  * How a part's data file is shaped. Each shape has a reader in
  * lib/series-data.ts that turns it into a table for the page.
@@ -94,7 +96,7 @@ export const seriesParts: SeriesPart[] = [
     scope: "Who is outside the system and why: access first, then use among account holders.",
     // From "What this means for Part 3" in part2/brief.md.
     finding:
-      "Access is the first gap, and it is mostly about women, income, phones and family permission.",
+      "Access is the first gap. It is widest between women and men, and income, phones and family permission also keep people out.",
     data: { file: "adoption_data.json", shape: "tables", label: "Data" },
     dataIn: "four-numbers",
     charts: [
@@ -138,3 +140,11 @@ export const seriesParts: SeriesPart[] = [
 export function seriesPath(n: number) {
   return `/series/part-${n}/`;
 }
+
+/** The Next card on the last part of Series 1. It leads to Series 2, Part 1. */
+export const nextAfterSeries = {
+  label: "Next: Series 2, Part 1",
+  title: series2Parts[0].title,
+  note: series2Intro,
+  href: series2Path(1),
+};

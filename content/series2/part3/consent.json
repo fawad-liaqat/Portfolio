@@ -6,7 +6,7 @@
     {
       "layer": "Identity",
       "mechanism": "Permission to check a person against the ID database",
-      "pakistan": "NADRA sends a six digit passcode to the registered mobile for each verification; sharing it counts as consent (since 2 Mar 2023, press reports). Draft runs NADRA BVS inside the open banking consent journey (s7.2). Digital Identity and NDEL Regulations 2025 issued; text not found",
+      "pakistan": "NADRA sends a six digit passcode to the registered mobile for each verification; sharing it counts as consent (since 2 Mar 2023, as reported by press). Draft runs NADRA BVS inside the open banking consent journey (s7.2). Digital Identity and NDEL Regulations 2025 issued",
       "india": "Consent before Aadhaar authentication, with notice of what is shared, its use and the alternatives (Aadhaar Act s8(2)(a), 8(3), 8A)",
       "brazil": "Not compared",
       "uk": "Not compared",
@@ -15,7 +15,7 @@
     {
       "layer": "Payments",
       "mechanism": "Authorisation of one payment or a standing series",
-      "pakistan": "PIN per payment. Raast Request to Pay Now and Later, approved per request (circular Dec 2023). No Raast recurring mandate found; banks process direct debits outside Raast (2.2m in FY26). Draft: third party payments need daily and monthly limits and MPIN or T PIN in the bank app (s7, s7.3); revocation does not undo authorised payments (s7.5)",
+      "pakistan": "PIN per payment. Raast Request to Pay Now and Later, approved per request (circular Dec 2023). Banks process direct debits outside Raast (2.2m in FY26). Draft: third party payments need daily and monthly limits and MPIN or T PIN in the bank app (s7, s7.3); revocation does not undo authorised payments (s7.5)",
       "india": "Electronic mandates for cards, wallets and UPI: registered with an extra factor, then up to Rs15,000 per debit without it (Rs1 lakh for some categories); notice 24 hours before each debit; withdraw or skip any time",
       "brazil": "Pix Automatico (16 Jun 2025): authorise once in the bank app, set a cap per debit, cancel or change any time",
       "uk": "Consent to a single payment or a series (PSRs reg 67); a series can be withdrawn at any time; variable recurring payments, 7.73m sweeping VRPs in Jun 2026",
@@ -57,8 +57,8 @@
       "pakistan_draft": "Show bank, IBAN, timestamp, duration, data type, purpose, payment limit (s7.1); plain language required only for complaints (s11)",
       "india": "Aggregator explains each artefact field and the right to complain (para 19)",
       "brazil": "Clear, objective and suitable language; specific purposes (art 10 s1)",
-      "uk": "NOT FOUND in sources read",
-      "what_can_fail": "The screen assumes reading ability: literacy is 52.84% for women",
+      "uk": "Not compared",
+      "what_can_fail": "The screen assumes reading ability: literacy is 60.65%, 52.84% for women and 68.00% for men",
       "source": "S1, S4, S12, S31"
     },
     {
@@ -96,8 +96,8 @@
       "what": "Records are kept",
       "pakistan_draft": "Bank keeps authorisation records (s7.3); Open Banking Incident Register for disputes (s8.2), internal",
       "india": "Artefact logged, audited, verified (para 21); customer sees record of consents and recipients (para 35)",
-      "brazil": "NOT FOUND in sources read",
-      "uk": "NOT FOUND in sources read",
+      "brazil": "Not compared",
+      "uk": "Not compared",
       "what_can_fail": "Logs nobody reviews or publishes",
       "source": "S1, S4"
     },
@@ -276,14 +276,14 @@
       "title": "Monthly debit (India, Brazil comparison)",
       "allows": "Standing mandate with a cap",
       "on_revoke": "Future debits stop; India requires notice 24 hours before each debit",
-      "risk": "Pakistan's Raast has no recurring mandate found, so each bill needs a fresh approval",
+      "risk": "On Raast, Request to Pay is approved one bill at a time",
       "source": "S10, S14, S30"
     },
     {
       "title": "BISP payment",
       "allows": "No consent asked: the programme runs on law",
       "on_revoke": "No revocation is possible; the only remedy is a complaint",
-      "risk": "People think consent protects them here when it does not",
+      "risk": "People may think consent protects them here when it does not",
       "source": "S29"
     }
   ],

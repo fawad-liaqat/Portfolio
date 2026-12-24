@@ -12,7 +12,7 @@ import { useEffect } from "react";
  *    finished hydrating, which made React rebuild the page and drop the
  *    chosen theme. Figures now show their final value from the start.
  * 3. Escape closes the open disclosure that has focus.
- * 4. A link to #project-... opens that card's details.
+ * 4. (Moved) A link to #project-... opens that card's details: public/return.js.
  * 5. Stack diagram: select a layer on hover, pause pulses when off screen.
  *
  * Reveal is skipped when the visitor asks for reduced motion.
@@ -65,28 +65,20 @@ export default function Enhancements() {
     document.addEventListener("keydown", onKeyDown);
     cleanups.push(() => document.removeEventListener("keydown", onKeyDown));
 
-    // 4. Open a project card's details when it is linked to.
-    const openFromHash = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
-      if (!id.startsWith("project-")) return;
-      const details = document.getElementById(id)?.querySelector<HTMLDetailsElement>("details");
-      if (details) details.open = true;
-    };
-    openFromHash();
-    window.addEventListener("hashchange", openFromHash);
-    cleanups.push(() => window.removeEventListener("hashchange", openFromHash));
-
     // 5. Stack diagram.
     const stack = document.querySelector<HTMLElement>("[data-stack]");
     if (stack) {
       if (window.matchMedia("(hover: hover)").matches) {
         stack.querySelectorAll<HTMLElement>("[data-stack-layer]").forEach((label) => {
-          const select = () => {
+          // Only when the pointer itself moves: a page that scrolls under a
+          // resting mouse must not change the chosen layer.
+          const select = (e: MouseEvent) => {
+            if (!e.movementX && !e.movementY) return;
             const input = label.querySelector<HTMLInputElement>("input");
             if (input) input.checked = true;
           };
-          label.addEventListener("mouseenter", select);
-          cleanups.push(() => label.removeEventListener("mouseenter", select));
+          label.addEventListener("mousemove", select);
+          cleanups.push(() => label.removeEventListener("mousemove", select));
         });
       }
       if (canObserve) {

@@ -15,7 +15,7 @@ export default function ConnectSection() {
   ];
 
   return (
-    <section id="connect" className="section">
+    <section id="connect" data-place="Connect" className="section">
       <div className="container">
         <header className="section-head" data-reveal>
           <p className="eyebrow">Connect</p>

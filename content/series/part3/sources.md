@@ -21,8 +21,9 @@ Primary means the issuing body's own document or data. Secondary means reporting
 | S15 | Account Aggregator Ecosystem Dashboard | Sahamati | https://sahamati.org.in/?p=2028 | Primary |
 | S16 | Customers Want Data Protection: How Can Open API Providers Deliver? | CGAP | https://www.cgap.org/blog/customers-want-data-protection-how-can-open-api-providers-deliver | Secondary |
 | S17 | Epic Angels backs Neem in key pre-Series A round | The Express Tribune | https://tribune.com.pk/story/2588580/epic-angels-backs-neem-in-key-pre-series-a-round | Secondary |
-| S18 | Neem Debuts Embedded Payments Infrastructure for Businesses in Pakistan | PYMNTS | https://www.pymnts.com/news/payment-methods/2023/neem-debuts-embedded-payments-infrastructure-for-businesses-in-pakistan/ | Secondary |
 | S19 | The Payment Services Regulations 2017, regulation 75 | legislation.gov.uk | https://www.legislation.gov.uk/uksi/2017/752/regulation/75 | Primary |
 | S20 | Consumer Credit Act 1974, section 157 | legislation.gov.uk | https://www.legislation.gov.uk/ukpga/1974/39/section/157 | Primary |
 | S21 | Responsible Digital Finance Ecosystem (RDFE): A Conceptual Framework | CGAP | https://www.cgap.org/research/publication/responsible-digital-finance-ecosystem-rdfe-conceptual-framework | Secondary |
 | S22 | Karandaaz Financial Inclusion Survey (K-FIS): Narrative Report | Karandaaz Pakistan | https://www.karandaaz.com.pk/research/publications/karandaaz-financial-inclusion-survey-k-fis-narrative-report | Primary |
+| S23 | SBP press release, 15 September 2026: Regulatory Sandbox cohort 1 results | State Bank of Pakistan | https://www.sbp.org.pk/assets/documents/press-release/PR-15-Sep-2026.pdf | Primary |
+| S24 | SBP press release, 30 October 2026: draft Open Banking Regulations for consultation | State Bank of Pakistan | https://www.sbp.org.pk/assets/documents/press-release/PR-30-October-2026.pdf | Primary |

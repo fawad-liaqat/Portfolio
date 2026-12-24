@@ -25,7 +25,7 @@ export default function ResearchSection() {
               <p className="card-meta">
                 <span className="tag">{paper.category}</span>
                 {paper.updated && (
-                  <span className="updated">Updated {paper.updated}</span>
+                  <span className="updated">{paper.updated}</span>
                 )}
               </p>
               <h4 className="research-title">

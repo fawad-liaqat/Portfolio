@@ -28,15 +28,38 @@ export interface PartGuideViewProps {
   /** Series 2: the dashboard tab, and "See it move" links by section id. */
   dashboard?: { href: string; label: string };
   moveLinks?: Record<string, string>;
+  /** Series 2, Part 2: link from a flow step (id "flow-1-step-6") to the dashboard. */
+  stepLink?: (flow: string, step: string) => string;
 }
 
-export default function PartGuideView({ part, guide, dashboard, moveLinks = {} }: PartGuideViewProps) {
+/** Adds a "See it move" line under each flow step heading in an Evidence block. */
+function withStepLinks(html: string, stepLink?: (flow: string, step: string) => string) {
+  if (!stepLink) return html;
+  return html.replace(
+    /<h4 id="flow-(\d)-step-(\d+)"[^>]*>[\s\S]*?<\/h4>/g,
+    (heading, flow, step) =>
+      `${heading}<p class="s2-move"><a href="${stepLink(flow, step)}">See it move in the dashboard</a></p>`,
+  );
+}
+
+/**
+ * The brief opens with a bold subtitle ("Part 2 of 3: ...") and a line with
+ * the evidence date and how to read the source markers. The page's top
+ * already says which part this is, so only that second line is kept, and it
+ * sits with the sources it explains.
+ */
+function evidenceNote(leadHtml: string) {
+  return leadHtml.replace(/^\s*<p>\s*<strong>[\s\S]*?<\/strong>\s*<\/p>/, "").trim();
+}
+
+export default function PartGuideView({ part, guide, dashboard, moveLinks = {}, stepLink }: PartGuideViewProps) {
   const items: GuideNavItem[] = [
     { id: "in-short", label: "In short" },
     ...guide.sections.map((s) => ({ id: s.id, label: s.label, num: s.n })),
     { id: "limits", label: "Limits and method" },
     { id: "sources", label: "Sources" },
   ];
+  const note = evidenceNote(guide.leadHtml);
   const steps = guide.sections.filter((s) => s.n).length;
   const dataIn = part.data && part.meta.data ? (part.meta.dataIn ?? guide.sections.at(-1)?.id) : undefined;
 
@@ -45,16 +68,22 @@ export default function PartGuideView({ part, guide, dashboard, moveLinks = {} }
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <GuideNav items={items} />
       <div className="s2-main">
-        {guide.leadHtml.trim() && <div className="md s2-lead" dangerouslySetInnerHTML={{ __html: guide.leadHtml }} />}
-        <section id="in-short" className="s2-short" aria-labelledby="in-short-title">
+        <section id="in-short" data-place="In short" className="s2-short" aria-labelledby="in-short-title">
           <h2 id="in-short-title" className="eyebrow s2-short-label">
             In short
           </h2>
           <div className="md s2-short-body" dangerouslySetInnerHTML={{ __html: guide.shortHtml }} />
         </section>
+        {dashboard && (
+          <p className="s2-dash s2-dash-top">
+            <a className="btn btn-secondary" href={dashboard.href}>
+              {dashboard.label}
+            </a>
+          </p>
+        )}
 
         {guide.sections.map((s) => (
-          <section key={s.id} id={s.id} className="s2-step" aria-labelledby={`${s.id}-title`}>
+          <section key={s.id} id={s.id} data-place={s.label} className="s2-step" aria-labelledby={`${s.id}-title`}>
             {s.n && (
               <p className="eyebrow s2-step-num">
                 Step {s.n} of {steps}
@@ -87,7 +116,7 @@ export default function PartGuideView({ part, guide, dashboard, moveLinks = {} }
                       <span className="s2-detail-kind">{guide.spine ? "Evidence" : "Detail"}</span>
                       <span className="s2-detail-title">{d.title}</span>
                     </summary>
-                    <div className="disclosure-body prose md" dangerouslySetInnerHTML={{ __html: d.html }} />
+                    <div className="disclosure-body prose md" dangerouslySetInnerHTML={{ __html: withStepLinks(d.html, stepLink) }} />
                   </details>
                 ))}
                 {dataIn === s.id && part.data && part.meta.data && (
@@ -106,15 +135,7 @@ export default function PartGuideView({ part, guide, dashboard, moveLinks = {} }
           </section>
         ))}
 
-        {dashboard && (
-          <p className="s2-dash-end">
-            <a className="btn btn-secondary" href={dashboard.href}>
-              {dashboard.label}
-            </a>
-          </p>
-        )}
-
-        <section id="limits" className="s2-end" aria-labelledby="limits-title">
+        <section id="limits" data-place="Limits and method" className="s2-end" aria-labelledby="limits-title">
           <h2 id="limits-title" className="s2-end-title">
             Limits and method
           </h2>
@@ -123,21 +144,21 @@ export default function PartGuideView({ part, guide, dashboard, moveLinks = {} }
             <details className="disclosure s2-detail" id="method">
               <summary>
                 <span className="s2-detail-kind">Method</span>
-                <span className="s2-detail-title">How evidence was chosen, definitions and what was left out</span>
+                <span className="s2-detail-title">Scope, definitions and sources</span>
               </summary>
               <div className="disclosure-body prose md" dangerouslySetInnerHTML={{ __html: part.methodHtml }} />
             </details>
           )}
         </section>
 
-        <section id="sources" className="s2-end" aria-labelledby="sources-title">
+        <section id="sources" data-place="Sources" className="s2-end" aria-labelledby="sources-title">
           <h2 id="sources-title" className="s2-end-title">
             Sources
           </h2>
           <p className="s2-sources-note">
-            {part.sources.length} sources, each marked Primary or Secondary. A source id such as S2 in the text
-            opens this list at that source.
+            {part.sources.length} sources, each marked Primary or Secondary.
           </p>
+          {note && <div className="md s2-sources-note" dangerouslySetInnerHTML={{ __html: note }} />}
           <details className="disclosure s2-detail" id="sources-list">
             <summary>
               <span className="s2-detail-kind">List</span>

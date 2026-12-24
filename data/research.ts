@@ -20,7 +20,7 @@ export const research: ResearchPaper[] = [
     title:
       "The Behavioral Last Mile: Why Pakistan's Payment Rails Run Ahead of Its People",
     description:
-      "Pakistan's payment rails carry 92% of retail payments by count, yet only 27% of adults have an account. Updated in November 2026 with SBP FY26 and Findex 2025 data, the article argues access comes first, then trust, incentives, and design and literacy, compared with India's UPI and Kenya's M-Pesa.",
+      "Pakistan's payment rails carry 92% of retail payments by count, yet only 27% of adults have an account. Drawing on SBP FY26 and Findex 2025 data, the article argues access comes first, then trust, incentives, and design and literacy, compared with India's UPI and Kenya's M-Pesa.",
     status: "published",
     updated: "November 2026",
     url: "https://fawad-liaqat.github.io/Research-Articles/articles/behavioral-last-mile/",
@@ -41,7 +41,7 @@ export const research: ResearchPaper[] = [
     title:
       "Why CBDCs Fail at the Interface: Design Lessons from the eNaira and Sand Dollar for Pakistan's Digital Rupee",
     description:
-      "Design analysis of CBDC user experience failures and lessons for a Pakistani digital rupee. Audits the eNaira and Sand Dollar and maps their failures against Pakistan's census literacy data and payment networks. The digital rupee pilot was announced in 2025; its live status was unconfirmed as of November 2026.",
+      "Design analysis of CBDC user experience failures and lessons for a Pakistani digital rupee. Audits the eNaira and Sand Dollar and maps their failures against Pakistan's census literacy data and payment networks. The digital rupee pilot was announced in 2025.",
     status: "published",
     updated: "November 2026",
     url: "https://fawad-liaqat.github.io/Research-Articles/articles/cbdc-low-literacy/",
@@ -52,7 +52,7 @@ export const research: ResearchPaper[] = [
     title:
       "Agentic AI in Financial Compliance: Mapping the Regulatory Gap in Pakistan",
     description:
-      "Policy analysis of the gap in Pakistan's published rules for agentic AI in financial compliance, compared with the EU AI Act (high risk duties now from December 2027), Singapore's final MAS AI risk management guidelines (October 2026) and the UK's Mills Review (July 2026), with a regulatory gap matrix and proposals for the SBP. Updated November 2026.",
+      "Policy analysis of the gap in Pakistan's published rules for agentic AI in financial compliance, compared with the EU AI Act (high risk duties now from December 2027), Singapore's final MAS AI risk management guidelines (October 2026) and the UK's Mills Review (July 2026), with a regulatory gap matrix and proposals for the SBP.",
     status: "published",
     updated: "November 2026",
     url: "https://fawad-liaqat.github.io/Research-Articles/articles/agentic-ai-compliance/",

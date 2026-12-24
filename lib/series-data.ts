@@ -23,7 +23,7 @@ export interface DataCell {
   sources?: string;
   /** PRIMARY, SECONDARY, NOT FOUND and so on. */
   evidence?: string;
-  /** True when the value is the author's own calculation. */
+  /** True when the value is calculated from sourced figures. */
   calc?: boolean;
   note?: string;
 }

@@ -1,6 +1,6 @@
 {
   "asOf": "2026-11-18",
-  "notes": "Every value has a source id from the source list below and the printed page of the report where it appears. Values described as my calculation are simple arithmetic on the cited figures.",
+  "notes": "Source ids refer to the source list below, and page numbers are the printed pages of each report. Values marked as calculated are simple arithmetic on the cited figures.",
   "tables": [
     {
       "id": "T1",
@@ -85,7 +85,7 @@
           "value": "74% vs 95%",
           "source": "S1 p.170",
           "evidence": "PRIMARY",
-          "note": "The figure title on the same page says the gap is not present in Pakistan, so this is treated as unsettled."
+          "note": "The figure title on the same page says the gap is not present in Pakistan, so the report leaves the point unsettled."
         },
         {
           "indicator": "Account owners using digital payments, poorer and wealthier households",
@@ -116,9 +116,9 @@
         },
         {
           "indicator": "SBP: share of adults with a bank account / gender gap",
-          "value": "69% / 29% (2025)",
-          "source": "S11 pp.47-48",
-          "year": "2025",
+          "value": "71% / 27% (June 2026); 69% / 29% (2025)",
+          "source": "S11 p.3, pp.47-48",
+          "year": "2026",
           "evidence": "PRIMARY",
           "note": "SBP definition: broadly the share of adults with a bank account, from SBP data. Baseline 64% (2023), target 75% by 2028 (S15 pp.1, 23). Separately, the Governor put women's inclusion at 52% in December 2025 (S10)."
         },
@@ -200,13 +200,13 @@
           "indicator": "Over the counter share of retail value",
           "value": "about 62% (PKR 415.7 of 672.7 trillion)",
           "source": "S2 p.9",
-          "note": "Includes my calculation from the cited figures"
+          "note": "Includes a value calculated from the cited figures"
         },
         {
           "indicator": "Currency in circulation",
           "value": "PKR 11,941.5 billion, up from 10,634.5 (about 12% growth)",
           "source": "S2 p.9",
-          "note": "Includes my calculation from the cited figures"
+          "note": "Includes a value calculated from the cited figures"
         },
         {
           "indicator": "Cash deposits made at branches and agents",
@@ -222,13 +222,13 @@
           "indicator": "QR merchants and QR or till payments",
           "value": "3,836,522 merchants; 297 million payments; about 77 per merchant per year",
           "source": "S2 pp.9,10",
-          "note": "Includes my calculation from the cited figures"
+          "note": "Includes a value calculated from the cited figures"
         },
         {
           "indicator": "Raast person to merchant share of volume",
           "value": "6.6%",
           "source": "S2 p.31",
-          "note": "Includes my calculation from the cited figures"
+          "note": "Includes a value calculated from the cited figures"
         },
         {
           "indicator": "UPI person to merchant share of volume (India)",
@@ -255,7 +255,7 @@
           "indicator": "Raast P2M payments per registered Raast merchant, June 2026",
           "value": "about 24",
           "source": "S11 pp.21,58",
-          "note": "Includes my calculation from the cited figures"
+          "note": "Includes a value calculated from the cited figures"
         },
         {
           "indicator": "OTC share of retail value",
@@ -285,14 +285,14 @@
         },
         {
           "evidence_item": "SIM ownership: 96% of included vs 44% of excluded adults, a wider gap than financial literacy (38% vs 12%)",
-          "direction": "competing explanation of similar or larger size (gap sizes are my calculation)",
+          "direction": "competing explanation of similar or larger size (gap sizes are calculated)",
           "source": "S12 p.11"
         },
         {
           "evidence_item": "Reading or writing difficulty is the top single barrier to mobile internet for Pakistani men and women",
           "direction": "supports a basic literacy role",
           "source": "S5 Figure 20, pp. 66 to 67",
-          "evidence": "SECONDARY; read from a chart"
+          "evidence": "PRIMARY"
         },
         {
           "evidence_item": "Digital Literacy Index: men 65, women 48; urban 70, rural 51; included 77, excluded 42",
@@ -305,7 +305,7 @@
           "source": "S1 p.111"
         },
         {
-          "evidence_item": "40% of Pakistani women without a phone cite family disapproval",
+          "evidence_item": "40% of Pakistani women without a phone cite family disapproval; no men do",
           "direction": "competing explanation",
           "source": "S1 p.32"
         },
@@ -368,7 +368,7 @@
           41.67
         ]
       ],
-      "note": "Gaps within the census: men and women 15.16 points; urban and rural 22.53 points; urban men and rural women 36.46 points (my calculation)."
+      "note": "Gaps within the census: men and women 15.16 points; urban and rural 22.53 points; urban men and rural women 36.46 points, calculated from the table."
     },
     {
       "id": "T7",

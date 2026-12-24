@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12",
-  "note": "Rungs are the author's framing, built on ID4D wording [S1] and the World Bank's three ID tests [S4, p. 27]. ID4D has no formal 'digitized ID' term. Rungs 1 to 3 are digitized; rungs 4 to 6 are digital. pakistan_status values: passed, in place, early, partial, pilot.",
+  "note": "The rungs build on ID4D wording [S1] and the World Bank's three ID tests [S4, p. 27]. They are not an official scale. ID4D has no formal 'digitized ID' term. Rungs 1 to 3 are digitized; rungs 4 to 6 are digital. pakistan_status values: passed, in place, early, partial, pilot.",
   "pakistan_position": {
     "solid": 3,
     "stepping_on": 4,
@@ -45,7 +45,7 @@
       "how_you_prove": "Present the digital CNIC in Pak ID, or have the QR on the card scanned by the Pak ID app",
       "works_remotely": "partly",
       "pakistan_status": "early",
-      "evidence": "Digital CNIC legally equal to the card under NADRA Digital Identity Regulations 2025 (Regulation 10, as NADRA describes it), yet some offices still refused it in March 2026; 849,177 digital IDs issued Aug to Dec 2025; chipless QR card since Aug 2026 because chip readers never spread",
+      "evidence": "Digital CNIC legally equal to the card under NADRA Digital Identity Regulations 2025 (Regulation 10, as NADRA describes it), yet some offices still refused it in March 2026; 849,177 digital IDs issued Aug to Dec 2025; chipless QR card since Aug 2026; chip readers were never widely available",
       "source": ["S9", "S16", "S10"]
     },
     {
@@ -80,8 +80,8 @@
     {
       "group": "Adults without an ID (World Bank update)",
       "figure": "88.3% of adults hold an ID; 22 point gender gap",
-      "year": "Published April 2025; data year not stated (only dated ID source on the page is ID4D Global Dataset 2021)",
-      "note": "Conflicts with NADRA's 97% because one is a survey of adults and the other a register count with an unstated base",
+      "year": "Published April 2025; the only dated ID source on the page is the ID4D Global Dataset 2021",
+      "note": "Differs from NADRA's 97%: one is a survey of adults, the other a register count with an unstated base",
       "source": ["S4"]
     },
     {
@@ -95,7 +95,7 @@
       "group": "Women without a phone",
       "figure": "63% of adults own a phone; 65 point gap between men and women",
       "year": "2024 survey (Findex 2025)",
-      "note": "40% of women without a phone cite family disapproval",
+      "note": "40% of women without a phone cite family disapproval; no men do",
       "source": ["S7"]
     },
     {
@@ -109,7 +109,7 @@
       "group": "People whose fingerprints fail",
       "figure": "Fewer than 7% of BISP beneficiaries faced verification problems",
       "year": "2021",
-      "note": "Linked to age and occupation; face fallback issued at NADRA centres from Jan 2026",
+      "note": "Linked in some cases to age and occupation; face fallback issued at NADRA centres from Jan 2026",
       "source": ["S23", "S20"]
     },
     {

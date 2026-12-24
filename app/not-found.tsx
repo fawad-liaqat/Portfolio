@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Navbar from "@/components/portfolio/Navbar";
 import Footer from "@/components/portfolio/Footer";
 import { cvLink } from "@/lib/cv";
@@ -23,12 +22,12 @@ export default function NotFound() {
             The link may be old or mistyped. These are good places to start.
           </p>
           <div className="hero-ctas">
-            <Link href="/" className="btn btn-primary">
+            <a href="/" className="btn btn-primary">
               Go to the home page
-            </Link>
-            <Link href="/#series" className="btn btn-secondary">
+            </a>
+            <a href="/#series" className="btn btn-secondary">
               Read the series
-            </Link>
+            </a>
           </div>
         </div>
       </main>

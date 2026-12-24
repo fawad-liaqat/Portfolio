@@ -21,8 +21,6 @@ interface SeriesGroupProps {
   parts: SeriesPart[];
   source: SeriesSource;
   pathFor: (n: number) => string;
-  /** Mark the first published part "Start here". */
-  startHere?: boolean;
   /** One more card after the parts, such as a dashboard. */
   extra?: { meta: string; title: string; text: string; cta: string; href: string };
 }
@@ -39,11 +37,10 @@ function SeriesGroup({
   parts,
   source,
   pathFor,
-  startHere,
   extra,
 }: SeriesGroupProps) {
   return (
-    <div id={id} className="work-group">
+    <div id={id} className="work-group" data-place={label}>
       <header className="group-head" data-reveal>
         <p className="group-label">
           <span className="group-index" aria-hidden="true">{index}</span>
@@ -59,9 +56,7 @@ function SeriesGroup({
             <>
               <span className="card-meta">
                 <span className="series-num">Part {part.number}</span>
-                {live && startHere && part.number === 1 ? (
-                  <span className="status status-start">Start here</span>
-                ) : live ? null : (
+                {live ? null : (
                   <span className="status status-in-progress">In progress</span>
                 )}
               </span>
@@ -114,7 +109,6 @@ export default function SeriesSection() {
       parts={seriesParts}
       source={SERIES_1}
       pathFor={seriesPath}
-      startHere
     />
   );
 }
@@ -135,7 +129,7 @@ export function Series2Section() {
       extra={{
         meta: "Dashboard",
         title: "All three parts in one view",
-        text: "Every number links to its source, marked Primary or Secondary.",
+        text: "Who hands what to whom, across the four layers.",
         cta: "Open the dashboard",
         href: series2DashboardPath,
       }}

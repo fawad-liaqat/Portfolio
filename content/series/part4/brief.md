@@ -2,15 +2,15 @@
 
 **Part 4 of 4: Pakistan's digital public infrastructure series**
 
-Evidence as of November 2026. Source markers such as [S1] refer to the source list at the end. The case table behind the charts follows the same source list.
+Evidence as of November 2026.
 
 ## The question {#question}
 
 **Where, in the world and in Pakistan, have digital payments clearly beaten cash for a specific job?**
 
-[Parts 1](/series/part-1/) and [2](/series/part-2/) found that Pakistan's payment rail works and that the harder problem is getting people onto it and giving them reasons to use it. Raast moved 2,755.2 million transactions in FY26 [S2, p. 31], while 27 percent of adults hold an account [S1, p. 298]. This part asks a practical question. For each of six verticals I take one documented case, the evidence that it delivered value, the conditions that made it work, and what it would take here.
+[Parts 1](/series/part-1/) and [2](/series/part-2/) found that Pakistan's payment rail works and that the harder problem is getting people onto it and giving them reasons to use it. Each of six verticals has one documented case, the evidence that it delivered value, the conditions that made it work, and what it would take in Pakistan.
 
-A note on the bar. A case counts only if a primary or official source documents both adoption and some benefit. Where I could find adoption but not benefit, I say so.
+Each case rests on a cited source that documents adoption. Where that source does not measure the benefit, the case says so.
 
 ## 1. Government to person transfers {#g2p}
 
@@ -24,21 +24,21 @@ A free account created for the purpose, and an instant payment rail people could
 
 ### Pakistan {#g2p-pakistan}
 
-The World Bank counts Pakistan among countries that used digital databases and data matching to reach, on average, 51 percent of their population with pandemic support [S4, p. 73]. The pieces have grown since. BISP serves over 10 million beneficiaries, mostly women, and the State Bank has issued instructions to move them from the old limited mandate accounts to Social Protection Wallets [S3, p. 57]. The 2026 Ramzan package paid about PKR 23.2 billion to some 1.79 million families through banks and branchless banking, usable for merchant payments and bills or cash out at agents after biometric checks [S3, pp. 56 to 57]. A fuel subsidy of PKR 13.3 billion went to accounts and wallets using data from the Pakistan Digital Authority [S3, p. 57].
+The World Bank counts Pakistan among countries that used digital databases and data matching to reach, on average, 51 percent of their population with pandemic support [S4, p. 73]. BISP serves over 10 million beneficiaries, mostly women, and the State Bank has issued instructions to move them from the old limited mandate accounts to Social Protection Wallets [S3, p. 57]. The 2026 Ramzan package paid about PKR 23.2 billion to some 1.79 million families through banks and branchless banking, usable for merchant payments and bills or cash out at agents after biometric checks [S3, pp. 56 to 57].
 
 ### What it would take {#g2p-what-it-would-take}
 
-Wallets that are free to hold, open on any phone, and accept the transfer without a visit to an agent. The phone gap from Part 2 is the limit: a wallet transfer reaches a woman only if she controls a phone or an agent nearby [S1, p. 25].
+Wallets that are free to hold, open on any phone, and accept the transfer without a visit to an agent. The phone gap from Part 2 is the limit. A wallet transfer needs a phone the beneficiary controls or an agent nearby, and far fewer women than men in Pakistan own a phone [S1, p. 25].
 
 ## 2. Merchant payments {#merchant}
 
 **The case: India's UPI at the shop counter. Confidence: medium on direction, low on durability.**
 
-Person to merchant payments are 63 percent of UPI volume, and 86 percent of them are below INR 500 [S5]. The system handled about 24,162 crore transactions in FY 2025 to 26 with 741 banks live by July 2026 [S5].
+Person to merchant payments are 63 percent of UPI volume, and 86 percent of them are below INR 500 [S5].
 
 ### Evidence of value {#merchant-evidence-of-value}
 
-The official release documents scale and small ticket use, which shows people pay for everyday goods this way [S5]. It does not measure cost savings for merchants. I found no primary source on why Indian merchants adopted, so the mechanism stays open.
+The official release documents scale and small ticket use, which shows people pay for everyday goods this way [S5]. It does not measure cost savings for merchants or say why they adopted, so the mechanism stays open.
 
 ### Pakistan {#merchant-pakistan}
 
@@ -46,7 +46,7 @@ The State Bank and the federal government ran a natural experiment. A PKR 3.5 bi
 
 ### What it would take {#merchant-what-it-would-take}
 
-The subsidy ran from 1 September 2025 to 30 June 2026 [S3, p. 58]. On 13 November 2026 the government said it would continue subsidising merchant fees on Raast QR payments; the terms were not published [S9]. The real test is use that holds once payments are no longer subsidised.
+On 13 November 2026 the government said it would continue subsidising merchant fees on Raast QR payments; the terms were not published [S9]. The real test is use that holds once payments are no longer subsidised.
 
 ## 3. Remittances {#remittances}
 
@@ -56,7 +56,7 @@ About 92 percent of home remittances are now credited directly to accounts or wa
 
 ### Evidence of value {#remittances-evidence-of-value}
 
-Findex cites research that having an account to receive payments increases the frequency and volume of remittances from family and friends [S1, p. 165]. The State Bank links direct crediting to lower cost receipt through formal channels [S3, p. 55]. I found no Pakistan figure for the cost saved.
+Findex cites research that having an account to receive payments increases the frequency and volume of remittances from family and friends [S1, p. 165]. The State Bank links direct crediting to lower cost receipt through formal channels, without giving a figure for the cost saved [S3, p. 55].
 
 ### Conditions {#remittances-conditions}
 
@@ -78,7 +78,7 @@ Findex points out that bills come due on a regular cadence, which builds habit, 
 
 ### Pakistan {#bills-pakistan}
 
-This is already a quiet domestic success. Digital channels processed 89 percent of bill payments and mobile top ups in FY26, up from 85 percent in FY24 [S2, p. 18]. That counts transactions through formal channels, not people. Findex shows that across South Asia only about a third of utility payers pay digitally [S1, p. 179], so many households still pay in cash outside the channels the State Bank counts.
+Digital channels processed 89 percent of bill payments and mobile top ups in FY26, up from 85 percent in FY24 [S2, p. 18]. That counts transactions through formal channels, not people. Findex shows that across South Asia only about a third of utility payers pay digitally [S1, p. 179], so many households still pay in cash outside the channels the State Bank counts.
 
 ### What it would take {#bills-what-it-would-take}
 
@@ -98,7 +98,7 @@ Findex notes that accounts help farmers save across seasons and finance inputs [
 
 ### Pakistan {#agriculture-pakistan}
 
-The cattle market campaign is the clearest local case. In Eid ul Azha 2026, QR and biometric account opening covered 123 cattle markets, with about 481,000 transactions worth PKR 34 billion and about 12,500 new accounts, up from 54 markets and PKR 4.7 billion a year earlier [S2, p. 21]. The State Bank itself notes that lasting impact depends on continued use after the season [S2, p. 21]. The new Zarkhez-e platform offers fully digital agricultural loans [S3, p. 48]; no outcome data yet.
+The cattle market campaign is the clearest local case. In Eid ul Azha 2026, QR and biometric account opening covered 123 cattle markets, with about 481,000 transactions worth PKR 34 billion and about 12,500 new accounts, up from 54 markets and PKR 4.7 billion a year earlier [S2, p. 21]. The State Bank itself notes that lasting impact depends on continued use after the season [S2, p. 21].
 
 ### What it would take {#agriculture-what-it-would-take}
 
@@ -108,7 +108,7 @@ Paying farmers digitally at the point of sale through commission agents and mand
 
 **The case: Côte d'Ivoire's school fees. Confidence: medium.**
 
-From a 2011 pilot, the education ministry moved secondary school registration fees to digital channels. By 2014 to 2015, 99 percent of 1.48 million payments were digital and 94 percent were by mobile money [S7]. The case study reports sharp falls in lost payments, fraud and theft, earlier collection of funds and better student records [S7]. Disputed transactions at one provider fell from 12 percent to 1 percent between 2012 and 2014 [S7]. Students paid no transaction fee; the ministry paid providers a flat fee per payment [S7]. This case dates from 2015.
+From a 2011 pilot, the education ministry moved secondary school registration fees to digital channels. By 2014 to 2015, 99 percent of 1.48 million payments were digital and 94 percent were by mobile money [S7]. The case study reports sharp falls in lost payments, fraud and theft, earlier collection of funds and better student records [S7]. Disputed transactions at one provider fell from 12 percent to 1 percent between 2012 and 2014 [S7]. Students paid no transaction fee; the ministry paid providers a flat fee per payment [S7].
 
 ### Conditions {#fees-conditions}
 
@@ -116,7 +116,7 @@ One payee, the ministry, setting the rule; a single deadline; a known amount; an
 
 ### Pakistan {#fees-pakistan}
 
-Raast QR acceptance has spread to educational and healthcare facilities and public service points, and QR is now the only way to pay at NADRA centres [S3, p. 58]. I found no figures on fee volumes at schools or hospitals.
+Raast QR acceptance has spread to educational and healthcare facilities and public service points, and QR is now the only way to pay at NADRA centres [S3, p. 58].
 
 ### What it would take {#fees-what-it-would-take}
 
@@ -131,7 +131,7 @@ A provincial education department or a large hospital network setting digital fe
 3. **Cash is costly or risky.** Theft at fee collection [S7] and large cash sums at cattle markets [S2, p. 21].
 4. **The payer pays nothing extra.** Free accounts in Brazil [S1, p. 260], no fee for Ivorian students [S7], subsidised Raast merchant payments [S3, p. 58].
 
-Seen from the customer's side, the same four conditions are about inclusion, experience and protection. The payment reaches people the system often misses, such as BISP's beneficiaries, who are mostly women [S3, p. 57]. It saves families time spent queuing, as in Côte d'Ivoire [S7]. And it can protect them, as the fall in lost and stolen fee payments in Côte d'Ivoire shows [S7].
+For the customer, the four conditions mean inclusion, experience and protection. The payment reaches people the system often misses, such as BISP's beneficiaries, who are mostly women [S3, p. 57]. It saves families time spent queuing, as in Côte d'Ivoire [S7]. And it can protect them, as the fall in lost and stolen fee payments in Côte d'Ivoire shows [S7].
 
 ## Series synthesis {#synthesis}
 
@@ -139,7 +139,7 @@ Seen from the customer's side, the same four conditions are about inclusion, exp
 
 **[Part 1](/series/part-1/)** asked how complete Pakistan's digital public infrastructure is. The payment rail holds up against India, Brazil and Egypt. Digital ID is a pilot, the data sharing layer is a draft, and there is no data protection law.
 
-**[Part 2](/series/part-2/)** asked who is outside and why. Access is the first gap, led by women, income, phones and family permission. Once inside, most account owners do pay digitally [S1, p. 171]. Financial literacy is one enabler among several, and Part 2 shows it is now measured directly and is low where exclusion is high.
+**[Part 2](/series/part-2/)** asked who is outside and why. Access is the first gap. It is widest between women and men, and income, phones and family permission also keep people out. Once inside, most account owners do pay digitally [S1, p. 171]. Financial literacy is one enabler among several.
 
 **[Part 3](/series/part-3/)** looks at the State Bank's open banking draft as a consumer product: whether people can understand and control what they consent to.
 
@@ -150,10 +150,8 @@ Seen from the customer's side, the same four conditions are about inclusion, exp
 - Several cases measure adoption well and benefit only in general terms [S1] [S5].
 - The Côte d'Ivoire case is from 2015 [S7].
 - Pakistan's FY26 figures are provisional [S2].
-- No Raast merchant data after June 2026, and no terms for the continued subsidy, were available [S3] [S9].
+- The Raast merchant figures run to June 2026, and the terms of the continued subsidy were not published [S3] [S9].
 - Kenya figures are survey shares of adults, while Pakistan's bill figure counts transactions [S1, p. 179] [S2, p. 18].
-
-I would value feedback and other readings of the data.
 
 ## Sources
 

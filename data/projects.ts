@@ -72,7 +72,7 @@ export const projects: Project[] = [
     description: [
       "AwaazOnboard explores voice as a second authentication factor for people who bank through basic phones on 2G networks. The aim is that identity checks tied to NADRA records, and payments on rails like Raast, can reach users who have no smartphone or mobile data.",
       "The hard part is the network. Narrowband voice codecs remove much of the audio detail that speaker verification models rely on. The work therefore focuses on enrollment in controlled settings and on models that tolerate compressed audio.",
-      "The design treats voice as a supporting factor alongside existing biometric verification, in line with how the project reads State Bank of Pakistan requirements. The project is in progress, and accuracy figures will be published once testing is complete.",
+      "The design treats voice as a supporting factor alongside existing biometric verification, to fit State Bank of Pakistan requirements. The project is in progress.",
     ],
     tech: ["Speaker verification", "ECAPA-TDNN", "FastAPI", "2G voice channels"],
     status: "in-progress",
@@ -83,12 +83,12 @@ export const projects: Project[] = [
     layer: "identity",
     category: "Inclusion",
     summary:
-      "A companion tool to AwaazOnboard. It scores whether voice authentication is workable for a given network, device, noise level and regulatory setting. The weights are my own judgement, not empirical estimates.",
+      "A companion tool to AwaazOnboard. It scores whether voice authentication is workable for a given network, device, noise level and regulatory setting. The weights are set by judgement, not field data.",
     title: "Voice Biometric Feasibility Checker",
     subtitle:
       "Decision tool for whether voice authentication is viable given network, device, noise, language and regulatory conditions.",
     description: [
-      "During AwaazOnboard's feasibility analysis, we found that VoiceGesture, a liveness detection method that relies on an inaudible 20 kHz tone and Doppler shifts, cannot work over a G.729 telephone voice channel. This tool generalises that question. A user enters five conditions (network, device, noise, speaker language or dialect, and regulatory setup) and gets a weighted feasibility score, a recommendation and any correlated risks. The weights are my judgement, not estimates from field data, and the tool cites the standards and SBP framework it relies on.",
+      "AwaazOnboard's feasibility work showed that VoiceGesture, a liveness detection method that relies on an inaudible 20 kHz tone and Doppler shifts, cannot work over a G.729 telephone voice channel. This tool generalises that question. A user enters five conditions (network, device, noise, speaker language or dialect, and regulatory setup) and gets a weighted feasibility score, a recommendation and any correlated risks. The weights are set by judgement, not field data, and the tool cites the standards and SBP framework it relies on.",
     ],
     tech: [
       "React",
@@ -110,7 +110,7 @@ export const projects: Project[] = [
     subtitle:
       "Annotated timeline of SBP, PTA, NADRA, SECP and PVARA regulatory actions shaping digital finance from 2019 to 2026.",
     description: [
-      "Pakistan's fintech rules have moved quickly since 2019: NPSS, Raast's phased launch, the 2023 EMI regulations, the digital bank framework, the 2025 onboarding framework and NADRA's digital identity rules, and in 2026 the Virtual Assets Act, banking access for licensed virtual asset providers and the State Bank's draft Open Banking Regulations. This timeline lays the chronology out for people building products. Each milestone gets a short note on what changed and what it means for fintech architecture, and the page ends with a numbered list of sources marked primary or secondary. Updated November 2026.",
+      "Pakistan's fintech rules have moved quickly since 2019: NPSS, Raast's phased launch, the 2023 EMI regulations, the digital bank framework, the 2025 onboarding framework and NADRA's digital identity rules, and in 2026 the Virtual Assets Act, banking access for licensed virtual asset providers and the State Bank's draft Open Banking Regulations. This timeline lays the chronology out for people building products. Each milestone gets a short note on what changed and what it means for fintech architecture, and the page ends with a numbered list of sources marked primary or secondary.",
     ],
     tech: ["React", "SBP Circulars", "PTA Regulations", "NADRA", "SECP"],
     status: "completed",

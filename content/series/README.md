@@ -19,7 +19,7 @@ Optional:
   `casebook.json`). Its name and shape are declared for each part in
   `data/series.ts`; `lib/series-data.ts` turns each shape into a table.
 
-- `method.md` the method and decision log, shown collapsed as "Method and
+- `method.md` the method, shown collapsed as "Method and
   decisions".
 
 `gaps.md` stays with the research and is not copied here.
@@ -44,5 +44,5 @@ To copy a part in (from the repo root, normal user):
     bash scripts/sync-series.sh /path/to/work           (all parts)
     bash scripts/sync-series.sh /path/to/work/part2 2   (one part)
 
-Sources read from files the owner supplied are shown with their page
+Sources read from local files are shown with their page
 references and official URL only; the local file name is never shown.

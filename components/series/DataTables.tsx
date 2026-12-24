@@ -50,7 +50,7 @@ function Cell({ cell, inlineNote }: { cell: DataCell; inlineNote?: boolean }) {
       {hasMeta && (
         <span className="cell-meta">
           {cell.evidence && <span className="evidence">{cell.evidence}</span>}
-          {cell.calc && <span className="evidence">My calculation</span>}
+          {cell.calc && <span className="evidence">Calculated</span>}
           {cell.sources && (
             <span className="cell-source">
               <Linked text={cell.sources} />
@@ -119,7 +119,7 @@ function MatrixTable({ view, id }: { view: MatrixView; id: string }) {
                   </th>
                   {view.columns.map((c) => {
                     const cell = row.cells[c.key];
-                    return <td key={c.key}>{cell ? <Cell cell={cell} /> : "Not found"}</td>;
+                    return <td key={c.key}>{cell ? <Cell cell={cell} /> : "No data"}</td>;
                   })}
                 </tr>
               ))}

@@ -1,6 +1,6 @@
 {
   "asOf": "2026-11-18",
-  "notes": "One documented case per vertical. Each case shows how strong the evidence of benefit is: documented (measured for the case), general (stated by the source as a general finding, not measured for the case), or none found. Page numbers are printed pages; source ids refer to the source list below. Page numbers are not given for the Côte d'Ivoire case study.",
+  "notes": "One documented case per vertical. Each case shows how strong the evidence of benefit is: documented (measured for the case), general (stated by the source as a general finding, not measured for the case), or not measured (the source gives adoption only). Page numbers are printed pages; source ids refer to the source list below. The Côte d'Ivoire case study is cited without page numbers.",
   "conditions": [
     {
       "pattern": "An institution sets the default",
@@ -61,7 +61,7 @@
       "adoption_source": "S5",
       "value": "Not measured in the release",
       "value_source": null,
-      "value_strength": "none found",
+      "value_strength": "not measured",
       "pakistan": [
         "PKR 3.5 billion Raast P2M subsidy, 0.5% of value capped at PKR 100, ran 1 Sep 2025 to 30 Jun 2026 (S3 pp.21,58); on 13 Nov 2026 the government said it would continue subsidising merchant fees on Raast QR payments, terms not published (S9)",
         "Monthly P2M 4.3 million (Sep 2025) to 86 million (Jun 2026) (S3 p.21)",

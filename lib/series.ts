@@ -53,7 +53,7 @@ export interface LoadedPart {
   data: DataView | null;
   /** Date the evidence runs to, from the data file (YYYY-MM-DD). */
   asOf?: string;
-  /** Method and decision log, rendered from method.md, if present. */
+  /** Method, rendered from method.md, if present. */
   methodHtml: string;
   /** Every source id cited anywhere on the page, for checks. */
   citedIds: string[];

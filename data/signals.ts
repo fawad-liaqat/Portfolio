@@ -7,24 +7,24 @@ export interface Signal {
   details?: string;
 }
 
-// All figures: State Bank of Pakistan, Payment Systems Review FY26
+// Account ownership: World Bank, Global Findex 2025, Table B.1 (S4 in Series 1,
+// Part 1). All other figures: State Bank of Pakistan, Payment Systems Review FY26
 // (July 2025 to June 2026). FY26 figures are provisional in the source.
 /** The figures' home: Series 1, Part 1, where each sits with its source and context. */
 export const signalsHome = {
-  href: "/series/part-1/#payments",
-  label: "These figures in context: Series 1, Part 1, payments",
+  href: "/series/part-1/",
+  label: "These figures in context: Series 1, Part 1",
 };
 
 export const signalsSource =
-  "Source: State Bank of Pakistan, Payment Systems Review FY26. FY26 figures are provisional.";
+  "Sources: World Bank, Global Findex 2025, for account ownership; State Bank of Pakistan, Payment Systems Review FY26, for the rest. FY26 figures are provisional.";
 
 export const signals: Signal[] = [
   {
-    id: "retail",
-    value: "14.3 billion",
-    label: "Retail payments in FY26",
-    context:
-      "Worth PKR 673 trillion. Up 58% by number and 10% by value in one year.",
+    id: "accounts",
+    value: "27%",
+    label: "Adults with an account",
+    context: "India is at 89% and Brazil at 86%.",
   },
   {
     id: "digital-share",

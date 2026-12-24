@@ -1,5 +1,4 @@
-import { createElement, type ReactNode } from "react";
-import Link from "next/link";
+import type { ReactNode } from "react";
 import type { SeriesPart } from "@/data/series";
 import type { LoadedPart } from "@/lib/series";
 import Navbar from "@/components/portfolio/Navbar";
@@ -14,15 +13,16 @@ import SourcesList from "@/components/series/SourcesList";
 /**
  * One series part page, shared by Series 1 (app/series/[part]/page.tsx)
  * and Series 2 (app/series-2/[part]/page.tsx). Each route loads the part
- * and passes in what differs between the series: where "Series" and "Back"
- * lead, how a part's URL is built, and, for Series 2, the dashboard link.
+ * and passes in what differs between the series: its name, where "Back"
+ * leads, how a part's URL is built, and, for Series 2, the dashboard link.
  *
- * Both series pass `guide`, the reading guide body (PartGuideView). With it,
- * the hero shows only the title (the In short box and the lead below hold the
- * answer and the evidence date), the dashboard link is a button, and the
- * guide replaces the explainer, brief, method and sources blocks. `nextNote`
- * is the brief's "Next" line, shown on the pager's Next card. Without a guide
- * the page falls back to the older layout.
+ * The top of every page is the same: the series name and its part numbers as
+ * links, then the short title from the home page card. Both series pass
+ * `guide`, the reading guide body (PartGuideView), which starts with the In
+ * short box and replaces the explainer, brief, method and sources blocks.
+ * `nextNote` is the brief's "Next" line, shown on the pager's Next card.
+ * `after` is the Next card of the last part. Without a guide the page falls
+ * back to the older layout.
  */
 export interface SeriesPartViewProps {
   part: LoadedPart;
@@ -33,7 +33,7 @@ export interface SeriesPartViewProps {
   pathFor: (n: number) => string;
   /** The series' group on the home page, such as "/#series". */
   backHref: string;
-  /** Text of the eyebrow link, such as "Series". */
+  /** Name of the series, such as "Series 2". */
   seriesLabel: string;
   /** Text of the Back card on the first part. */
   backLabel: string;
@@ -43,6 +43,8 @@ export interface SeriesPartViewProps {
   guide?: ReactNode;
   /** The brief's "Next" line as inline HTML, shown on the Next card. */
   nextNote?: string;
+  /** Next card for the last part of the series, which leads out of it. */
+  after?: { label: string; title: string; note: string; href: string };
 }
 
 function formatMonth(iso?: string) {
@@ -62,9 +64,9 @@ export default function SeriesPartView({
   dashboard,
   guide,
   nextNote,
+  after,
 }: SeriesPartViewProps) {
   const n = part.meta.number;
-  const total = parts.length;
   const prev = parts.find((p) => p.number === n - 1);
   const next = parts.find((p) => p.number === n + 1);
 
@@ -72,43 +74,48 @@ export default function SeriesPartView({
     <div className="page">
       <Navbar base="/" cv={cvLink()} />
       <main id="main" className="series-page">
-        <header className="series-hero">
-          {/* Built with createElement so that a page without a dashboard
-              link renders exactly as before, with no empty slot. */}
-          {createElement(
-            "div",
-            { className: "container" },
-            <p className="eyebrow">
-              <Link href={backHref}>{seriesLabel}</Link> · Part {n} of {total}
-            </p>,
-            <h1 className="series-title">{part.title}</h1>,
-            !guide && part.meta.finding && <p className="series-finding">{part.meta.finding}</p>,
-            !guide && part.asOf && <p className="source-note">Evidence as of {formatMonth(part.asOf)}</p>,
-            ...(dashboard
-              ? [
-                  guide ? (
-                    <p key="dashboard" className="series-dashboard-link s2-dash">
-                      <a className="btn btn-secondary" href={dashboard.href}>
-                        {dashboard.label}
-                      </a>
-                    </p>
-                  ) : (
-                    <p key="dashboard" className="series-dashboard-link">
-                      <a className="text-link" href={dashboard.href}>
-                        {dashboard.label}
-                      </a>
-                    </p>
-                  ),
-                ]
-              : []),
-            !guide && <nav className="series-toc" aria-label="On this page">
+        <header className="series-hero" data-place="the top">
+          <div className="container">
+          <nav className="part-line" aria-label={`Parts of ${seriesLabel}`}>
+            <a className="part-series" href={backHref}>{seriesLabel}</a>
+            <span className="part-word" aria-hidden="true">Part</span>
+            <ol>
+              {parts
+                .filter((p) => live.has(p.number))
+                .map((p) => (
+                  <li key={p.number}>
+                    <a
+                      href={pathFor(p.number)}
+                      aria-current={p.number === n ? "page" : undefined}
+                      aria-label={`Part ${p.number}: ${p.title}`}
+                      title={p.title}
+                    >
+                      {p.number}
+                    </a>
+                  </li>
+                ))}
+            </ol>
+          </nav>
+          <h1 className="series-title">{part.meta.title}</h1>
+          {!guide && part.meta.finding && <p className="series-finding">{part.meta.finding}</p>}
+          {!guide && part.asOf && <p className="source-note">Evidence as of {formatMonth(part.asOf)}</p>}
+          {!guide && dashboard && (
+            <p className="series-dashboard-link">
+              <a className="text-link" href={dashboard.href}>
+                {dashboard.label}
+              </a>
+            </p>
+          )}
+          {!guide && (
+            <nav className="series-toc" aria-label="On this page">
               <a href="#explainer">In plain words</a>
               {part.data && part.meta.data && <a href="#data">{part.meta.data.label}</a>}
               <a href="#brief">Full brief</a>
               {part.methodHtml && <a href="#method">Method</a>}
               <a href="#sources">Sources</a>
-            </nav>,
+            </nav>
           )}
+          </div>
         </header>
 
         {guide ?? (
@@ -147,9 +154,9 @@ export default function SeriesPartView({
         {!guide && part.methodHtml && (
           <section id="method" className="section series-block">
             <div className="container">
-              <h2 className="section-title">Method and decisions</h2>
+              <h2 className="section-title">Method</h2>
               <details className="disclosure brief-disclosure">
-                <summary>Read the method and decision log</summary>
+                <summary>Read the method</summary>
                 <div
                   className="disclosure-body prose md"
                   dangerouslySetInnerHTML={{ __html: part.methodHtml }}
@@ -186,10 +193,10 @@ export default function SeriesPartView({
                 <span />
               )
             ) : (
-              <Link className="card pager-link" href={backHref}>
+              <a className="card pager-link" href={backHref}>
                 <span className="eyebrow">Back</span>
                 <span>{backLabel}</span>
-              </Link>
+              </a>
             )}
             {next && (
               live.has(next.number) ? (
@@ -204,6 +211,13 @@ export default function SeriesPartView({
                   <span>Part {next.number}: {next.title}</span>
                 </div>
               )
+            )}
+            {!next && after && (
+              <a className="card pager-link pager-next" href={after.href}>
+                <span className="eyebrow">{after.label}</span>
+                <span>{after.title}</span>
+                <span className="pager-note">{after.note}</span>
+              </a>
             )}
           </div>
         </nav>

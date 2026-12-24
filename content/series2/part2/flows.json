@@ -3,8 +3,8 @@
   "flow": "g2p",
   "step": 1,
   "layer": "Identity",
-  "what": "The beneficiary, a woman (BISP pays women by design), is linked by CNIC to BISP's registry as an enrolled Benazir Kafaalat beneficiary (Rs14,500 a quarter; 12m households per the President's Secretariat; 10.20m beneficiaries to March 2026 per the Finance Division's Economic Survey, as Dawn also reported).",
-  "friction": "In 2021 officials said under 7% of beneficiaries could not be verified by fingerprint because of age and occupation; they got 16 attempts before referral to a bank.",
+  "what": "The beneficiary is linked by CNIC to BISP's registry and enrolled in Benazir Kafaalat, which pays women by design (Rs14,500 a quarter; 12m households per the President's Secretariat; 10.20m beneficiaries to March 2026 per the Finance Division's Economic Survey).",
+  "friction": "In 2021 officials said under 7% of beneficiaries could not be verified by fingerprint, in some cases because of age and occupation; they got 16 attempts before referral to a bank.",
   "friction_type": "sourced",
   "who_fixes": "NADRA, BISP",
   "source": [
@@ -48,7 +48,7 @@
   "step": 4,
   "layer": "Payments",
   "what": "Government credits the stipend. BISP payments moved to wallets in July 2026; over 84% of G2P transaction volume runs on Raast.",
-  "friction": "Whether BISP credits travel over Raast is not confirmed; in Oct 2025 BISP said funds would move 'through RAAST', a plan. SBP's FY26 review does not mention BISP, and the Economic Survey names partner institutions, not Raast, for wallet transaction processing. An SBP circular routes BISP Sahulat bank accounts in an eight city pilot through RAAST/IBFT; it does not cover wallets.",
+  "friction": "The Economic Survey says partner institutions process wallet payments and does not name Raast. BISP's plan, reported in October 2025, was to move funds 'through RAAST'. An SBP circular sets RAAST/IBFT as the route for BISP Sahulat bank accounts, piloted in eight cities.",
   "friction_type": "sourced",
   "who_fixes": "Finance Division, SBP, BISP",
   "source": [
@@ -91,7 +91,7 @@
   "step": 7,
   "layer": "Enablers",
   "what": "The agent hands over cash.",
-  "friction": "Official fee Rs280 per withdrawal (1.9% of Rs14,500, my calculation). Informal deductions Rs1,500 to Rs2,000 in Sindh (10% to 14%, my calculation); 48% of households reported side payments in a 2022 evaluation.",
+  "friction": "Official fee Rs280 per withdrawal (1.9% of Rs14,500). Informal deductions Rs1,500 to Rs2,000 in Sindh (10% to 14% of the stipend); 48% of households reported side payments in a 2022 evaluation.",
   "friction_type": "sourced",
   "who_fixes": "Partner banks, BISP, SBP",
   "source": [
@@ -120,7 +120,7 @@
   "step": 9,
   "layer": "Payments",
   "what": "Better ending: the beneficiary spends inside the wallet by Raast QR or transfer instead of withdrawing.",
-  "friction": "Raast transfers from the wallet are free and 1.73m merchants actively use Raast QR, but no data shows how many BISP beneficiaries spend digitally.",
+  "friction": "Raast transfers from the wallet are free and 1.73m merchants actively use Raast QR, but that count does not show how many BISP beneficiaries spend digitally.",
   "friction_type": "analysis",
   "who_fixes": "SBP, banks, BISP",
   "source": [
@@ -147,7 +147,7 @@
   "step": 2,
   "layer": "Data sharing",
   "what": "The customer sees the request: bank, account, duration, data type, purpose. Consent must be explicit, specific and time bound (see Part 3).",
-  "friction": "No maximum duration in the draft (my reading).",
+  "friction": "No maximum duration in the draft.",
   "friction_type": "analysis",
   "who_fixes": "SBP, provider",
   "source": [
@@ -172,7 +172,7 @@
   "step": 4,
   "layer": "Enablers",
   "what": "The bank sends an OTP to the customer's registered mobile number.",
-  "friction": "A shared, lost or husband registered SIM breaks the step.",
+  "friction": "A shared or lost SIM, or one registered to another person, breaks the step.",
   "friction_type": "analysis",
   "who_fixes": "Banks, PTA, mobile operators",
   "source": [

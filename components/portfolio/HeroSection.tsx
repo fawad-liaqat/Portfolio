@@ -8,7 +8,7 @@ export default function HeroSection() {
   // The second sentence of the headline carries the accent colour.
   const [first, ...rest] = hero.headline.split(". ");
   return (
-    <section id="hero" className="hero">
+    <section id="hero" className="hero" data-place="the top">
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="eyebrow">{siteConfig.tagline}</p>

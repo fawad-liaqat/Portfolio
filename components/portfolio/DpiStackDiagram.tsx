@@ -1,18 +1,17 @@
 import { projects } from "@/data/projects";
 import {
   stackDefaultLayer,
+  stackDefinition,
   stackLabels,
   stackLayers,
   stackTitle,
 } from "@/data/stack";
-import { seriesParts, seriesPath } from "@/data/series";
-import { isPublished } from "@/lib/series";
 
 /*
  * Diagram of Pakistan's digital public infrastructure stack.
  *
  * Each layer is a rail. Choosing a layer opens a short panel with what
- * exists in Pakistan and the projects pinned to that layer.
+ * exists in Pakistan, the projects pinned to that layer and its series parts.
  *
  * Content: data/stack.ts (layers) and the `layer` field in data/projects.ts.
  * How it works: the layers are radio buttons, and CSS shows the panel of the
@@ -29,12 +28,6 @@ const rows = stackLayers.map((layer, index) => ({
   work: current.filter((p) => p.layer === layer.id),
 }));
 const spanning = current.filter((p) => p.layer === "all");
-
-/** The series part about a layer, if that part is published. */
-function liveSeriesPart(n?: number) {
-  if (!n || !isPublished(n)) return null;
-  return seriesParts.find((p) => p.number === n) ?? null;
-}
 
 function ProjectLinks({ items }: { items: typeof current }) {
   return (
@@ -57,6 +50,7 @@ export default function DpiStackDiagram() {
           {stackLabels.hint}
         </span>
       </figcaption>
+      <p className="stack-definition">{stackDefinition}</p>
 
       <fieldset className="stack-layers">
         <legend className="visually-hidden">{stackLabels.hint}</legend>
@@ -111,23 +105,18 @@ export default function DpiStackDiagram() {
               </div>
               <div>
                 <p className="stack-label">{stackLabels.work}</p>
-                {row.work.length > 0 && <ProjectLinks items={row.work} />}
-                {(() => {
-                  const part = liveSeriesPart(row.seriesPart);
-                  if (part)
-                    return (
-                      <ul className="stack-links">
-                        <li>
-                          <a href={seriesPath(part.number)}>
-                            Part {part.number}: {part.title}
-                          </a>
-                        </li>
-                      </ul>
-                    );
-                  return row.work.length === 0 && row.note ? (
-                    <p className="stack-note">{row.note}</p>
-                  ) : null;
-                })()}
+                <ul className="stack-links">
+                  {row.work.map((p) => (
+                    <li key={p.id}>
+                      <a href={`#project-${p.id}`}>{p.title}</a>
+                    </li>
+                  ))}
+                  {row.series.map((part) => (
+                    <li key={part.href}>
+                      <a href={part.href}>{part.label}</a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
@@ -148,11 +137,7 @@ export default function DpiStackDiagram() {
             <li key={row.id}>
               <strong>{row.name}.</strong> {row.facts.join(". ")}.{" "}
               {stackLabels.work}:{" "}
-              {row.work.length
-                ? row.work.map((p) => p.title).join(", ")
-                : (liveSeriesPart(row.seriesPart)
-                    ? `Part ${row.seriesPart} of the series`
-                    : row.note)}
+              {[...row.work.map((p) => p.title), ...row.series.map((p) => p.label)].join(", ")}
               .
             </li>
           ))}

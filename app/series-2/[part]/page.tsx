@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
+  nextAfterSeries,
   series2DashboardLink,
   series2Parts,
   series2Path,
@@ -70,6 +71,10 @@ export default async function Series2PartPage({ params }: Props) {
     "step-2": series2DashboardLink(`${tab}-breaks`),
     "step-3": series2DashboardLink(`${tab}-fix`),
   };
+  // Each numbered step of the two flows in Part 2 opens the same step in the
+  // dashboard's step player: #layers-g2p-6 is step 6 of the BISP payment.
+  const stepLink = (flow: string, step: string) =>
+    series2DashboardLink(`layers-${flow === "1" ? "g2p" : "data"}-${step}`);
   return (
     <SeriesPartView
       part={part}
@@ -80,8 +85,9 @@ export default async function Series2PartPage({ params }: Props) {
       seriesLabel="Series 2"
       backLabel="All parts of Series 2"
       dashboard={dashboard}
-      guide={guide ? <PartGuideView part={part} guide={guide} dashboard={dashboard} moveLinks={moveLinks} /> : undefined}
+      guide={guide ? <PartGuideView part={part} guide={guide} dashboard={dashboard} moveLinks={moveLinks} stepLink={stepLink} /> : undefined}
       nextNote={guide?.nextHtml || undefined}
+      after={nextAfterSeries}
     />
   );
 }

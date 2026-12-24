@@ -39,7 +39,7 @@ function ProjectCard({ project }: { project: Project }) {
           {STATUS_LABELS[project.status]}
         </span>
         {project.updated && (
-          <span className="updated">Updated {project.updated}</span>
+          <span className="updated">{project.updated}</span>
         )}
       </p>
       <h4 className="card-title">{project.title}</h4>
@@ -99,7 +99,7 @@ function ProjectCard({ project }: { project: Project }) {
  */
 export default function WorkSection() {
   return (
-    <section id="work" className="section">
+    <section id="work" className="section" data-place="Work">
       <div className="container">
         <header className="section-head" data-reveal>
           <p className="eyebrow">Work</p>
@@ -116,7 +116,7 @@ export default function WorkSection() {
         <Series2Section />
         <ResearchSection />
 
-        <div id="projects" className="work-group">
+        <div id="projects" className="work-group" data-place={workGroups.projects.label}>
           <header className="group-head" data-reveal>
             <h3 className="group-label">
               <span className="group-index" aria-hidden="true">04</span>

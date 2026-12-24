@@ -25,11 +25,9 @@ export const siteConfig = {
   },
   about: {
     intro:
-      "Digital public infrastructure means the shared systems a country runs its digital economy on: identity, payments and data sharing. Pakistan has built much of it. Raast moves money in real time, NADRA anchors identity, and the State Bank has published draft open banking regulations. My interest is in what happens next: whether people and businesses actually use these systems, and why many still do not.",
-    market:
-      "The State Bank's Payment Systems Review for FY26 shows the gap in one line. Digital channels carried more than 92% of retail payments by number, but 38% by value. I work from sources like that review, the World Bank's regional assessment of digital public infrastructure, and the experience of India, Brazil and others. The question I ask is which lessons fit Pakistan's literacy levels, phone access and cash habits, and which do not.",
+      "Pakistan has built much of its digital public infrastructure. Raast moves money in real time, NADRA anchors identity, and the State Bank has published draft open banking regulations. My interest is in what happens next: whether people and businesses actually use these systems, and why many still do not.",
     standard:
-      "I also want this to be understood outside finance. Adoption depends on design, cost, trust and whether people know what a tool does for them, so each new piece of work here will come with a plain language explainer. Every figure traces to a source or states its assumption. Where data does not exist, I say so.",
+      "I also want this to be understood outside finance. Adoption depends on design, cost, trust and whether people know what a tool does for them, so each part of the series opens with a short answer in plain language. Every figure traces to a source or states its assumption.",
     pillars: [
       {
         title: "Infrastructure as one system",
@@ -37,7 +35,7 @@ export const siteConfig = {
       },
       {
         title: "Inclusion first",
-        desc: "A working rail is not the same as a used one. I study who is left out, women most of all, and what holds them back: cost, trust, acceptance, design and financial literacy.",
+        desc: "A working rail is not the same as a used one. I study who is left out, starting with the gap between women and men, and what stands in the way: cost, trust, acceptance, design and financial literacy.",
       },
       {
         title: "Global evidence, local fit",
