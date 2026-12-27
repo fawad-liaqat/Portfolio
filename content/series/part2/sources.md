@@ -19,3 +19,4 @@ Primary means the issuing body's own document or data. Secondary means reporting
 | S13 | Govt moves to continue subsidy for Raast QR payments | Business Recorder | https://www.brecorder.com/news/40448745/govt-moves-to-continue-subsidy-for-raast-qr-payments | Secondary |
 | S14 | Reserve Bank of India launches UPI for feature phones (UPI123Pay) and a 24x7 helpline for digital payments (DigiSaathi) | Reserve Bank of India | https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=53385 | Primary |
 | S15 | National Financial Inclusion Strategy 2024 to 2028 | State Bank of Pakistan | https://archive.sbp.org.pk/nfis/nfis2024-28.pdf | Primary |
+| S16 | Digital payments up by 300% | ProPakistani | https://propakistani.pk/2026/10/16/digital-payments-up-by-300/ | Secondary |

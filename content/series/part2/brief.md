@@ -56,7 +56,7 @@ Findex asked adults without a bank account why. In South Asia, excluding India, 
 
 **Most people inside already pay digitally.**
 
-Among Pakistani account owners, 90 percent or more use digital payments, in both poorer and wealthier households [S1, p. 171]. India's figure is 54 percent [S1, p. 167]. Findex suggests social transfers into accounts may drive Pakistan's [S1, p. 171]. BISP serves more than 10 million beneficiaries, mostly women, and the State Bank has issued instructions to move them to Social Protection Wallets [S11, p. 57]. The problem is what they pay for and how often.
+Among Pakistani account owners, 90 percent or more use digital payments, in both poorer and wealthier households [S1, p. 171]. India's figure is 54 percent [S1, p. 167]. Findex suggests social transfers into accounts may drive Pakistan's [S1, p. 171]. BISP serves more than 10 million beneficiaries, mostly women [S11, p. 57], and its payments moved directly into Social Protection Wallets in July 2026, according to a Finance Ministry document [S16]. The problem is what they pay for and how often.
 
 ### Cash still carries value {#cash-value}
 
@@ -159,3 +159,4 @@ Primary means the issuing body's own document or data. Secondary means reporting
 - [S13] Business Recorder. *Govt moves to continue subsidy for Raast QR payments*. https://www.brecorder.com/news/40448745/govt-moves-to-continue-subsidy-for-raast-qr-payments. Secondary.
 - [S14] Reserve Bank of India. *Reserve Bank of India launches UPI for feature phones (UPI123Pay) and a 24x7 helpline for digital payments (DigiSaathi)*. https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=53385. Primary.
 - [S15] State Bank of Pakistan. *National Financial Inclusion Strategy 2024 to 2028*. https://archive.sbp.org.pk/nfis/nfis2024-28.pdf. Primary.
+- [S16] ProPakistani. *Digital payments up by 300%*. https://propakistani.pk/2026/10/16/digital-payments-up-by-300/. Secondary.

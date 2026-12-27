@@ -13,3 +13,5 @@ Primary means the issuing body's own document or data. Secondary means reporting
 | S7 | Paying school fees with mobile money in Côte d'Ivoire: A public private partnership to achieve greater efficiency | GSMA | https://www.gsma.com/mobilefordevelopment/wp-content/uploads/2015/10/2015_GSMA_Paying-school-fees-with-mobile-money-in-Cote-dIvoire.pdf | Secondary |
 | S8 | Annual Report 2025 | Banco Central do Brasil | https://bcb.gov.br/content/publications/Annual_Report_docs/AR-2025.pdf | Primary |
 | S9 | Govt moves to continue subsidy for Raast QR payments | Business Recorder | https://www.brecorder.com/news/40448745/govt-moves-to-continue-subsidy-for-raast-qr-payments | Secondary |
+| S10 | Digital payments up by 300% | ProPakistani | https://propakistani.pk/2026/10/16/digital-payments-up-by-300/ | Secondary |
+| S11 | First Lady reviews BISP initiatives | The Nation | https://www.nation.com.pk/29-Oct-2026/first-lady-reviews-bisp-initiatives-stresses-financial-inclusion-women-s-empowerment | Secondary |

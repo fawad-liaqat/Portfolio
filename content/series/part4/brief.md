@@ -24,7 +24,7 @@ A free account created for the purpose, and an instant payment rail people could
 
 ### Pakistan {#g2p-pakistan}
 
-The World Bank counts Pakistan among countries that used digital databases and data matching to reach, on average, 51 percent of their population with pandemic support [S4, p. 73]. BISP serves over 10 million beneficiaries, mostly women, and the State Bank has issued instructions to move them from the old limited mandate accounts to Social Protection Wallets [S3, p. 57]. The 2026 Ramzan package paid about PKR 23.2 billion to some 1.79 million families through banks and branchless banking, usable for merchant payments and bills or cash out at agents after biometric checks [S3, pp. 56 to 57].
+The World Bank counts Pakistan among countries that used digital databases and data matching to reach, on average, 51 percent of their population with pandemic support [S4, p. 73]. BISP serves over 10 million beneficiaries, mostly women [S3, p. 57]. Its payments moved directly into Social Protection Wallets in July 2026, according to a Finance Ministry document [S10], and by October BISP's Secretary reported 9.3 million beneficiaries who had transacted through wallets [S11]. That count does not show how many still withdraw the money as cash. The 2026 Ramzan package paid about PKR 23.2 billion to some 1.79 million families through banks and branchless banking, usable for merchant payments and bills or cash out at agents after biometric checks [S3, pp. 56 to 57].
 
 ### What it would take {#g2p-what-it-would-take}
 
@@ -166,3 +166,5 @@ Primary means the issuing body's own document or data. Secondary means reporting
 - [S7] GSMA. *Paying school fees with mobile money in Côte d'Ivoire: A public private partnership to achieve greater efficiency*. https://www.gsma.com/mobilefordevelopment/wp-content/uploads/2015/10/2015_GSMA_Paying-school-fees-with-mobile-money-in-Cote-dIvoire.pdf. Secondary.
 - [S8] Banco Central do Brasil. *Annual Report 2025*. https://bcb.gov.br/content/publications/Annual_Report_docs/AR-2025.pdf. Primary.
 - [S9] Business Recorder. *Govt moves to continue subsidy for Raast QR payments*. https://www.brecorder.com/news/40448745/govt-moves-to-continue-subsidy-for-raast-qr-payments. Secondary.
+- [S10] ProPakistani. *Digital payments up by 300%*. https://propakistani.pk/2026/10/16/digital-payments-up-by-300/. Secondary.
+- [S11] The Nation. *First Lady reviews BISP initiatives*. https://www.nation.com.pk/29-Oct-2026/first-lady-reviews-bisp-initiatives-stresses-financial-inclusion-women-s-empowerment. Secondary.
