@@ -65,7 +65,7 @@ BISP sends an SMS when funds land and another at withdrawal, and tells beneficia
 
 Withdrawal needs the original CNIC and a thumb check [S8]. On 11 March 2026, during Ramazan, a NADRA verification disruption in Charsadda suspended payments at several cash points. Dozens of men and women, elderly people among them, waited for hours and many went home without cash [S15].
 
-Rule 3 in action: Raast and the wallet worked, the identity layer did not, and the payment was useless that day. A 2022 World Bank evaluation found that 9.5 percent of women paid under the biometric system reported having to return because of a long queue, and the share "very satisfied" fell from 72 to 54 percent [S17, pp. 14 and 16].
+Rule 3 in action: the money was due, but the identity check was down, so people could not collect it at those points [S15]. A 2022 World Bank evaluation found that 9.5 percent of women paid under the biometric system reported having to return because of a long queue, and the share "very satisfied" fell from 72 to 54 percent [S17, pp. 14 and 16].
 
 #### Step 7. Enablers: the agent hands over cash, minus deductions {#flow-1-step-7}
 
@@ -160,7 +160,7 @@ If data is misused outside the regulated chain, there is no data protection law 
 
 **The flows break mostly at the handoffs between layers.**
 
-**Identity is called twice in Flow 1 and once in Flow 2, and each call can fail.** The Charsadda outage stopped payments that had already arrived [S15].
+**Identity is called twice in Flow 1 and once in Flow 2, and each call can fail.** In Charsadda, one outage suspended payouts to people who had come to collect them [S15].
 
 **The branchless agent is where value leaks.** Pakistan has 837,244 branchless banking agents [S19, p. 9]. Deductions of Rs1,500 to Rs2,000 [S3] are five to seven times the official Rs280 fee, calculated from [S3] and [S35]. Side payments rose when biometric payments pushed women toward retail agents [S17, p. 12].
 
