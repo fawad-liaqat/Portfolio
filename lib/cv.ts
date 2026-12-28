@@ -29,9 +29,9 @@ export const CV_IMAGE = {
   width: 1275,
   height: 1650,
   alt:
-    "One page CV. Headline: product analyst for open banking and embedded finance, covering user journeys, payment rails and regulation by design. " +
-    "Sections: professional summary; skills in product thinking, open banking and embedded finance, payments, and data tools; " +
-    "selected projects (the Neem business architecture team project, How Pakistan's DPI Fits Together, the Raast Adoption Gap Tracker, the Pakistan Open Banking Regulatory Timeline and The Behavioral Last Mile); " +
+    "One page CV. Headline: digital payments and open banking, digital public infrastructure and financial inclusion. " +
+    "Sections: professional summary; skills in digital public infrastructure, payments, open banking and embedded finance, product thinking, and data tools; " +
+    "selected projects in three groups: the whole system (Pakistan's Digital Public Infrastructure and How Pakistan's DPI Fits Together), the evidence behind it (the Pakistan Open Banking Regulatory Timeline, the Raast Adoption Gap Tracker and The Behavioral Last Mile), and applied to one company (the Neem business architecture team project); " +
     "experience (moderator of an industry panel at FAST NUCES with JazzCash and Jazz product managers, and an AI research internship at Texinity Technologies); " +
     "education and courses (BS Financial Technology at FAST NUCES Islamabad, December 2026, the Oxford Saïd specialization AI in Financial Services, and ISO 20022 Essentials). " +
     "The PDF download has the same content as selectable text.",
