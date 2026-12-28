@@ -8,6 +8,7 @@
    4. Header and menu
    5. Hero
    6. DPI stack diagram
+   6b. Journey scene
    7. Key figures
    8. Projects
    9. Research
@@ -639,12 +640,6 @@ a:hover {
   margin-bottom: 12px;
 }
 
-.stack-definition {
-  margin-bottom: 14px;
-  font-size: 15px;
-  line-height: 1.55;
-}
-
 .stack-layers {
   position: relative;
   display: grid;
@@ -961,6 +956,357 @@ a:hover {
 .stack-text strong {
   color: var(--text);
   font-weight: 500;
+}
+
+/* 6b. Journey scene -------------------------------------------------------
+   The opening of the home page (JourneyScene.tsx). [data-step] on .journey
+   says which step is shown; each part of the picture fades or moves with it.
+   Colours: accent is the payment line, gold is money, coral is the break,
+   the bright piece is the suggestion. */
+
+.journey {
+  --jy-gold: #e0a526;
+  --jy-coral: #ff6b5e;
+  --jy-piece: rgb(255 255 255 / 0.22);
+  --jy-piece-line: #ffffff;
+  margin: 0;
+  --stack-bg: var(--bg); /* the same ground as the text beside it */
+  padding: 20px 22px 22px;
+  background: var(--stack-bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  min-width: 0;
+}
+
+[data-theme="light"] .journey {
+  --jy-gold: #a4720c;
+  --jy-coral: #d23c2f;
+  --jy-piece: #ffffff;
+  --jy-piece-line: #0f1b2d;
+}
+
+.journey figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.journey-play {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin: -12px -8px -12px 0;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 14px var(--font-sans);
+  cursor: pointer;
+}
+
+.journey-play:hover {
+  color: var(--text);
+}
+
+.journey-play svg {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+}
+
+.journey-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 6px 0 10px;
+}
+
+.jy-line rect {
+  fill: var(--accent);
+}
+
+.jy-stop {
+  fill: var(--accent);
+  stroke: var(--stack-bg);
+  stroke-width: 1.5;
+}
+
+.jy-ends rect,
+.jy-mark circle {
+  fill: var(--jy-coral);
+}
+
+.jy-mark path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.jy-piece rect {
+  fill: var(--jy-piece);
+  stroke: var(--jy-piece-line);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 5;
+}
+
+.jy-done path,
+.jy-ahead path {
+  fill: none;
+  stroke: var(--jy-gold);
+  stroke-width: 3;
+  stroke-dasharray: 7 7;
+  stroke-linecap: round;
+}
+
+.jy-ahead path {
+  stroke: var(--meta);
+}
+
+.jy-name {
+  fill: var(--muted);
+  font: 500 20px var(--font-sans);
+}
+
+/* Hidden unless the step below shows it. */
+.jy-from,
+.jy-proposal,
+.jy-cash,
+.jy-person,
+.jy-wait,
+.jy-tick,
+.jy-mark,
+.jy-ends,
+.jy-piece,
+.jy-done,
+.jy-ahead {
+  opacity: 0;
+}
+
+[data-step="ask"] .jy-cash,
+:is([data-step="follow"], [data-step="find"], [data-step="suggest"]) :is(.jy-person, .jy-from),
+:is([data-step="follow"], [data-step="find"]) .jy-wait,
+[data-step="suggest"] .jy-tick,
+[data-step="find"] :is(.jy-mark, .jy-ends),
+[data-step="suggest"] :is(.jy-piece, .jy-proposal),
+:is([data-step="follow"], [data-step="find"], [data-step="suggest"]) .jy-done,
+:is([data-step="follow"], [data-step="suggest"]) .jy-ahead {
+  opacity: 1;
+}
+
+[data-step="suggest"] .jy-ahead path {
+  stroke: var(--jy-gold);
+}
+
+:is([data-step="find"], [data-step="suggest"]) :is(.jy-mid, .jy-stop-2) {
+  opacity: 0;
+}
+
+[data-step="find"] :is(.jy-far, .jy-stop-3) {
+  opacity: 0.35;
+}
+
+.journey-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.journey-step {
+  position: relative;
+  min-height: 48px;
+  padding: 20px 4px 4px;
+  border: 0;
+  background: none;
+  color: var(--meta);
+  font: 500 1rem/1.3 var(--font-display);
+  cursor: pointer;
+}
+
+.journey-step::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--line-strong);
+}
+
+.journey-step:first-child::before {
+  display: none;
+}
+
+.journey-dot {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--stack-bg);
+  border: 2px solid var(--meta);
+}
+
+.journey-step:hover {
+  color: var(--text);
+}
+
+.journey-step.is-past .journey-dot,
+.journey-step[aria-selected="true"] .journey-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.journey-step.is-past::before,
+.journey-step[aria-selected="true"]::before {
+  background: var(--accent);
+}
+
+.journey-step[aria-selected="true"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.journey-step[aria-selected="true"] .journey-dot {
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.journey-panels {
+  display: grid;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.journey-panel {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.journey-panel.is-shown {
+  visibility: visible;
+}
+
+.journey-panel p {
+  margin: 0 0 8px;
+  color: var(--text);
+}
+
+.journey-panel a {
+  display: inline-block;
+  padding: 10px 0;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey-scene :is(image, g, rect, text) {
+    transition: opacity 0.35s ease;
+  }
+
+  [data-step="find"] .jy-mark {
+    animation: jy-pop 0.45s 0.15s cubic-bezier(0.3, 1.5, 0.6, 1) backwards;
+  }
+
+  [data-step="suggest"] .jy-piece {
+    animation: jy-drop 0.6s cubic-bezier(0.3, 1.1, 0.5, 1) backwards;
+  }
+
+  [data-step="suggest"] :is(.jy-tick, .jy-stop-3) {
+    transition-delay: 1.8s;
+  }
+
+  [data-step="suggest"] .jy-wait {
+    transition: opacity 0.35s 1.8s;
+  }
+}
+
+@keyframes jy-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes jy-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-90px);
+  }
+}
+
+@media (max-width: 480px) {
+  .journey {
+    padding: 16px 14px 18px;
+  }
+
+  .jy-name {
+    font-size: 24px;
+  }
+
+  .journey figcaption .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* On wide screens the layers stand on the left, what is in them on the right. */
+@media (min-width: 1021px) {
+  .stack-section .stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 20px;
+    padding: 20px;
+  }
+
+  .stack-section :is(.stack-caption, .stack-text) {
+    grid-column: 1 / -1;
+  }
+
+  .stack-section .stack-layers {
+    grid-row: 2 / span 3;
+    align-content: start;
+  }
+
+  .stack-section .stack-panels {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  .stack-section .stack-span {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+/* On phones and small tablets the scene comes straight after the headline. */
+@media (max-width: 1020px) {
+  .hero .hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .hero .hero-copy {
+    display: contents;
+  }
+
+  .hero .hero-grid .journey {
+    width: 100%;
+    max-width: 620px;
+    margin: 24px 0 4px;
+    order: 1;
+  }
+
+  :is(.hero-sub, .hero-status, .hero-ctas) {
+    order: 2;
+  }
 }
 
 /* 7. Key figures ---------------------------------------------------------- */

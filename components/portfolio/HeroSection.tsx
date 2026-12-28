@@ -1,8 +1,8 @@
 import { siteConfig } from "@/data/site";
-import DpiStackDiagram from "./DpiStackDiagram";
+import JourneyScene from "./JourneyScene";
 
 // The animated NetworkCanvas is no longer mounted. It is kept in the repo
-// (components/portfolio/NetworkCanvas.tsx) and replaced here by the stack diagram.
+// (components/portfolio/NetworkCanvas.tsx) and replaced here by the journey scene.
 export default function HeroSection() {
   const { hero } = siteConfig;
   // The second sentence of the headline carries the accent colour.
@@ -35,7 +35,7 @@ export default function HeroSection() {
             </a>
           </div>
         </div>
-        <DpiStackDiagram />
+        <JourneyScene />
       </div>
     </section>
   );

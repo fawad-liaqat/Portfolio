@@ -5,6 +5,7 @@ import SignalStrip from "./SignalStrip";
 import AboutSection from "./AboutSection";
 import WorkSection from "./WorkSection";
 import StartGuide from "./StartGuide";
+import StackSection from "./StackSection";
 import CredentialsSection from "./CredentialsSection";
 import ConnectSection from "./ConnectSection";
 import Footer from "./Footer";
@@ -20,6 +21,7 @@ export default function PortfolioZone() {
         {/* Owner's order: About, Start, Work, Training, Connect (CV is the header button). */}
         <AboutSection />
         <StartGuide />
+        <StackSection />
         <SignalStrip />
         {/* Series, articles and projects, in that order. */}
         <WorkSection />

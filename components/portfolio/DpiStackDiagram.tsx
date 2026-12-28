@@ -1,7 +1,6 @@
 import { projects } from "@/data/projects";
 import {
   stackDefaultLayer,
-  stackDefinition,
   stackLabels,
   stackLayers,
   stackTitle,
@@ -50,7 +49,6 @@ export default function DpiStackDiagram() {
           {stackLabels.hint}
         </span>
       </figcaption>
-      <p className="stack-definition">{stackDefinition}</p>
 
       <fieldset className="stack-layers">
         <legend className="visually-hidden">{stackLabels.hint}</legend>
@@ -106,14 +104,14 @@ export default function DpiStackDiagram() {
               <div>
                 <p className="stack-label">{stackLabels.work}</p>
                 <ul className="stack-links">
-                  {row.work.map((p) => (
-                    <li key={p.id}>
-                      <a href={`#project-${p.id}`}>{p.title}</a>
-                    </li>
-                  ))}
                   {row.series.map((part) => (
                     <li key={part.href}>
                       <a href={part.href}>{part.label}</a>
+                    </li>
+                  ))}
+                  {row.work.map((p) => (
+                    <li key={p.id}>
+                      <a href={`#project-${p.id}`}>{p.title}</a>
                     </li>
                   ))}
                 </ul>
@@ -137,7 +135,7 @@ export default function DpiStackDiagram() {
             <li key={row.id}>
               <strong>{row.name}.</strong> {row.facts.join(". ")}.{" "}
               {stackLabels.work}:{" "}
-              {[...row.work.map((p) => p.title), ...row.series.map((p) => p.label)].join(", ")}
+              {[...row.series.map((p) => p.label), ...row.work.map((p) => p.title)].join(", ")}
               .
             </li>
           ))}

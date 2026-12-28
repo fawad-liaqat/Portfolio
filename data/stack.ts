@@ -4,7 +4,7 @@ import { series2Path } from "./series2";
 
 /**
  * The three layers of Pakistan's digital public infrastructure, as drawn in
- * the hero diagram (components/portfolio/DpiStackDiagram.tsx).
+ * the stack diagram (components/portfolio/DpiStackDiagram.tsx).
  *
  * To update the diagram, edit the text here. To pin a project to a layer,
  * set its `layer` field in data/projects.ts. Only add facts that are verified.
@@ -69,6 +69,7 @@ export const stackDefaultLayer: StackLayerId = "payments";
 
 /** Labels used inside the diagram and its text version. */
 export const stackLabels = {
+  sectionTitle: "The system behind it",
   caption: "The stack, and where my work sits",
   hint: "Select a layer",
   layer: "Layer",

@@ -80,7 +80,6 @@ export const projects: Project[] = [
   },
   {
     id: "voice-feasibility",
-    layer: "identity",
     category: "Inclusion",
     summary:
       "A companion tool to AwaazOnboard. It scores whether voice authentication is workable for a given network, device, noise level and regulatory setting. The weights are set by judgement, not field data.",

@@ -14,7 +14,7 @@ export const siteConfig = {
   hero: {
     label: "Overview",
     headline: "Pakistan built the rails. Adoption is the hard part.",
-    sub: "I study why Pakistan's digital public infrastructure is used less than it could be, what financial inclusion would take for the people it leaves out, and I explain it in plain language.",
+    sub: "The rails are the shared systems that prove who you are, move your money and share your data with your consent. I follow how they work for the people using them, where they break, and what could fix them.",
     status: "Islamabad. Open to product roles in open banking and embedded finance.",
     primaryCta: "See the work",
     secondaryCta: "Where to start",
