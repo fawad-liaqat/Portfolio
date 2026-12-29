@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { siteConfig } from '@/data/site';
-import { themeInitScript, THEME_COLORS } from '@/lib/theme';
+import { DEFAULT_THEME, themeInitScript, THEME_COLORS } from '@/lib/theme';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
@@ -56,7 +56,7 @@ export const viewport: Viewport = {
   // Tells browsers that both themes exist, so none has to darken the page itself.
   // The theme in use is set by color-scheme in styles/globals.css.
   colorScheme: 'light dark',
-  themeColor: THEME_COLORS.dark,
+  themeColor: THEME_COLORS[DEFAULT_THEME],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -65,12 +65,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Sets the saved theme before the first paint. See lib/theme.ts. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
+        {/* The fonts come from this site. See public/fonts/fonts.css. */}
+        <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/space-grotesk-600.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link href="/fonts/fonts.css" rel="stylesheet" />
         {/* "Back to ..." after a jump, shared with the dashboard. See public/return.js. */}
         <script src="/return.js" defer />
       </head>

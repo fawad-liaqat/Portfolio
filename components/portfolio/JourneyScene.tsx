@@ -41,6 +41,15 @@ const travel = (id: JourneyStepId) => (WAY[id].length - 1) * HOP + (id === "sugg
 const arc = (a: number, b: number, lift = 58) =>
   `M${a} ${GROUND - R} Q${(a + b) / 2} ${GROUND - R - lift * 2} ${b} ${GROUND - R}`;
 
+/** True when the focus came from the keyboard. Older Safari does not know :focus-visible. */
+const byKeyboard = (el: Element) => {
+  try {
+    return el.matches(":focus-visible");
+  } catch {
+    return false;
+  }
+};
+
 export default function JourneyScene() {
   const [step, setStep] = useState<JourneyStepId>("ask");
   const [playing, setPlaying] = useState(true); // the Pause button
@@ -129,7 +138,7 @@ export default function JourneyScene() {
       data-step={step}
       ref={scene}
       aria-label={journeyLabels.caption}
-      onFocus={(e) => setHeld(e.target.matches(":focus-visible"))}
+      onFocus={(e) => setHeld(byKeyboard(e.target))}
       onBlur={() => setHeld(false)}
     >
       <figcaption>

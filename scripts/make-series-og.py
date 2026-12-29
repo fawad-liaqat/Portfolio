@@ -12,18 +12,18 @@ after a part's title or finding changes, or a new part is added:
 Reads: the first heading of the part's brief.md (content/series/partN/ or
 content/series2/partN/) and its `finding` in data/series.ts or
 data/series2.ts. Writes only public/og/*.png.
-Needs Python with `playwright` and Google Chrome (set CHROME_PATH if Chrome
-is not at /usr/bin/google-chrome). Fonts load from Google Fonts; on a
-machine without internet, set OG_FONT_CSS to a CSS file with @font-face
-rules for Space Grotesk, Inter and IBM Plex Mono.
+Needs Python with `playwright` and any one browser: Chrome, Edge, or one
+installed with `python -m playwright install firefox`. To name another Chromium
+browser, set BROWSER_PATH to its program file. The fonts come from public/fonts.
 """
 import html
-import os
 import re
 import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+from og_common import FONTS, open_browser
 
 ROOT = Path(__file__).resolve().parent.parent
 SERIES = 2 if sys.argv[1:3] == ["--series", "2"] else 1
@@ -47,18 +47,6 @@ def finding(n: int) -> str:
             m = re.search(r'finding:\s*"((?:[^"\\]|\\.)*)"', b)
             return m.group(1) if m else ""
     return ""
-
-
-FONTS_URL = (
-    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600"
-    "&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=block"
-)
-font_css = os.environ.get("OG_FONT_CSS")
-FONTS = (
-    f"<style>{Path(font_css).read_text(encoding='utf-8')}</style>"
-    if font_css
-    else f'<link rel="stylesheet" href="{FONTS_URL}">'
-)
 
 
 def page(n: int, title: str, find: str) -> str:
@@ -92,10 +80,7 @@ def page(n: int, title: str, find: str) -> str:
 
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(
-        executable_path=os.environ.get("CHROME_PATH", "/usr/bin/google-chrome"),
-        args=["--no-sandbox"],
-    )
+    browser = open_browser(p)
     tab = browser.new_page(viewport={"width": 1200, "height": 630})
     for n in range(1, total + 1):
         brief = CONTENT / f"part{n}" / "brief.md"

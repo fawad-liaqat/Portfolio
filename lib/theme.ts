@@ -2,15 +2,15 @@
  * Light and dark theme settings, shared by the inline script in
  * app/layout.tsx and the toggle in components/portfolio/ThemeToggle.tsx.
  *
- * Dark is the default. The visitor's choice is stored in localStorage under
+ * Light is the default. The visitor's choice is stored in localStorage under
  * THEME_KEY in their own browser. Nothing is sent anywhere. The system
- * colour scheme setting is not followed: the site opens dark until the
- * visitor chooses light.
+ * colour scheme setting is not followed: the site opens light until the
+ * visitor chooses dark.
  */
 export type Theme = "dark" | "light";
 
 export const THEME_KEY = "theme";
-export const DEFAULT_THEME: Theme = "dark";
+export const DEFAULT_THEME: Theme = "light";
 
 /** Browser bar colour for each theme. Matches --bg in styles/globals.css. */
 export const THEME_COLORS: Record<Theme, string> = {
@@ -37,7 +37,7 @@ export const THEME_LINK_HOSTS = ["fawad-liaqat.github.io"];
  *
  * It does four things:
  * 1. Picks the theme: ?theme=light|dark in the address (from a GitHub Pages
- *    project) wins and is stored; otherwise the stored choice; otherwise dark.
+ *    project) wins and is stored; otherwise the stored choice; otherwise light.
  *    The parameter is then removed from the address bar.
  * 2. Sets data-theme on <html> and the browser bar colour, and keeps it set:
  *    if anything removes or blanks the attribute (for example React

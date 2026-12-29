@@ -26,7 +26,8 @@
    24. CV page
    25. Return button
 
-   Themes: dark is the default and lives on :root. The light theme overrides
+   Themes: the site opens light (DEFAULT_THEME in lib/theme.ts). The dark
+   tokens live on :root. The light theme overrides
    the same tokens under [data-theme="light"] on <html>. The inline script in
    app/layout.tsx sets that attribute before the first paint.
 

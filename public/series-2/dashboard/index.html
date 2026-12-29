@@ -7,7 +7,7 @@
 <title>Pakistan DPI Dashboard</title>
 <script>
 {
-const d=document.documentElement;d.classList.remove("no-js");const set=t=>d.setAttribute("data-theme",t==="light"?"light":"dark");
+const d=document.documentElement;d.classList.remove("no-js");const set=t=>d.setAttribute("data-theme",t==="dark"?"dark":"light");
 const ok=v=>v==="light"||v==="dark",saved=()=>{try{return localStorage.getItem("theme")}catch(e){return null}};
 let t=saved();
 /* ?theme= from another project page wins, is stored, then leaves the address bar, as on the other pages. */
@@ -18,9 +18,7 @@ addEventListener("storage",e=>{if(e.key==="theme")sync()});
 addEventListener("pageshow",e=>{if(e.persisted)sync()});
 try{if(window.parent&&window.parent!==window){const pd=window.parent.document.documentElement,m=()=>{const v=pd.getAttribute("data-theme");if(v)set(v)};m();new MutationObserver(m).observe(pd,{attributes:true,attributeFilter:["data-theme"]})}}catch(e){}}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root {
   --bg: #070b14;
