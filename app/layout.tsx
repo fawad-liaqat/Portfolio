@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/og.png',
+        url: '/og.png?v=2',
         width: 1200,
         height: 630,
         alt: `${siteConfig.name}. ${siteConfig.oneliner} ${siteConfig.tagline}`,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ['/og.png'],
+    images: ['/og.png?v=2'],
   },
   alternates: {
     canonical: '/',

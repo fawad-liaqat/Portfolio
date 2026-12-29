@@ -13,6 +13,9 @@ The text is read from data/site.ts (name, oneliner, tagline), so rerun this
 after changing any of those. The fonts come from public/fonts, so no internet
 is needed.
 
+LinkedIn keeps a picture for as long as its address stays the same. After
+drawing a new one, raise the number in "/og.png?v=2" in app/layout.tsx.
+
 Nothing other than public/og.png is written to disk.
 """
 import html
